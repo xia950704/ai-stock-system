@@ -18,14 +18,30 @@ from monitor.action_map import (  # noqa: F401  (re-export)
 from monitor.jev_questions import build_state, run_jev
 
 
+def _get_social_fund_state(stock_code: str) -> Dict[str, Any]:
+    """全市场社保持仓口径：从 data_provider.get_stock_signal 读该票持仓信号；
+    不可用 / 无持仓时返回 held=False，不静默降级。"""
+    try:
+        from data_provider import get_source
+        src = get_source("social_security_fund")
+        if src is None:
+            return {"held": False}
+        return src.get_stock_signal(stock_code)
+    except Exception:
+        return {"held": False}
+
+
 def judge_stock(quote: Dict[str, Any], news: Dict[str, Any],
-                market: Dict[str, Any], use_mock: bool = False) -> Dict[str, Any]:
+                market: Dict[str, Any], use_mock: bool = False,
+                social_fund: Dict[str, Any] = None) -> Dict[str, Any]:
     """对单只股票做完整决策（state + 三问 + 动作映射）。"""
-    state = build_state(quote, news, market)
+    if social_fund is None:
+        social_fund = _get_social_fund_state(quote.get("code", ""))
+    state = build_state(quote, news, market, social_fund=social_fund)
     jev = {
-        "entry": run_jev(state, "entry", quote, news, market, use_mock),
-        "add": run_jev(state, "add", quote, news, market, use_mock),
-        "reduce": run_jev(state, "reduce", quote, news, market, use_mock),
+        "entry": run_jev(state, "entry", quote, news, market, use_mock, social_fund=social_fund),
+        "add": run_jev(state, "add", quote, news, market, use_mock, social_fund=social_fund),
+        "reduce": run_jev(state, "reduce", quote, news, market, use_mock, social_fund=social_fund),
     }
     action = map_action(jev, quote)
     return {

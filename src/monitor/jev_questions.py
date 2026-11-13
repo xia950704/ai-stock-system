@@ -76,9 +76,11 @@ def _is_retryable(result: Dict[str, Any]) -> bool:
 
 
 def build_state(quote: Dict[str, Any], news: Dict[str, Any],
-                market: Dict[str, Any]) -> Dict[str, Any]:
+                market: Dict[str, Any],
+                social_fund: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """构造送入 JEV 的标准化 state（不含持仓与成本价）。"""
     news_titles = [it.get("title", "") for it in news.get("items", []) if it.get("title")]
+    sf = social_fund or {}
     return {
         "code": quote.get("code"),
         "name": quote.get("name"),
@@ -93,12 +95,20 @@ def build_state(quote: Dict[str, Any], news: Dict[str, Any],
         "market_verdict": market.get("verdict"),
         "market_context": market.get("summary"),
         "data_asof": quote.get("timestamp"),
+        "social_fund": {
+            "held": sf.get("held", False),
+            "funds_count": sf.get("funds_count", 0),
+            "total_shares": sf.get("total_shares", 0),
+            "latest_change": sf.get("latest_change", "none"),
+            "quarter": sf.get("quarter", ""),
+        },
     }
 
 
 
 def _question_text(kind: str, quote: Dict[str, Any], news: Dict[str, Any],
-                   market: Dict[str, Any]) -> str:
+                   market: Dict[str, Any],
+                   social_fund: Optional[Dict[str, Any]] = None) -> str:
     """生成判断问题（choice 模式 instructions）。"""
     name = quote.get("name", "")
     price = quote.get("price")
@@ -110,15 +120,28 @@ def _question_text(kind: str, quote: Dict[str, Any], news: Dict[str, Any],
     news_text = "；".join(news_titles[:3]) if news_titles else "（未抓到最新新闻）"
     mkt = market.get("summary", "无外部指数数据")
 
+    sf = social_fund or {}
+    sf_text = (
+        "社保基金持仓：无十大流通股东信息。"
+        if not sf.get("held")
+        else "社保基金持仓：%s 家，合计 %s 万股，最新变动：%s（%s）。" % (
+            sf.get("funds_count", 0),
+            "{:,}".format(sf.get("total_shares", 0) // 10000),
+            {"new": "新进", "increase": "增持", "decrease": "减持", "unchanged": "持有不变"}.get(
+                sf.get("latest_change", "none"), sf.get("latest_change", "none")),
+            sf.get("quarter", ""),
+        )
+    )
+
     facts = (
         "%s（%s）当前价 %s 元，锚价 %s 元，偏离锚价 %s%%（%s），今日涨跌 %s%%。"
-        "最新公开消息：%s。大盘环境：%s。"
+        "最新公开消息：%s。大盘环境：%s。%s"
     ) % (
         name, quote.get("code"), price,
         anchor if anchor is not None else "无",
         dev if dev is not None else "N/A",
         status, chg if chg is not None else "N/A",
-        news_text, mkt,
+        news_text, mkt, sf_text,
     )
 
     if kind == "entry":
@@ -132,9 +155,9 @@ def _no_text(kind: str, quote: Dict[str, Any]) -> str:
     """choice 模式的 no 侧说明。"""
     name = quote.get("name", "")
     if kind == "entry":
-        return "%s 当前的锚价偏离、消息面与大盘环境不支持此时建仓。" % name
+        return "%s 当前的锚价偏离、消息面与大盘环境（无社保基金持仓信号）不支持此时建仓。" % name
     if kind == "add":
-        return "%s 当前的锚价偏离、消息面与大盘环境不支持此时加仓。" % name
+        return "%s 当前的锚价偏离、消息面与大盘环境（无社保基金持仓信号）不支持此时加仓。" % name
     return "%s 当前的锚价偏离、消息面与大盘环境不支持此时卖出或减仓。" % name
 
 
@@ -176,7 +199,8 @@ def _parse_choice(result: Dict[str, Any]) -> Dict[str, Any]:
 
 def run_jev(state: Dict[str, Any], kind: str, quote: Dict[str, Any],
              news: Dict[str, Any], market: Dict[str, Any],
-             use_mock: bool = False) -> Dict[str, Any]:
+             use_mock: bool = False,
+             social_fund: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """执行一次 JEV 二值判断。
 
     内置重试/退避：对 429 / transport / bridge_error 等瞬时错误按
@@ -184,7 +208,7 @@ def run_jev(state: Dict[str, Any], kind: str, quote: Dict[str, Any],
     真实调用之间额外加 JEV_INTER_CALL_DELAY_S 间隔，避免触发 AMD
     global_concurrency_rate_limit。
     """
-    q = _question_text(kind, quote, news, market)
+    q = _question_text(kind, quote, news, market, social_fund=social_fund)
     nt = _no_text(kind, quote)
     mock_response = None
     if use_mock:

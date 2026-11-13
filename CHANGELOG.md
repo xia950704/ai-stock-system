@@ -6,6 +6,16 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- [新功能] 全市场社保持仓观察：fetch_kline.py（东财前复权日 K，替代腾讯/补监控池股）+ observe_allmarket.py（141 只社保持仓股实时近似价 + QoQ 信号 + 监控池交叉），数据落 ~/harness/kline_tencent/，报告 01_报告与md/social_fund_allmarket_obs_*.md
+- [新功能] fetch_universe.py 新增 QoQ prev_shares / change_type_qoq 字段（读上季 normalized 算增减），backtest.py 信号分组优先用 change_type_qoq
+- [改进] src/monitor/run.py：banner 后检查 SOCIAL_FUND_DATA_DIR，外置盘未挂载时打印 [warn] 并降级 held=False（不阻塞）
+- [改进] .env 新增 SOCIAL_FUND_DATA_DIR 指向外置盘归一化目录（.env 不入库）
+- [新功能] src/data_provider/adapters.py：SocialSecurityFundDataSource 适配器（读外置盘归一化社保 JSON，fetch_holdings/fetch_fund_summary/fetch_stock_holders/fetch_changes）
+- [新功能] src/monitor/jev_questions.py：build_state 新增 social_fund 字段（held/funds_count/total_shares/latest_change/quarter），问题文本追加社保持仓句
+- [新功能] src/monitor/decide.py：judge_stock 自动读取社保持仓并注入 JEV state（数据源不可用时 held=False，不静默降级）
+- [新功能] src/monitor/tests/test_monitor.py：TestSocialFundState 5 项（有持仓/无持仓/文本包含社保句/no_text 更新）
+- [测试] src/monitor/tests/test_monitor.py：22 项全过
+- [文档] reports/social_fund/daily_YYYYMMDD.md：社保持仓日报（监控池 8 只状态 + 新增/退出/增持/减持 diff + 异动 Top10）
 - [新功能] src/stock_codes.py：集中式股票代码注册表（P0=7, P2=1, HK=3, ETF=32, LEGACY=36），所有模块统一引用
 - [新功能] src/decision/adapter.py：AMD Decision Model 适配层（Clef / d3 / d3-flash，endpoint=/v1/systemone）
 - [新功能] src/decision/registry.json：注册 3 个 AMD 决策模型（Clef primary, d3, d3-flash fallback）

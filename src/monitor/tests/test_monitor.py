@@ -46,6 +46,48 @@ def _rate_limited():
     }
 
 
+class TestSocialFundState(unittest.TestCase):
+    """社保持仓字段注入 JEV state 的三种状态。"""
+
+    QUOTE = {"code": "sh600276", "name": "恒瑞医药", "price": 100.0,
+             "prev_close": 99.0, "change_pct": 1.01, "anchor": 120.0,
+             "deviation": -16.67, "status": "below", "pe": 30.0,
+             "timestamp": "2026-11-13T10:00:00"}
+    NEWS = {"items": [], "status": "ok"}
+    MARKET = {"verdict": "mixed", "summary": "指数微跌"}
+
+    def test_held_social_fund_appears_in_state(self):
+        sf = {"held": True, "funds_count": 2, "total_shares": 5000000,
+              "latest_change": "new", "quarter": "2026Q3"}
+        state = jev_questions.build_state(self.QUOTE, self.NEWS, self.MARKET, social_fund=sf)
+        self.assertTrue(state["social_fund"]["held"])
+        self.assertEqual(state["social_fund"]["funds_count"], 2)
+        self.assertEqual(state["social_fund"]["total_shares"], 5000000)
+        self.assertEqual(state["social_fund"]["latest_change"], "new")
+        self.assertEqual(state["social_fund"]["quarter"], "2026Q3")
+
+    def test_no_social_fund_defaults_to_not_held(self):
+        state = jev_questions.build_state(self.QUOTE, self.NEWS, self.MARKET)
+        self.assertFalse(state["social_fund"]["held"])
+        self.assertEqual(state["social_fund"]["funds_count"], 0)
+        self.assertEqual(state["social_fund"]["latest_change"], "none")
+
+    def test_question_text_includes_social_fund_line_when_held(self):
+        sf = {"held": True, "funds_count": 1, "total_shares": 9154328,
+              "latest_change": "unchanged", "quarter": "2026Q3"}
+        q = jev_questions._question_text("entry", self.QUOTE, self.NEWS, self.MARKET, social_fund=sf)
+        self.assertIn("社保基金持仓：1 家", q)
+        self.assertIn("2026Q3", q)
+
+    def test_question_text_no_holding_shows_absent(self):
+        q = jev_questions._question_text("entry", self.QUOTE, self.NEWS, self.MARKET)
+        self.assertIn("无十大流通股东信息", q)
+
+    def test_no_text_entry_mentions_no_signal(self):
+        nt = jev_questions._no_text("entry", self.QUOTE)
+        self.assertIn("无社保基金持仓信号", nt)
+
+
 class TestJevRetry(unittest.TestCase):
     """T-MR: JEV 重试与退避。"""
 

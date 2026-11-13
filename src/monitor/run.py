@@ -135,6 +135,8 @@ def main() -> int:
     print("A股医药持仓池 + ETF 每日监测")
     print("=" * 60)
 
+    _warn_if_social_fund_unavailable()
+
     if args.install_cron:
         return install_cron(confirm=args.yes)
 
@@ -160,6 +162,21 @@ def main() -> int:
     print("=" * 60)
     print("完成（不执行任何交易）")
     return 0
+
+
+def _warn_if_social_fund_unavailable() -> None:
+    """外置盘 SOCIAL_FUND_DATA_DIR 未挂载时打印警告，不阻塞运行。"""
+    try:
+        from data_provider import get_source
+        src = get_source("social_security_fund")
+        if src is None:
+            print("[warn] 社保数据源未注册（adapters.py 可能未更新）")
+            return
+        if not src.is_available:
+            print("[warn] 社保持仓数据不可用: holdings_latest.json 不在 %s"
+                  "（外置盘 /Volumes/夏爽 可能未挂载），JEV state 将降级为 held=False")
+    except Exception as e:
+        print("[warn] 社保持仓数据源检查异常: %s" % e)
 
 
 CRON_MARKER = "# ── AI股票系统 daily monitor ──"
