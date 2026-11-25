@@ -20,7 +20,7 @@ _SRC = os.path.dirname(os.path.dirname(_HERE))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from monitor import action_map, jev_questions, session_guard
+from monitor import action_map, jev_questions, report_writer, session_guard
 
 
 def _ok(choice="no", yes=0.4, no=0.6):
@@ -76,16 +76,277 @@ class TestSocialFundState(unittest.TestCase):
         sf = {"held": True, "funds_count": 1, "total_shares": 9154328,
               "latest_change": "unchanged", "quarter": "2026Q3"}
         q = jev_questions._question_text("entry", self.QUOTE, self.NEWS, self.MARKET, social_fund=sf)
-        self.assertIn("社保基金持仓：1 家", q)
+        self.assertIn("共 1 家组合进入十大流通股东", q)
         self.assertIn("2026Q3", q)
 
     def test_question_text_no_holding_shows_absent(self):
         q = jev_questions._question_text("entry", self.QUOTE, self.NEWS, self.MARKET)
-        self.assertIn("无十大流通股东信息", q)
+        self.assertIn("十大流通股东中未见社保组合", q)
+        self.assertIn("不等于未持有", q)
 
     def test_no_text_entry_mentions_no_signal(self):
         nt = jev_questions._no_text("entry", self.QUOTE)
-        self.assertIn("无社保基金持仓信号", nt)
+        self.assertIn("社保基金观察信号", nt)
+
+
+class TestSocialFundText(unittest.TestCase):
+    """社保一句话事实描述：四种口径必须互斥，不能都写成「未持有」。"""
+
+    def test_not_applicable_for_etf(self):
+        txt = jev_questions.social_fund_text(
+            {"status": "not_applicable", "coverage": "not_applicable", "held": False})
+        self.assertIn("ETF", txt)
+        self.assertIn("不适用", txt)
+
+    def test_unavailable_is_not_treated_as_no_holding(self):
+        txt = jev_questions.social_fund_text(
+            {"status": "unavailable", "held": False, "error": "timeout"})
+        self.assertIn("不可用", txt)
+        self.assertIn("不能据此推断未持有", txt)
+
+    def test_held_lists_combo_detail_and_change(self):
+        txt = jev_questions.social_fund_text({
+            "status": "ok", "coverage": "top10_free_float", "held": True,
+            "funds_count": 2, "total_shares": 50540351, "change_shares": 6810108,
+            "latest_change": "increase", "quarter": "2026-09-30", "as_of": "2026-09-30",
+            "holders": [{"fund_name": "全国社保基金一一三组合", "shares": 34130318,
+                         "change_type": "increase"}],
+        })
+        self.assertIn("2 家组合", txt)
+        self.assertIn("增持", txt)
+        self.assertIn("全国社保基金一一三组合", txt)
+
+    def test_exit_period_not_reported_as_clean_exit(self):
+        txt = jev_questions.social_fund_text(
+            {"status": "ok", "held": False, "as_of": "2026-09-30",
+             "exit_period": "2026-06-30"})
+        self.assertIn("上一持有期为 2026-06-30", txt)
+        self.assertIn("不等于清仓", txt)
+
+    def test_degraded_snapshot_is_labelled(self):
+        txt = jev_questions.social_fund_text(
+            {"status": "degraded", "coverage": "stale_snapshot", "held": False})
+        self.assertIn("快照", txt)
+        self.assertIn("残缺", txt)
+
+
+class TestSocialFundExtraction(unittest.TestCase):
+    """东财十大流通股东 -> 社保信号（纯函数，不走网络）。"""
+
+    def setUp(self):
+        from data_provider import social_fund_live
+        self.m = social_fund_live
+
+    def _row(self, date, name, hold, change, rank=5):
+        return {"END_DATE": date + " 00:00:00", "HOLDER_NAME": name,
+                "HOLD_NUM": hold, "HOLD_NUM_CHANGE": change,
+                "HOLDER_MARKET_CAP": hold * 10.0, "HOLDER_RANK": rank}
+
+    def test_etf_detection(self):
+        self.assertTrue(self.m.is_etf("sh512400"))
+        self.assertFalse(self.m.is_etf("sh600276"))
+        self.assertFalse(self.m.is_etf("sz000963"))
+
+    def test_secucode_mapping(self):
+        self.assertEqual(self.m._secucode("sh600276"), "600276.SH")
+        self.assertEqual(self.m._secucode("sz000963"), "000963.SZ")
+        self.assertEqual(self.m._secucode("512400"), "512400.SH")
+
+    def test_two_social_funds_with_increase(self):
+        rows = [
+            self._row("2026-09-30", "全国社保基金一一三组合", 34130318, 6600108, 2),
+            self._row("2026-09-30", "全国社保基金四一三组合", 16410033, 210000, 5),
+            self._row("2026-09-30", "徐州恩华投资有限公司", 320096321, "不变", 1),
+        ]
+        sig = self.m.extract_social_signals(rows)
+        self.assertTrue(sig["held"])
+        self.assertEqual(sig["funds_count"], 2)
+        self.assertEqual(sig["total_shares"], 50540351)
+        self.assertEqual(sig["change_shares"], 6810108)
+        self.assertEqual(sig["latest_change"], "increase")
+        self.assertEqual(sig["as_of"], "2026-09-30")
+
+    def test_new_position(self):
+        rows = [self._row("2026-09-30", "全国社保基金一零一组合", 5000000, "新进", 9)]
+        sig = self.m.extract_social_signals(rows)
+        self.assertTrue(sig["held"])
+        self.assertEqual(sig["latest_change"], "new")
+        self.assertEqual(sig["change_shares"], 5000000)
+        self.assertEqual(sig["holders"][0]["change_type"], "new")
+
+    def test_no_social_holder_marks_top10_absence(self):
+        rows = [self._row("2026-09-30", "某某投资有限公司", 1000000, "不变", 1)]
+        sig = self.m.extract_social_signals(rows)
+        self.assertFalse(sig["held"])
+        self.assertEqual(sig["coverage"], "top10_free_float")
+        self.assertEqual(sig["latest_change"], "none")
+
+    def test_exit_period_recorded_when_latest_quarter_absent(self):
+        rows = [
+            self._row("2026-09-30", "某某投资有限公司", 1000000, "不变", 1),
+            self._row("2026-06-30", "全国社保基金四零一组合", 3000000, "新进", 8),
+        ]
+        sig = self.m.extract_social_signals(rows)
+        self.assertFalse(sig["held"])
+        self.assertEqual(sig["exit_period"], "2026-06-30")
+        self.assertEqual(sig["latest_change"], "exit")
+
+    def test_non_quarter_end_dates_are_ignored(self):
+        rows = [self._row("2026-06-09", "全国社保基金一零一组合", 5000000, "新进", 9)]
+        sig = self.m.extract_social_signals(rows)
+        self.assertFalse(sig["held"])
+        self.assertIsNone(sig["exit_period"])
+
+    def test_stale_historical_holding_is_not_an_exit_signal(self):
+        rows = [
+            self._row("2026-09-30", "某某投资有限公司", 1000000, "不变", 1),
+            self._row("2026-06-30", "某某投资有限公司", 1000000, "不变", 1),
+            self._row("2018-12-31", "全国社保基金一一三组合", 1264200, "新进", 5),
+        ]
+        sig = self.m.extract_social_signals(rows)
+        self.assertFalse(sig["held"])
+        self.assertIsNone(sig["exit_period"])
+        self.assertEqual(sig["latest_change"], "none")
+
+    def test_hold_num_change_text_variants(self):
+        classify = self.m._classify
+        self.assertEqual(classify("加仓", 1), "increase")
+        self.assertEqual(classify("-1265000", 1), "decrease")
+        self.assertEqual(classify("不变", 1), "unchanged")
+        self.assertEqual(classify("新进", 1), "new")
+
+
+class TestSocialFundFacade(unittest.TestCase):
+    """门面层：ETF 不适用；实时失败才回退快照。"""
+
+    def _facade(self, live_signal=None):
+        from data_provider.adapters import SocialFundDataSource
+
+        class Live:
+            def get_stock_signal(self, code):
+                return live_signal
+
+            def provider_config(self):
+                return {}
+
+            def health_check(self):
+                from data_provider.base import SourceHealth
+                return SourceHealth(name="live", available=live_signal is not None
+                                    and live_signal.get("status") != "unavailable")
+
+        class Snap:
+            def get_stock_signal(self, code):
+                return {"held": True, "funds_count": 1, "total_shares": 100,
+                        "latest_change": "unchanged", "quarter": "2026Q3",
+                        "status": "degraded", "coverage": "stale_snapshot"}
+
+            def provider_config(self):
+                return {"data_dir": "x"}
+
+            def health_check(self):
+                from data_provider.base import SourceHealth
+                return SourceHealth(name="snap", available=True)
+
+        return SocialFundDataSource(live=Live(), snapshot=Snap())
+
+    def test_etf_returns_not_applicable_without_calling_live(self):
+        facade = self._facade(live_signal={"status": "ok", "held": True})
+        sig = facade.get_stock_signal("sh512400")
+        self.assertEqual(sig["status"], "not_applicable")
+        self.assertFalse(sig["held"])
+
+    def test_live_signal_passes_through(self):
+        live = {"status": "ok", "coverage": "top10_free_float", "held": True,
+                "funds_count": 2, "total_shares": 50540351,
+                "latest_change": "increase", "as_of": "2026-09-30"}
+        sig = self._facade(live_signal=live).get_stock_signal("sz002262")
+        self.assertEqual(sig["coverage"], "top10_free_float")
+        self.assertEqual(sig["funds_count"], 2)
+
+    def test_live_failure_falls_back_to_snapshot_once(self):
+        facade = self._facade(live_signal={"status": "unavailable", "held": False,
+                                           "error": "timeout"})
+        sig = facade.get_stock_signal("sh600276")
+        self.assertEqual(sig["coverage"], "stale_snapshot")
+        self.assertTrue(facade._live_failed)
+
+
+class TestSocialSourceCaching(unittest.TestCase):
+    """decide 层数据源只构建一次（实时源故障时不重复超时）。"""
+
+    def test_source_built_once_across_stocks(self):
+        from monitor import decide
+
+        calls = []
+        fake = mock.Mock()
+        fake.get_stock_signal.return_value = {"held": False, "status": "ok",
+                                              "coverage": "top10_free_float"}
+
+        def fake_get_source(name):
+            calls.append(name)
+            return fake
+
+        original = decide._SOCIAL_SOURCE
+        decide._SOCIAL_SOURCE = None
+        try:
+            with mock.patch("data_provider.get_source", side_effect=fake_get_source):
+                decide._get_social_fund_state("sh600276")
+                decide._get_social_fund_state("sz000963")
+                decide._get_social_fund_state("sh688506")
+        finally:
+            decide._SOCIAL_SOURCE = original
+        self.assertEqual(calls, ["social_security_fund"])
+
+
+class TestSocialFundReport(unittest.TestCase):
+    """报告渲染：社保列与逐股段落必须出现。"""
+
+    def _result(self, sf):
+        return {
+            "generated_at": "2026-11-25 16:00:00",
+            "report_date": "2026-11-25",
+            "quote_timestamp": "2026-11-25T15:00:00",
+            "market": {"indices": [], "pool_up": 0, "pool_down": 1},
+            "stocks": [{
+                "code": "sz002262", "name": "恩华药业",
+                "quote": {"code": "sz002262", "price": 20.0, "change_pct": 1.0,
+                          "anchor": 22.0, "deviation": -9.09, "status": "买入区间",
+                          "pe": 18.0},
+                "news": {"items": [], "status": "empty"},
+                "jev": {"entry": {"ok": False, "error_code": "rate_limit"},
+                        "add": {"ok": False, "error_code": "rate_limit"},
+                        "reduce": {"ok": False, "error_code": "rate_limit"}},
+                "action": "INSUFFICIENT_EVIDENCE", "action_reason": "JEV 不可用",
+                "action_basis": "jev_unavailable", "highlight": False,
+                "social_fund": sf,
+            }],
+        }
+
+    def test_held_position_renders_column_and_section(self):
+        sf = {"status": "ok", "coverage": "top10_free_float", "held": True,
+              "funds_count": 2, "total_shares": 50540351, "change_shares": 6810108,
+              "latest_change": "increase", "quarter": "2026-09-30",
+              "as_of": "2026-09-30", "exit_period": None,
+              "holders": [{"fund_name": "全国社保基金一一三组合",
+                           "shares": 34130318, "change_type": "increase"}],
+              "history": []}
+        md = report_writer.render(self._result(sf))
+        self.assertIn("社保（最新期）", md)
+        self.assertIn("2 家 / 增持", md)
+        self.assertIn("社保基金观察（东财十大流通股东口径）", md)
+        self.assertIn("全国社保基金一一三组合", md)
+        self.assertIn("不在名单 ≠ 未持有", md)
+
+    def test_etf_renders_not_applicable(self):
+        md = report_writer.render(self._result(
+            {"status": "not_applicable", "coverage": "not_applicable", "held": False}))
+        self.assertIn("不适用(ETF)", md)
+
+    def test_missing_social_field_does_not_crash(self):
+        result = self._result({})
+        del result["stocks"][0]["social_fund"]
+        md = report_writer.render(result)
+        self.assertIn("恩华药业", md)
 
 
 class TestJevRetry(unittest.TestCase):

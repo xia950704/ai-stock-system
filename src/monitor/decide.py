@@ -17,18 +17,33 @@ from monitor.action_map import (  # noqa: F401  (re-export)
 )
 from monitor.jev_questions import build_state, run_jev
 
+_SOCIAL_SOURCE = None
+
+
+def _social_source():
+    """数据源单例：实时源故障时只需探测一次，避免每只票重复超时。"""
+    global _SOCIAL_SOURCE
+    if _SOCIAL_SOURCE is None:
+        from data_provider import get_source
+        _SOCIAL_SOURCE = get_source("social_security_fund")
+    return _SOCIAL_SOURCE
+
 
 def _get_social_fund_state(stock_code: str) -> Dict[str, Any]:
-    """全市场社保持仓口径：从 data_provider.get_stock_signal 读该票持仓信号；
-    不可用 / 无持仓时返回 held=False，不静默降级。"""
+    """读该票社保信号（实时十大流通股东优先，失败回退本地快照）。
+
+    返回结构保留 status / coverage，供 JEV 问句与报告区分
+    「不在十大流通股东」「ETF 不适用」「数据不可用」「快照降级」。
+    """
     try:
-        from data_provider import get_source
-        src = get_source("social_security_fund")
+        src = _social_source()
         if src is None:
-            return {"held": False}
+            return {"held": False, "status": "unavailable", "coverage": "unavailable",
+                    "latest_change": "none", "error": "数据源未注册"}
         return src.get_stock_signal(stock_code)
-    except Exception:
-        return {"held": False}
+    except Exception as exc:
+        return {"held": False, "status": "unavailable", "coverage": "unavailable",
+                "latest_change": "none", "error": str(exc)[:120]}
 
 
 def judge_stock(quote: Dict[str, Any], news: Dict[str, Any],
@@ -54,5 +69,6 @@ def judge_stock(quote: Dict[str, Any], news: Dict[str, Any],
         "action": action["action"],
         "action_reason": action["reason"],
         "action_basis": action["basis"],
+        "social_fund": social_fund,
         "highlight": action["action"] in HIGHLIGHT_ACTIONS,
     }

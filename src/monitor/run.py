@@ -89,6 +89,13 @@ def run(dry_run=False, mock_jev=False, no_search=False, report_date=None,
                  "deviation": None, "status": "未抓到行情", "has_anchor": False}
         n = news_map.get(s.code, {"items": [], "status": "skipped"})
         d = decide.judge_stock(q, n, mkt, use_mock=mock_jev)
+        sf = d.get("social_fund") or {}
+        print("  社保 %s %s: %s（%s）" % (
+            s.code, s.name,
+            (sf.get("funds_count") and "%s 家 / %s" % (sf.get("funds_count"),
+                                                       sf.get("latest_change")))
+            or sf.get("status") or "unknown",
+            sf.get("as_of") or sf.get("coverage") or ""))
         stocks.append(d)
         entry = d["jev"]["entry"]
         print("  %s %s: %s (entry=%s)" % (
@@ -101,6 +108,8 @@ def run(dry_run=False, mock_jev=False, no_search=False, report_date=None,
         "generated_at": now.strftime("%Y-%m-%d %H:%M:%S"),
         "report_date": report_date,
         "quote_timestamp": ts,
+        "mock_jev": bool(mock_jev),
+        "no_search": bool(no_search),
         "market": mkt,
         "stocks": stocks,
     }
@@ -165,16 +174,16 @@ def main() -> int:
 
 
 def _warn_if_social_fund_unavailable() -> None:
-    """外置盘 SOCIAL_FUND_DATA_DIR 未挂载时打印警告，不阻塞运行。"""
+    """社保数据源状态提示（不阻塞运行，不消耗 JEV 额度）。"""
     try:
         from data_provider import get_source
         src = get_source("social_security_fund")
         if src is None:
             print("[warn] 社保数据源未注册（adapters.py 可能未更新）")
             return
-        if not src.is_available:
-            print("[warn] 社保持仓数据不可用: holdings_latest.json 不在 %s"
-                  "（外置盘 /Volumes/夏爽 可能未挂载），JEV state 将降级为 held=False")
+        cfg = src.provider_config() if hasattr(src, "provider_config") else {}
+        print("[info] 社保数据源：实时十大流通股东优先；失败回退本地快照（%s）"
+              % cfg.get("snapshot_dir", "N/A"))
     except Exception as e:
         print("[warn] 社保持仓数据源检查异常: %s" % e)
 

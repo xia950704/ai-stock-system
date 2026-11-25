@@ -11,9 +11,12 @@ from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, List
 
 TZ = timezone(timedelta(hours=8))
+from monitor.social_fund_view import render_social, short_social
+
 REPORTS_DIR = os.path.expanduser(
     os.environ.get("MONITOR_REPORTS_DIR", "reports/monitor")
 )
+
 
 ACTION_LABELS = {
     "CONSIDER_ENTRY": "建仓",
@@ -25,7 +28,6 @@ ACTION_LABELS = {
     "CONSIDER_EXIT": "退出",
     "INSUFFICIENT_EVIDENCE": "证据不足",
 }
-
 
 def _fmt_num(v: Any) -> str:
     if v is None:
@@ -87,8 +89,8 @@ def _render_market(lines: List[str], market: Dict[str, Any]) -> None:
 def _render_summary(lines: List[str], rows: List[Dict[str, Any]]) -> None:
     lines.append("## B. 汇总表")
     lines.append("")
-    lines.append("| 标的 | 现价 | 涨跌 | 锚价 | 偏离 | JEV(建仓) | 动作 |")
-    lines.append("|---|---|---|---|---|---|---|")
+    lines.append("| 标的 | 现价 | 涨跌 | 锚价 | 偏离 | 社保（最新期） | JEV(建仓) | 动作 |")
+    lines.append("|---|---|---|---|---|---|---|---|")
     for r in rows:
         jev = r.get("jev", {}).get("entry", {})
         if jev.get("ok"):
@@ -100,9 +102,11 @@ def _render_summary(lines: List[str], rows: List[Dict[str, Any]]) -> None:
         dev_txt = ("%+.2f%%" % dev) if dev is not None else "N/A"
         chg = q.get("change_pct")
         chg_txt = ("%+.2f%%" % chg) if chg is not None else "N/A"
-        lines.append("| %s（%s） | %s | %s | %s | %s | %s | %s |" % (
+        lines.append("| %s（%s） | %s | %s | %s | %s | %s | %s | %s |" % (
             r.get("name"), r.get("code"), _fmt_num(q.get("price")), chg_txt,
-            _fmt_num(q.get("anchor")), dev_txt, jev_txt,
+            _fmt_num(q.get("anchor")), dev_txt,
+            short_social(r.get("social_fund") or r.get("state", {}).get("social_fund") or {}),
+            jev_txt,
             _action_line(r.get("action", "")),
         ))
     lines.append("")
@@ -165,6 +169,7 @@ def _render_stock(lines: List[str], r: Dict[str, Any]) -> None:
         _fmt_num(q.get("anchor")), dev_txt,
         q.get("status", "N/A"), _fmt_num(q.get("pe"))))
     lines.append("")
+    render_social(lines, r.get("social_fund") or r.get("state", {}).get("social_fund") or {})
     lines.append("**新闻摘要（Search API 检索结果，尚未逐条人工核实）：**")
     lines.append("")
     if news.get("items"):
@@ -210,6 +215,8 @@ def _render_footer(lines: List[str]) -> None:
     lines.append("")
     lines.append("- 本报告不执行任何交易，只输出判断。")
     lines.append("- 事实层：价格/涨跌/锚价偏离来自腾讯行情公开接口与 ~/harness/anchor_status.json；新闻标题来自 Search API 检索结果，尚未逐条人工核实。")
+    lines.append("- 社保层：持仓取自东方财富十大流通股东公开接口（实时）；ETF 不适用该口径；"
+                 "「不在前十」不等于未持有，且披露存在滞后（季报口径）。")
     lines.append("- 推断层：JEV 置信度、动作建议、大盘方向均为模型输出，不是事实。")
     lines.append("- JEV 不可用时标记为 INSUFFICIENT_EVIDENCE，不解释为中性。")
     lines.append("- 锚价由用户维护，脚本只更新 current/prev_close，不改锚价本身。")
@@ -229,6 +236,10 @@ def render(result: Dict[str, Any]) -> str:
     lines.append("> 生成时间：%s（Asia/Shanghai）" % result.get("generated_at", ""))
     lines.append("> 报告日期：%s" % result.get("report_date", ""))
     lines.append("> 行情时间戳：%s" % (result.get("quote_timestamp") or "N/A"))
+    if result.get("mock_jev"):
+        lines.append("")
+        lines.append("> **本报告为 mock 运行：JEV 三问是占位结果（yes/no 各 0.50），"
+                     "不代表 AMD 决策模型判断。**")
     lines.append("")
     _render_market(lines, market)
     _render_summary(lines, rows)

@@ -6,13 +6,21 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- [新功能] src/data_provider/social_fund_live.py：按股票实时查询东财十大流通股东，提取社保组合持仓/增减/退出信号；ETF 显式标 not_applicable
+- [新功能] src/data_provider/social_fund_snapshot.py：本地归一化快照降级源，统一标注 coverage=stale_snapshot
+- [改进] src/data_provider/adapters.py：SocialFundDataSource 门面改为实时优先、失败回退快照并标明来源；data_provider 自行加载 .env，不再依赖调用方顺序
+- [改进] src/monitor/decide.py：社保数据源进程内单例，实时源故障只探测一次，避免逐票重复超时
+- [改进] src/monitor/jev_questions.py：社保 state 增加 status/coverage/as_of/exit_period/holders；问句区分「未进前十」「ETF 不适用」「数据不可用」「快照降级」
+- [改进] src/monitor/report_writer.py、src/monitor/social_fund_view.py：报告新增社保列与逐股段落，明确「不在名单 ≠ 未持有」
+- [改进] scripts/daily_commit_bot.py：每日以 mock JEV 跑通监测全链路，输出到 reports/monitor_shadow/，不占用 AMD 额度
+- [测试] src/monitor/tests/test_monitor.py：新增社保提取/门面降级/渲染/数据源缓存用例，共 43 项
 - [新功能] 全市场社保持仓观察：fetch_kline.py（东财前复权日 K，替代腾讯/补监控池股）+ observe_allmarket.py（141 只社保持仓股实时近似价 + QoQ 信号 + 监控池交叉），数据落 ~/harness/kline_tencent/，报告 01_报告与md/social_fund_allmarket_obs_*.md
 - [新功能] fetch_universe.py 新增 QoQ prev_shares / change_type_qoq 字段（读上季 normalized 算增减），backtest.py 信号分组优先用 change_type_qoq
-- [改进] src/monitor/run.py：banner 后检查 SOCIAL_FUND_DATA_DIR，外置盘未挂载时打印 [warn] 并降级 held=False（不阻塞）
+- [改进] src/monitor/run.py：banner 后输出社保数据源模式（实时优先 / 快照降级），不阻塞运行
 - [改进] .env 新增 SOCIAL_FUND_DATA_DIR 指向外置盘归一化目录（.env 不入库）
 - [新功能] src/data_provider/adapters.py：SocialSecurityFundDataSource 适配器（读外置盘归一化社保 JSON，fetch_holdings/fetch_fund_summary/fetch_stock_holders/fetch_changes）
 - [新功能] src/monitor/jev_questions.py：build_state 新增 social_fund 字段（held/funds_count/total_shares/latest_change/quarter），问题文本追加社保持仓句
-- [新功能] src/monitor/decide.py：judge_stock 自动读取社保持仓并注入 JEV state（数据源不可用时 held=False，不静默降级）
+- [新功能] src/monitor/decide.py：judge_stock 自动读取社保持仓并注入 JEV state（不可用时显式标 unavailable，不当作未持有）
 - [新功能] src/monitor/tests/test_monitor.py：TestSocialFundState 5 项（有持仓/无持仓/文本包含社保句/no_text 更新）
 - [测试] src/monitor/tests/test_monitor.py：22 项全过
 - [文档] reports/social_fund/daily_YYYYMMDD.md：社保持仓日报（监控池 8 只状态 + 新增/退出/增持/减持 diff + 异动 Top10）

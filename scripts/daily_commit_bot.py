@@ -29,8 +29,9 @@ from datetime import datetime, timezone, timedelta
 TZ = timezone(timedelta(hours=8))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINE = os.path.join(ROOT, "src", "engine", "daily_judge.py")
+MONITOR = os.path.join(ROOT, "src", "monitor", "run.py")
 SNAPSHOT = os.path.join(ROOT, "scripts", "daily_positions_snapshot.py")
-REPORTS_DIR = os.path.join(ROOT, "reports", "shadow")
+SHADOW_MONITOR_DIR = os.path.join(ROOT, "reports", "monitor_shadow")
 
 
 def run(cmd: list[str], cwd: str = ROOT, check: bool = True) -> subprocess.CompletedProcess:
@@ -78,6 +79,25 @@ def run_positions_snapshot(dry_run: bool) -> str:
         check=False,
     )
     return (proc.stdout + proc.stderr).strip()
+
+
+def run_monitor(today: str, dry_run: bool) -> str:
+    """生成 reports/monitor/YYYY-MM-DD.md。
+
+    用 --mock-jev 跑通行情/新闻/社保/渲染全链路，写入 reports/monitor_shadow/，
+    不额外消耗 AMD 额度、也不覆盖真实的 reports/monitor/ 报告。
+    真实 JEV 判断由收盘后的 heartbeat 自动化负责。
+    """
+    if dry_run:
+        return "[dry-run] would run monitor (mock jev)"
+    proc = subprocess.run(
+        [sys.executable, MONITOR, "--date", today, "--mock-jev", "--force"],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+        env={**os.environ, "MONITOR_REPORTS_DIR": SHADOW_MONITOR_DIR},
+    )
+    if proc.returncode != 0:
+        return "FAILED: %s" % (proc.stdout + proc.stderr)[-400:]
+    return "OK"
 
 
 def has_report_changes() -> bool:
@@ -145,6 +165,9 @@ def main() -> int:
 
     snap_result = run_positions_snapshot(args.dry_run)
     print(f"  持仓快照: {snap_result}")
+
+    monitor_result = run_monitor(today, args.dry_run)
+    print(f"  每日监测: {monitor_result}")
 
     if success:
         print("Engine OK")
