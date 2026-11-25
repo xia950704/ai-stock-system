@@ -12,6 +12,8 @@ from typing import Any, Dict, List
 
 TZ = timezone(timedelta(hours=8))
 from monitor.social_fund_view import render_social, short_social
+from monitor.price_call import render_price_calls
+from monitor.runtime_audit import render_model_facts
 
 REPORTS_DIR = os.path.expanduser(
     os.environ.get("MONITOR_REPORTS_DIR", "reports/monitor")
@@ -60,9 +62,11 @@ def _render_market(lines: List[str], market: Dict[str, Any]) -> None:
     lines.append("**已验证事实：**")
     lines.append("")
     for idx in market.get("indices", []):
-        lines.append("- %s（%s）：%.2f，涨跌 %+.2f%%" % (
+        turnover = idx.get("turnover_yi")
+        turnover_txt = "，成交额 %.0f 亿" % turnover if turnover is not None else ""
+        lines.append("- %s（%s）：%.2f，涨跌 %+.2f%%%s" % (
             idx.get("name"), idx.get("code"),
-            idx.get("price") or 0, idx.get("change_pct") or 0))
+            idx.get("price") or 0, idx.get("change_pct") or 0, turnover_txt))
     if not market.get("indices"):
         lines.append("- 指数行情不可用：%s" % (market.get("index_error") or "未知原因"))
     lines.append("- 关注池：%d 只上涨 / %d 只下跌" % (
@@ -155,7 +159,24 @@ def _is_directional(j: Dict[str, Any]) -> bool:
     return m is not None and float(m) >= MIN_MARGIN
 
 
-def _render_stock(lines: List[str], r: Dict[str, Any]) -> None:
+def _model_label(result: Dict[str, Any]) -> str:
+    """逐股段的模型标签：以运行期回显为准，不用写死的名字。"""
+    runtime = result.get("jev_runtime") or {}
+    requested = result.get("jev_model") or runtime.get("requested_model")
+    if runtime.get("mode") == "mock":
+        return "mock 决策模型"
+    served = runtime.get("served_models") or {}
+    if len(served) == 1 and requested in served:
+        return "%s 决策模型" % requested
+    if len(served) == 1:
+        return "%s 决策模型（请求 %s）" % (next(iter(served)), requested or "N/A")
+    if served:
+        return "%s 决策模型（回显混合）" % (requested or "N/A")
+    return "%s 决策模型（未回显）" % (requested or "N/A")
+
+
+def _render_stock(lines: List[str], r: Dict[str, Any],
+                  model_label: str = "AMD 决策模型") -> None:
     q = r.get("quote", {})
     news = r.get("news", {})
     lines.append("### %s（%s）" % (r.get("name"), r.get("code")))
@@ -181,7 +202,7 @@ def _render_stock(lines: List[str], r: Dict[str, Any]) -> None:
     else:
         lines.append("- 未抓到可用新闻（%s）" % (news.get("status") or "unknown"))
     lines.append("")
-    lines.append("**JEV 决策（AMD Clef 决策模型，mode=choice）：**")
+    lines.append("**JEV 决策（%s，mode=choice）：**" % model_label)
     lines.append("")
     lines.append("> 说明：choice 模式的 `confidence` 实测为两侧概率之差（margin），"
                  "非概率本身。margin ≥ 0.20 才视为方向性结论，"
@@ -225,6 +246,10 @@ def _render_footer(lines: List[str]) -> None:
     lines.append("")
 
 
+def _render_model_facts(lines: List[str], result: Dict[str, Any]) -> None:
+    render_model_facts(lines, result, _fmt_num)
+
+
 def render(result: Dict[str, Any]) -> str:
     """渲染完整监测报告。"""
     market = result.get("market", {})
@@ -236,17 +261,26 @@ def render(result: Dict[str, Any]) -> str:
     lines.append("> 生成时间：%s（Asia/Shanghai）" % result.get("generated_at", ""))
     lines.append("> 报告日期：%s" % result.get("report_date", ""))
     lines.append("> 行情时间戳：%s" % (result.get("quote_timestamp") or "N/A"))
+    _render_model_facts(lines, result)
     if result.get("mock_jev"):
         lines.append("")
         lines.append("> **本报告为 mock 运行：JEV 三问是占位结果（yes/no 各 0.50），"
                      "不代表 AMD 决策模型判断。**")
+    phase = result.get("session_phase")
+    if phase and phase != "post_close":
+        lines.append("")
+        lines.append("> **注意：本报告生成于 %s（%s），行情为盘中快照，"
+                     "不是当日收盘价；收盘后重跑会覆盖本文件。**" % (
+                         result.get("session_note") or phase, phase))
     lines.append("")
+    render_price_calls(lines, rows)
     _render_market(lines, market)
     _render_summary(lines, rows)
     lines.append("## C. 逐股明细")
     lines.append("")
+    model_label = _model_label(result)
     for r in rows:
-        _render_stock(lines, r)
+        _render_stock(lines, r, model_label)
     _render_focus(lines, rows)
     _render_footer(lines)
     return "\n".join(lines)

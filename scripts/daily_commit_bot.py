@@ -2,10 +2,11 @@
 """Daily commit bot for ai-stock-system.
 
 Keeps the repository alive by:
-1. Running the daily_judge engine in real mode (real JEV + real Search API)
+1. Running the daily_judge engine as a mock probe (no API quota)
 2. Running the daily positions snapshot script
-2. Committing any new report as a daily shadow run
-3. Committing a fix-style message if the engine fails
+3. Running the monitor in mock mode into reports/monitor_shadow/
+4. Committing any new report as a daily shadow run
+5. Committing a fix-style message if the engine fails
 
 Usage:
     python3 scripts/daily_commit_bot.py            # run and commit if changed
@@ -13,7 +14,12 @@ Usage:
     python3 scripts/daily_commit_bot.py --install-cron  # add crontab entry
 
 Design:
-  - Uses --mock-jev and --mock-search to avoid burning real API quota daily.
+  - Engine probe and monitor run use --mock-jev/--mock-search: this bot only
+    keeps the repository alive and proves the pipeline assembles. Real decision
+    calls belong to the post-close heartbeat run (real JEV, RPM 5 serial).
+  - The cron entry runs at 16:10, after the 15:40 heartbeat has finished
+    writing reports/monitor/. Running at 15:40 would race the real monitor and
+    let `git add reports/` capture half-written JSON.
   - Only stages reports/ (and this script's own changes if it changes).
   - Never stages user-modified files under src/ or p*-audit/.
 """
@@ -40,7 +46,7 @@ CRONTAB_MARKER = "# ── AI股票系统 daily commit bot ──"
 def _build_cron_line(root: str) -> str:
     """构建 crontab 条目，路径使用指定 root（支持 AI_STOCK_SYSTEM_ROOT）。"""
     return (
-        "0 13 * * * cd {root} && "
+        "10 16 * * 1-5 cd {root} && "
         "/usr/bin/python3 {root}/scripts/daily_commit_bot.py "
         ">> {root}/scratch/daily_commit_bot.log 2>&1"
     ).format(root=root)
@@ -66,12 +72,22 @@ def has_git_repo() -> bool:
 
 
 def run_engine(today: str, dry_run: bool) -> tuple[bool, str]:
-    """Run the engine in real mode; returns (success, log)."""
+    """Run the engine probe in mock mode; returns (success, log).
+
+    Real JEV calls here would spend the daily quota on a repository-keeping
+    job and would make "Engine FAILED" mean "model was busy". The real
+    judgment run is the post-close monitor / heartbeat.
+    """
+    if dry_run:
+        return True, "[dry-run] would run engine probe (mock jev / mock search)"
     cmd = [
         sys.executable,
         ENGINE,
         "--date", today,
+        "--mock-jev",
+        "--mock-search",
         "--json",
+        "--force",
     ]
     proc = run(cmd, check=False)
     log = proc.stdout + proc.stderr
@@ -102,6 +118,12 @@ def run_monitor(today: str, dry_run: bool) -> str:
     """
     if dry_run:
         return "[dry-run] would run monitor (mock jev)"
+    sys.path.insert(0, os.path.join(ROOT, "src"))
+    from monitor.session_guard import session_status
+
+    status = session_status()
+    if status["phase"] != "post_close":
+        return "SKIP: %s（%s）" % (status["phase"], status["note"])
     proc = subprocess.run(
         [sys.executable, MONITOR, "--date", today, "--mock-jev", "--force"],
         cwd=ROOT, capture_output=True, text=True, check=False,
@@ -120,6 +142,22 @@ def has_report_changes() -> bool:
     return bool(out.stdout.strip())
 
 
+def real_monitor_running() -> bool:
+    """真实监测是否仍在运行（持有 instance_lock）。
+
+    16:10 已避开 15:40 的 heartbeat，但模型慢时真实监测可能拖到更晚。
+    此时 git add reports/ 会抓到写了一半的报告，因此宁可跳过当天提交。
+    """
+    sys.path.insert(0, os.path.join(ROOT, "src"))
+    from monitor import instance_lock
+
+    fd = instance_lock.acquire()
+    if fd is None:
+        return True
+    instance_lock.release(fd)
+    return False
+
+
 def stage_and_commit(message: str, dry_run: bool) -> None:
     if dry_run:
         print(f"[dry-run] would commit: {message}")
@@ -134,13 +172,18 @@ def install_cron() -> int:
     proc = run(["crontab", "-l"], check=False)
     current = proc.stdout if proc.returncode == 0 else ""
 
-    if CRONTAB_MARKER in current and cron_line in current:
+    lines = current.rstrip("\n").splitlines()
+    stale = [l for l in lines if "daily_commit_bot.py" in l and l != cron_line]
+    if cron_line in lines:
         print("Crontab entry already exists.")
         return 0
-
-    lines = current.rstrip("\n").splitlines()
-    if CRONTAB_MARKER not in current:
-        lines.append(CRONTAB_MARKER)
+    if stale:
+        # 旧条目（13:00 午休档）会生成盘中快照报告，安装时一并替换掉。
+        # 新条目排在 16:10，避开 15:40 的 heartbeat 真实监测。
+        lines = [l for l in lines if l not in stale]
+        print("Replacing stale cron line(s): %d" % len(stale))
+    lines = [l for l in lines if l.strip() != CRONTAB_MARKER]
+    lines.append(CRONTAB_MARKER)
     lines.append(cron_line)
     new_cron = "\n".join(lines) + "\n"
     proc = subprocess.run(["crontab"], input=new_cron, text=True, capture_output=True)
@@ -180,6 +223,9 @@ def main() -> int:
         print("Engine OK")
         if not has_report_changes():
             print("No report changes; skipping commit.")
+            return 0
+        if real_monitor_running():
+            print("真实监测仍在运行，跳过本次提交（避免提交写了一半的报告）。")
             return 0
         stage_and_commit(f"chore: daily shadow run {today}", args.dry_run)
     else:

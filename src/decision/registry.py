@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """P4 Decision Model 注册表 (P4-3, 6.4)。
 
-当前状态：空候选列表，等待用户填写。
-Codex 不自动填充、不自动选择、不自动调用候选模型。
+当前状态：已登记 AMD 三路决策模型（Clef 主 / d3 / d3-flash 兜底）。
+注册表只描述「允许用哪些模型、能发什么数据」；
+Codex 不自动新增模型、不自动改 primary、不静默切换成别的模型。
 """
 import json
 import os

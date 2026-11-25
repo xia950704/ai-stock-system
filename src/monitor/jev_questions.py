@@ -22,44 +22,22 @@ if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
 from engine import jev_adapter
+from monitor.jev_rate import BACKOFF_BASE_S
+from monitor import runtime_audit
+from monitor.social_fund_signal import social_fund_text
 
-# ---- JEV 调用重试与限速配置（与 src/decision/adapter.py 同口径）----
-JEV_MAX_RETRIES = int(os.environ.get("JEV_MAX_RETRIES", "5"))
-JEV_BACKOFF_BASE_S = float(os.environ.get("JEV_BACKOFF_BASE_S", "4.0"))
-JEV_INTER_CALL_DELAY_S = float(os.environ.get("JEV_INTER_CALL_DELAY_S", "3.0"))
+# ---- 限速（实现在 jev_rate.py，这里再导出以保持测试/调用方兼容）----
+from monitor.jev_rate import (  # noqa: E402,F401
+    INTERVAL_S as JEV_INTER_CALL_DELAY_S,
+    MAX_RETRIES as JEV_MAX_RETRIES,
+    RPM as JEV_RPM,
+    _BUCKET_RATE as _JEV_BUCKET_RATE,
+    _acquire_token as _jev_acquire_token,
+)
+JEV_MODEL = os.environ.get("MONITOR_JEV_MODEL", "")
 
 _JEV_RETRYABLE_ERROR_CODES = {"timeout", "transport", "bridge_error",
                               "rate_limit", "server_error"}
-
-_JEV_BUCKET_RATE = float(os.environ.get("JEV_BUCKET_RATE", 1.0 / 3.0))
-_JEV_BUCKET_LOCK = __import__("threading").Lock()
-_JEV_BUCKET_NEXT_ALLOWED = 0.0
-
-
-def _jev_acquire_token(timeout_s: float = 30.0) -> bool:
-    """线程安全的调用间隔闸门（stdlib threading + time.monotonic）。
-
-    依据：AMD global_concurrency_rate_limit 与现有 JEV_INTER_CALL_DELAY_S=3.0
-    （≈ 1/3 req/s）。间隔取 max(1/rate, JEV_INTER_CALL_DELAY_S)。
-
-    必须在真实请求**之前**调用：放在请求之后只能拖慢下一次循环，
-    对本次请求的突发没有任何约束。
-    """
-    global _JEV_BUCKET_NEXT_ALLOWED
-    deadline = time.monotonic() + timeout_s
-    while True:
-        with _JEV_BUCKET_LOCK:
-            now = time.monotonic()
-            if now >= _JEV_BUCKET_NEXT_ALLOWED:
-                # 桶内有 token：放行，并预留下一个 token 的可用时刻
-                interval = max(1.0 / max(_JEV_BUCKET_RATE, 1e-6), JEV_INTER_CALL_DELAY_S)
-                _JEV_BUCKET_NEXT_ALLOWED = now + interval
-                return True
-            wait = _JEV_BUCKET_NEXT_ALLOWED - now
-        if time.monotonic() >= deadline:
-            return False
-        time.sleep(min(wait, 0.5))
-
 
 def _classify_result_error(result: Dict[str, Any]) -> str:
     """把 jev_adapter 原始返回归一化为 error_code。
@@ -142,50 +120,6 @@ def build_state(quote: Dict[str, Any], news: Dict[str, Any],
             ],
         },
     }
-
-
-_CHANGE_CN = {"new": "新进", "increase": "增持", "decrease": "减持",
-              "unchanged": "持有不变", "exit": "跌出前十", "none": "无"}
-
-
-def social_fund_text(social_fund: Optional[Dict[str, Any]]) -> str:
-    """把社保信号转成一句事实描述（区分四种口径，避免误导模型）。"""
-    sf = social_fund or {}
-    status = sf.get("status") or ("ok" if sf.get("held") else "none")
-    coverage = sf.get("coverage", "")
-    if status == "not_applicable":
-        return "社保基金观察：该标的为 ETF，不适用十大流通股东口径。"
-    if status == "unavailable":
-        return "社保基金观察：实时数据不可用（%s），不能据此推断未持有。" % (
-            (sf.get("error") or "unknown")[:80])
-    if sf.get("held"):
-        holders = "、".join(
-            "%s %s 股（%s）" % (h.get("fund_name", ""), "{:,}".format(int(h.get("shares", 0))),
-                               _CHANGE_CN.get(h.get("change_type", "unchanged"),
-                                              h.get("change_type", "")))
-            for h in (sf.get("holders") or [])[:5])
-        text = "社保基金观察：%s 共 %s 家组合进入十大流通股东，合计 %s 股（%s），最新变动：%s，报告期 %s。" % (
-            sf.get("quarter", ""), sf.get("funds_count", 0),
-            "{:,}".format(int(sf.get("total_shares", 0))),
-            "{:+,}".format(int(sf.get("change_shares", 0))),
-            _CHANGE_CN.get(sf.get("latest_change", "none"),
-                           sf.get("latest_change", "none")),
-            sf.get("as_of") or sf.get("quarter", ""))
-        if holders:
-            text += "组合明细：%s。" % holders
-        if coverage == "stale_snapshot" or status == "degraded":
-            text += "（注意：此为本地快照口径，数据可能残缺。）"
-        return text
-    if sf.get("exit_period"):
-        return ("社保基金观察：最新报告期 %s 十大流通股东中未见社保组合，"
-                "上一持有期为 %s；跌出前十不等于清仓。" % (
-                    sf.get("as_of") or sf.get("quarter") or "N/A", sf.get("exit_period")))
-    if coverage == "stale_snapshot" or status == "degraded":
-        return ("社保基金观察：本地快照中该票无记录（快照已知残缺），"
-                "不能据此推断未持有。")
-    return ("社保基金观察：最新报告期 %s 十大流通股东中未见社保组合；"
-            "该口径仅覆盖前十大，不等于未持有。" % (sf.get("as_of") or "N/A"))
-
 
 
 def _question_text(kind: str, quote: Dict[str, Any], news: Dict[str, Any],
@@ -276,8 +210,8 @@ def run_jev(state: Dict[str, Any], kind: str, quote: Dict[str, Any],
 
     内置重试/退避：对 429 / transport / bridge_error 等瞬时错误按
     4s / 8s / 12s / 16s / 20s 退避重试（与 src/decision/adapter.py 同口径）。
-    真实调用之间额外加 JEV_INTER_CALL_DELAY_S 间隔，避免触发 AMD
-    global_concurrency_rate_limit。
+    真实调用之间额外加 JEV_INTER_CALL_DELAY_S 间隔（默认 5 RPM = 12s），
+    避免触发 AMD global_concurrency_rate_limit 或更紧的上游 RPM 限制。
     """
     q = _question_text(kind, quote, news, market, social_fund=social_fund)
     nt = _no_text(kind, quote)
@@ -296,25 +230,34 @@ def run_jev(state: Dict[str, Any], kind: str, quote: Dict[str, Any],
             },
         }
     last_result = None
+    model = JEV_MODEL or jev_adapter.DEFAULT_MODEL
+    attempts = 0
+    rate_limited = 0
+    call_at = None
+    started = time.monotonic()
     for attempt in range(JEV_MAX_RETRIES):
         # 限速：每次真实请求前先过闸门；mock 不消耗配额，直接跳过。
         if not use_mock:
             acquired = _jev_acquire_token(
-                timeout_s=max(60.0, JEV_BACKOFF_BASE_S * JEV_MAX_RETRIES))
+                timeout_s=max(60.0, BACKOFF_BASE_S * JEV_MAX_RETRIES))
             if not acquired:
                 print("  JEV token bucket acquire timed out for %s [%s]" % (
                     quote.get("code"), kind))
                 last_result = {"ok": False, "error_code": "rate_gate_timeout",
                                "error_message": "本地限速闸门等待超时"}
                 break
+        attempts += 1
+        call_at = runtime_audit.elapsed_s()
         r = jev_adapter.jev_yes_no(state=state, question=q, no_text=nt,
-                                   mode="choice", use_mock=use_mock,
+                                   mode="choice", model=model, use_mock=use_mock,
                                    mock_response=mock_response)
         last_result = r
+        if _classify_result_error(r) == "rate_limit":
+            rate_limited += 1
         if r.get("ok"):
             break
         if _is_retryable(r) and attempt < JEV_MAX_RETRIES - 1:
-            wait = JEV_BACKOFF_BASE_S * (attempt + 1)
+            wait = BACKOFF_BASE_S * (attempt + 1)
             print("  JEV retry %d/%d for %s [%s] in %.0fs: %s" % (
                 attempt + 1, JEV_MAX_RETRIES, quote.get("code"), kind,
                 wait, (r.get("error_message") or r.get("detail") or "")[:80]))
@@ -324,4 +267,13 @@ def run_jev(state: Dict[str, Any], kind: str, quote: Dict[str, Any],
 
     parsed = _parse_choice(last_result)
     parsed["question"] = q
+    # 运行期口径：请求的模型名不一定等于供应商实际服务的模型。
+    parsed["requested_model"] = model
+    parsed["served_model"] = (last_result or {}).get("model") or None
+    parsed["attempts"] = attempts
+    parsed["rate_limited"] = rate_limited
+    parsed["elapsed_s"] = round(time.monotonic() - started, 2)
+    if call_at is not None:
+        parsed["at_s"] = round(call_at, 2)
+    parsed["mode"] = "mock" if use_mock else "real"
     return parsed

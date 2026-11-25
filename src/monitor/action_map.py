@@ -127,6 +127,9 @@ def map_action(jev: Dict[str, Any], quote: Dict[str, Any]) -> Dict[str, Any]:
 
     # JEV 无方向性「yes」结论 → 回落锚价分档
     band = _price_band_action(quote)
+    conflict = _jev_conflict(band["action"], entry_j, add_j, reduce_j)
+    if conflict:
+        band["reason"] += "；" + conflict
     yes_margins = []
     no_margins = []
     for j in (entry_j, add_j, reduce_j):
@@ -151,6 +154,31 @@ def map_action(jev: Dict[str, Any], quote: Dict[str, Any]) -> Dict[str, Any]:
     else:
         band["reason"] += "；JEV 未给出可用结论"
     return band
+
+
+def _jev_conflict(band_action: str, *jes: Dict[str, Any]) -> str:
+    """价格分档与 JEV 结论方向相反时，给出一句显式分歧说明。
+
+    典型场景：价格远低于锚价（分档给建仓），但 JEV 的 entry/add 都是 no、
+    reduce 却倾向 yes。此时不能只报「建仓」，必须让人看到两个信号在打架。
+    """
+    entry_j, add_j, reduce_j = jes
+    # 近似阈值：0.15 已足以说明「不是抛硬币」，避免漏掉弱但方向一致的信号
+    near = MIN_MARGIN * 0.75
+    if band_action == ACTION_ENTRY:
+        vetoed = (entry_j.get("ok") and entry_j.get("answer") == "no"
+                  and (_margin_of(entry_j) or 0) >= near)
+        reducing = (reduce_j.get("ok") and reduce_j.get("answer") == "yes"
+                    and (_margin_of(reduce_j) or 0) >= near)
+        if vetoed or reducing:
+            msg = "分歧：JEV 不支持建仓" if vetoed else "分歧：JEV 倾向减仓"
+            msg += "，本动作仅由价格分档触发，需人工确认"
+            return msg
+    if band_action in (ACTION_REDUCE, ACTION_EXIT):
+        if (entry_j.get("ok") and entry_j.get("answer") == "yes"
+                and (_margin_of(entry_j) or 0) >= MIN_MARGIN):
+            return "分歧：JEV 明确支持建仓，本动作仅由价格分档触发"
+    return ""
 
 
 def _margin_of(j: Dict[str, Any]) -> Optional[float]:

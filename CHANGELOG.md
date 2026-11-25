@@ -6,6 +6,28 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- [新功能] 报告头与 JSON 记录运行期模型口径：jev_runtime 汇总请求模型、供应商回显模型（served_models）、实际调用次数/重试/429 次数、时间窗与实际 RPM，配置值不再冒充实测值
+- [改进] src/monitor/jev_questions.py：每次 JEV 调用记录 requested_model/served_model/attempts/rate_limited/elapsed_s
+- [新功能] src/monitor/runtime_audit.py：新增 summarize_runtime()/render_model_facts()，汇总期望模型、供应商回显模型、调用/重试/429 次数与实际 RPM
+- [改进] src/monitor/runtime_audit.py：实际速率改用「相邻调用首尾跨度」算稳态 RPM，避免短批次被 calls/window 高估（3 次 24s = 5.00 RPM，而非 6.58）
+- [改进] src/monitor/jev_rate.py：限速闸门拆为独立模块（RPM 5 → 12s/次），jev_questions 再导出保持导入兼容；自动加载仓库 .env 的 MONITOR_JEV_RPM/MONITOR_JEV_MODEL
+- [修复] src/monitor/jev_rate.py：限速闸门改为跨进程共享（scratch/jev_rate_gate.json + fcntl.flock，墙钟时间原地写入），收盘 cron 与 heartbeat 并发时共用同一份 5 RPM 预算，不再叠成 10 RPM
+- [修复] src/monitor/jev_rate.py：闸门状态里出现过远的未来时刻（时钟回拨/脏文件）时自动失效重置，避免整条链路被卡死
+- [修复] src/monitor/run.py：午休（lunch_break）默认跳过，避免生成上午收盘快照报告；--force 仍可强制运行
+- [新功能] src/monitor/instance_lock.py：真实运行加单实例锁（scratch/monitor_instance.lock），收盘 cron 与 heartbeat 撞车时第二路直接跳过，避免整轮 24 问被跑两遍
+- [改进] src/monitor/social_fund_signal.py：社保事实句拆为独立模块，供 JEV 问句与报告共用
+- [改进] src/monitor/report_writer.py：报告头新增「决策模型」「调用速率」两行；mock 运行不计 RPM，模型未回显时显式写「未回显」
+- [修复] src/monitor/report_writer.py：逐股段不再写死「AMD Clef 决策模型」，改为按请求模型与供应商回显动态显示（mock / 回显混合 / 未回显都如实标）
+- [改进] src/monitor/jev_questions.py：限速统一为 MONITOR_JEV_RPM 单旋钮，默认 5 RPM 串行 12s/次；MONITOR_JEV_MODEL 可覆盖模型名
+- [改进] src/monitor/price_call.py：报告新增 B0「直接结论与参考单价」，参考价以现价 ±3% 推算，深跌时提示锚价需人工复核；依据列取真实 action_basis，价格分档不再误标为 JEV
+- [改进] src/monitor/market.py：指数成交额按单指数展示（字段 37），明确四大指数成分重叠不可加总
+- [改进] src/monitor/report_writer.py：盘中快照报告显式标注「不是当日收盘价」
+- [改进] src/monitor/action_map.py：价格分档与 JEV 方向相反时输出显式分歧说明
+- [改进] scripts/daily_commit_bot.py：改到 16:10（避开 15:40 heartbeat 真实监测）、交易时段自动跳过、mock 引擎探针，安装时替换旧的 13:00 条目
+- [修复] scripts/daily_commit_bot.py：--dry-run 下不再真实执行引擎（原先会写 reports/shadow/ 并消耗真实数据源），只打印计划
+- [测试] src/monitor/tests/test_monitor.py：新增运行期模型/速率口径、参考单价、快照标记、成交额口径、跨进程限速闸门、单实例锁、午休时段识别、run() 装配冒烟用例，共 74 项
+- [测试] p4-audit/tests/test_backtest.py：R1 旧断言「空注册表=0」在 registry.json 落地后必然失败，改为校验已注册模型与 primary 一致性；新增 R1b 覆盖文件缺失回退空注册表
+- [文档] src/decision/registry.py：模块说明从「空候选列表，等待填写」更新为已登记 AMD 三路模型的实际状态
 - [新功能] src/data_provider/social_fund_live.py：按股票实时查询东财十大流通股东，提取社保组合持仓/增减/退出信号；ETF 显式标 not_applicable
 - [新功能] src/data_provider/social_fund_snapshot.py：本地归一化快照降级源，统一标注 coverage=stale_snapshot
 - [改进] src/data_provider/adapters.py：SocialFundDataSource 门面改为实时优先、失败回退快照并标明来源；data_provider 自行加载 .env，不再依赖调用方顺序

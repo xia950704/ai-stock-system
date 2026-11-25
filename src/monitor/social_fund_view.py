@@ -2,7 +2,7 @@
 """监测报告里的社保基金块渲染（汇总列 + 逐股段落）。
 
 从 report_writer.py 拆出，保持单文件 <300 行；渲染口径与
-jev_questions.social_fund_text 共用同一套状态语义。
+social_fund_signal.social_fund_text 共用同一套状态语义。
 """
 from typing import Any, Dict, List
 
@@ -34,7 +34,7 @@ def short_social(sf: Dict[str, Any]) -> str:
 
 def render_social(lines: List[str], sf: Dict[str, Any]) -> None:
     """逐股社保段落：事实 + 口径限制 + 推断边界。"""
-    from monitor.jev_questions import social_fund_text
+    from monitor.social_fund_signal import social_fund_text
 
     lines.append("**社保基金观察（东财十大流通股东口径）：**")
     lines.append("")

@@ -39,6 +39,19 @@ def fetch_indices() -> List[Dict[str, Any]]:
     except Exception as e:
         return [{"code": "ALL", "name": "指数抓取失败", "error": str(e)[:120]}]
 
+    rows = parse_index_raw(raw)
+    if not rows:
+        return [{"code": "ALL", "name": "指数抓取失败", "error": "返回体无可解析指数"}]
+    return rows
+
+
+def parse_index_raw(raw: str) -> List[Dict[str, Any]]:
+    """解析腾讯指数行情文本（纯函数，便于离线测试）。
+
+    成交额取字段 37：单位为万元，换算成亿元后按**单个指数**展示。
+    上证/深成/沪深300/创业板成分高度重叠，加总没有经济含义，不要汇总成全市场成交额。
+    """
+
     out: List[Dict[str, Any]] = []
     for line in raw.strip().split("\n"):
         if "=" not in line:
@@ -49,6 +62,7 @@ def fetch_indices() -> List[Dict[str, Any]]:
         if len(fields) < 33:
             continue
         try:
+            amount_wan = float(fields[37]) if len(fields) > 37 and fields[37] else None
             out.append({
                 "code": sym,
                 "name": fields[1],
@@ -56,6 +70,7 @@ def fetch_indices() -> List[Dict[str, Any]]:
                 "prev_close": float(fields[4]) if fields[4] else None,
                 "change_pct": float(fields[32]) if fields[32] else None,
                 "timestamp": fields[30] if len(fields) > 30 else None,
+                "turnover_yi": round(amount_wan / 10000.0, 1) if amount_wan else None,
             })
         except (ValueError, TypeError):
             continue
@@ -133,6 +148,11 @@ def build_market_context(quotes: List[Dict[str, Any]]) -> Dict[str, Any]:
         summary_parts.append("四大指数均%s，均值 %+.2f%%" % (index_bias, avg_index_chg))
     else:
         summary_parts.append("指数行情不可用")
+    turnover = [(i.get("name"), i.get("turnover_yi")) for i in index_rows
+                if i.get("turnover_yi") is not None]
+    if turnover:
+        summary_parts.append("成交额（单指数口径）：%s" % "，".join(
+            "%s %.0f 亿" % (n, v) for n, v in turnover))
     if pool_chg:
         summary_parts.append("关注池 %d 涨 / %d 跌" % (pool_up, pool_down))
     summary_parts.append("本地池锚价聚合判断：%s" % local.get("verdict", "无法判断"))
@@ -155,7 +175,7 @@ def build_market_context(quotes: List[Dict[str, Any]]) -> Dict[str, Any]:
         "summary": "；".join(summary_parts),
         "fact_vs_inference": {
             "facts": [
-                "四大指数实时涨跌幅（腾讯行情公开接口）",
+                "四大指数实时涨跌幅与单指数成交额（腾讯行情公开接口）",
                 "关注池 %d 只个股实时涨跌幅" % len(pool_chg),
                 "各股锚价与锚价偏离（~/harness/anchor_status.json）",
             ],
@@ -193,5 +213,7 @@ def _monitor_limitations(has_index: bool) -> List[str]:
     out = []
     if not has_index:
         out.append("未抓到真实指数行情，大盘方向仅由本地池聚合推断")
-    out.append("无成交额与市场级涨跌家数，池内涨跌统计不等于全市场广度")
+    else:
+        out.append("指数成交额为单指数口径，四大指数成分重叠，不可加总为全市场成交额")
+    out.append("未接入市场级涨跌家数，池内 4-8 只标的的涨跌统计不等于全市场广度")
     return out

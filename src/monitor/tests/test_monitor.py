@@ -20,7 +20,8 @@ _SRC = os.path.dirname(os.path.dirname(_HERE))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from monitor import action_map, jev_questions, report_writer, session_guard
+from monitor import (action_map, jev_questions, market, price_call, report_writer,
+                     runtime_audit, session_guard)
 
 
 def _ok(choice="no", yes=0.4, no=0.6):
@@ -349,6 +350,317 @@ class TestSocialFundReport(unittest.TestCase):
         self.assertIn("恩华药业", md)
 
 
+class TestPriceCall(unittest.TestCase):
+    """直接结论与参考单价：价位必须围绕现价，不能落在现价之上。"""
+
+    def _row(self, action, price, anchor, dev, basis="jev_entry"):
+        return {"code": "sz002422", "name": "科伦药业", "action": action,
+                "action_basis": basis,
+                "quote": {"code": "sz002422", "price": price, "anchor": anchor,
+                          "deviation": dev}}
+
+    def test_entry_band_centred_on_spot(self):
+        head, ref, basis = price_call._verdict_core(
+            self._row("CONSIDER_ENTRY", 43.42, 42.0, 3.38))
+        self.assertIn("建仓", head)
+        self.assertIn("参考单价", ref)
+        self.assertEqual(basis, "JEV 建仓")
+        lo, hi = [float(x) for x in ref.split("参考单价 ")[1].split(" 元")[0].split(" ~ ")]
+        self.assertLess(lo, 43.42)
+        self.assertGreater(hi, 43.42)
+        # 必须以现价为中心，不能因为锚价偏低而系统性上移
+        self.assertLess(hi, 43.42 * 1.05)
+
+    def test_deep_discount_does_not_price_above_spot(self):
+        """荣昌场景：现价 85.51 远低于锚价 114，参考价不得高于现价。"""
+        head, ref, _ = price_call._verdict_core(
+            self._row("CONSIDER_ENTRY", 85.51, 114.0, -24.99))
+        lo, hi = [float(x) for x in ref.split("参考单价 ")[1].split(" 元")[0].split(" ~ ")]
+        self.assertLess(hi, 85.51 * 1.05)
+        self.assertIn("锚价", ref)
+        self.assertIn("人工复核", ref)
+
+    def test_reduce_band_centred_on_spot(self):
+        head, ref, _ = price_call._verdict_core(
+            self._row("CONSIDER_REDUCE", 24.28, 27.0, -10.07))
+        self.assertIn("减仓", head)
+        lo, hi = [float(x) for x in ref.split("参考单价 ")[1].split(" 元")[0].split(" ~ ")]
+        self.assertLess(lo, 24.28)
+        self.assertGreater(hi, 24.28)
+
+    def test_no_anchor_explicit(self):
+        head, ref, basis = price_call._verdict_core(
+            self._row("INSUFFICIENT_EVIDENCE", 1.24, None, None,
+                      basis="no_anchor"))
+        self.assertEqual(basis, "无锚价")
+        self.assertIn("N/A", ref)
+
+    def test_price_band_basis_is_not_labelled_jev(self):
+        """价格分档触发的建仓，不能标成 JEV 触发。"""
+        _, _, basis = price_call._verdict_core(
+            self._row("CONSIDER_ENTRY", 43.42, 50.0, -13.16, basis="price_band"))
+        self.assertEqual(basis, "价格分档")
+
+    def test_missing_basis_is_not_assumed_jev(self):
+        row = self._row("CONSIDER_ENTRY", 43.42, 42.0, 3.38)
+        row.pop("action_basis")
+        _, _, basis = price_call._verdict_core(row)
+        self.assertEqual(basis, "未知触发")
+
+    def test_section_renders_table(self):
+        lines = []
+        price_call.render_price_calls(
+            lines, [self._row("CONSIDER_ENTRY", 43.42, 42.0, 3.38)])
+        md = "\n".join(lines)
+        self.assertIn("直接结论与参考单价", md)
+        self.assertIn("科伦药业", md)
+        self.assertIn("不是实盘指令", md)
+
+
+class TestSnapshotMarker(unittest.TestCase):
+    """盘中快照必须在报告顶部显式标注，避免被当成收盘价。"""
+
+    def _result(self, phase, note):
+        return {"generated_at": "2026-11-25 11:50:00", "report_date": "2026-11-25",
+                "quote_timestamp": "20261125115005", "session_phase": phase,
+                "session_note": note, "market": {"indices": []}, "stocks": []}
+
+    def test_lunch_break_marked_as_snapshot(self):
+        md = report_writer.render(self._result("lunch_break", "午休 11:30-13:00"))
+        self.assertIn("盘中快照", md)
+        self.assertIn("不是当日收盘价", md)
+
+    def test_post_close_not_marked(self):
+        md = report_writer.render(self._result("post_close", "收盘后 15:00 之后"))
+        self.assertNotIn("盘中快照", md)
+
+
+class TestRateProfile(unittest.TestCase):
+    """限速只有一个旋钮：RPM 5 -> 12s/次，防止改模型后静默提速吃 429。"""
+
+    def test_default_profile_is_rpm5_serial(self):
+        self.assertEqual(jev_questions.JEV_RPM, 5.0)
+        self.assertEqual(jev_questions.JEV_INTER_CALL_DELAY_S, 12.0)
+        self.assertAlmostEqual(jev_questions._JEV_BUCKET_RATE, 5.0 / 60.0)
+
+    def test_24_calls_take_about_5_minutes(self):
+        # 8 只 × 3 问 = 24 次；RPM 5 串行 => 约 4.6 分钟
+        minutes = 24 * jev_questions.JEV_INTER_CALL_DELAY_S / 60.0
+        self.assertLess(minutes, 6)
+
+    def test_env_file_is_loaded_for_rate_config(self):
+        """.env 里的 MONITOR_JEV_RPM 必须真的生效，而不是写了没人读。"""
+        from monitor import jev_rate
+        self.assertTrue(os.path.isfile(jev_rate._REPO_ROOT + "/.env"))
+        self.assertEqual(jev_rate._MIN_INTERVAL_S, 60.0 / max(jev_rate.RPM, 1e-6))
+
+    def test_gate_state_survives_across_processes(self):
+        """跨进程共享预算：B 进程必须等 A 进程占用的那个间隔。"""
+        import json
+        import tempfile
+        import time as _time
+        from monitor import jev_rate
+
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = os.path.join(tmp, "gate.json")
+            with mock.patch.object(jev_rate, "GATE_PATH", gate), \
+                    mock.patch.object(jev_rate, "INTERVAL_S", 0.4), \
+                    mock.patch.object(jev_rate, "_BUCKET_RATE", 1.0):
+                self.assertTrue(jev_rate._acquire_token(timeout_s=5))
+                with open(gate, encoding="utf-8") as f:
+                    self.assertIn("next_allowed", json.load(f))
+                started = _time.monotonic()
+                self.assertTrue(jev_rate._acquire_token(timeout_s=5))
+                self.assertGreaterEqual(_time.monotonic() - started, 0.35)
+
+    def test_gate_recovers_from_far_future_timestamp(self):
+        """脏状态留下很远的未来时刻时不能把整条链路卡死。"""
+        import json
+        import tempfile
+        import time as _time
+        from monitor import jev_rate
+
+        with tempfile.TemporaryDirectory() as tmp:
+            gate = os.path.join(tmp, "gate.json")
+            with open(gate, "w", encoding="utf-8") as f:
+                json.dump({"next_allowed": _time.time() + 3600}, f)
+            with mock.patch.object(jev_rate, "GATE_PATH", gate), \
+                    mock.patch.object(jev_rate, "INTERVAL_S", 0.0), \
+                    mock.patch.object(jev_rate, "_BUCKET_RATE", 1e6):
+                started = _time.monotonic()
+                self.assertTrue(jev_rate._acquire_token(timeout_s=5))
+                self.assertLess(_time.monotonic() - started, 1.0)
+
+
+class TestRuntimeAudit(unittest.TestCase):
+    """模型与速率口径：报告写实测，不拿配置值冒充实测值。"""
+
+    def _stock(self, served="Clef", attempts=1, rate_limited=0, ok=True,
+               mode="real", offsets=None):
+        rows = {}
+        for idx, kind in enumerate(("entry", "add", "reduce")):
+            rows[kind] = {"ok": ok, "served_model": served, "attempts": attempts,
+                          "rate_limited": rate_limited, "mode": mode}
+            if offsets:
+                rows[kind]["at_s"] = offsets[idx]
+        return {"code": "sh600276", "jev": rows}
+
+    def test_summarize_counts_calls_retries_and_rpm(self):
+        stocks = [self._stock(served="Clef", attempts=2, rate_limited=1,
+                              offsets=[0.0, 12.0, 24.0]),
+                  self._stock(served="d3-flash",
+                              offsets=[36.0, 48.0, 60.0])]
+        rt = runtime_audit.summarize_runtime(stocks, "Clef", 5.0, 12.0, 90.0)
+        self.assertEqual(rt["calls"], 6)
+        self.assertEqual(rt["attempts"], 9)
+        self.assertEqual(rt["retries"], 3)
+        self.assertEqual(rt["rate_limited"], 3)
+        self.assertEqual(rt["served_models"], {"Clef": 3, "d3-flash": 3})
+        # 6 次调用跨 60s，间隔 12s => 首尾口径 5.00 RPM
+        self.assertEqual(rt["effective_rpm"], 5.0)
+        self.assertEqual(rt["span_s"], 60.0)
+        self.assertGreater(rt["gross_rpm"], 0)
+        self.assertEqual(rt["configured_rpm"], 5.0)
+        self.assertTrue(rt["serial"])
+        self.assertEqual(rt["mode"], "real")
+
+    def test_without_offsets_falls_back_to_gross_rpm(self):
+        """旧 JSON 没有 at_s 时不能编造稳态速率，只能给整段均值。"""
+        stocks = [self._stock() for _ in range(2)]
+        rt = runtime_audit.summarize_runtime(stocks, "Clef", 5.0, 12.0, 60.0)
+        self.assertIsNone(rt["span_s"])
+        self.assertEqual(rt["effective_rpm"], rt["gross_rpm"])
+
+    def test_mock_mode_is_labelled(self):
+        rt = runtime_audit.summarize_runtime(
+            [self._stock(served="mock", mode="mock")], "Clef", 5.0, 12.0, 0.0)
+        self.assertEqual(rt["mode"], "mock")
+        self.assertIsNone(rt["effective_rpm"])
+
+    def test_report_header_shows_requested_and_served(self):
+        rt = runtime_audit.summarize_runtime(
+            [self._stock(attempts=2, rate_limited=1, offsets=[0.0, 12.0, 24.0])],
+            "Clef", 5.0, 12.0, 600.0)
+        lines = []
+        report_writer._render_model_facts(lines, {
+            "jev_model": "Clef", "jev_rpm": 5.0, "jev_runtime": rt})
+        md = "\n".join(lines)
+        self.assertIn("请求 Clef", md)
+        self.assertIn("供应商回显 Clef×3", md)
+        self.assertIn("12.0s/次", md)
+        self.assertIn("RPM", md)
+        self.assertIn("重试 3 次", md)
+        self.assertIn("命中 429 3 次", md)
+
+    def test_per_stock_section_uses_runtime_model_label(self):
+        """逐股段不能写死 Clef：mock / 回显混合都要如实标。"""
+        result = {
+            "generated_at": "2026-11-25 15:40:00",
+            "report_date": "2026-11-25",
+            "session_phase": "post_close",
+            "jev_model": "Clef",
+            "jev_runtime": {"mode": "mock", "requested_model": "Clef"},
+            "market": {"verdict": "mixed", "summary": "x"},
+            "stocks": [{
+                "code": "sh600276", "name": "恒瑞医药",
+                "quote": {"price": 47.6, "anchor": 50.0, "deviation": -4.8},
+                "news": {"items": [], "status": "skipped"},
+                "jev": {"entry": {"ok": True, "answer": "no", "mode": "mock"}},
+                "action": "HOLD",
+            }],
+        }
+        md = report_writer.render(result)
+        self.assertIn("JEV 决策（mock 决策模型", md)
+
+        result["jev_runtime"] = {"mode": "real", "requested_model": "Clef",
+                                 "served_models": {"Clef": 3}}
+        self.assertIn("JEV 决策（Clef 决策模型", report_writer.render(result))
+
+        result["jev_runtime"] = {"mode": "real", "requested_model": "Clef",
+                                 "served_models": {"d3-flash": 3}}
+        md = report_writer.render(result)
+        self.assertIn("d3-flash 决策模型（请求 Clef）", md)
+
+    def test_report_header_admits_missing_model_echo(self):
+        stocks = [{"code": "sh600276", "jev": {"entry": {
+            "ok": True, "served_model": None, "attempts": 1, "mode": "real"}}}]
+        rt = runtime_audit.summarize_runtime(stocks, "d3", 5.0, 12.0, 60.0)
+        lines = []
+        report_writer._render_model_facts(lines, {
+            "jev_model": "d3", "jev_runtime": rt})
+        md = "\n".join(lines)
+        self.assertIn("未回显", md)
+        self.assertIn("1 次成功但无模型名", md)
+
+    def test_mock_report_header_says_mock(self):
+        rt = runtime_audit.summarize_runtime(
+            [self._stock(served="mock", mode="mock")], "Clef", 5.0, 12.0, 1.0)
+        lines = []
+        report_writer._render_model_facts(lines, {
+            "jev_model": "Clef", "jev_runtime": rt})
+        md = "\n".join(lines)
+        self.assertIn("mock（未调用真实模型）", md)
+
+    def test_effective_rpm_above_config_is_visible(self):
+        """实测速率 > 配置时，报告头必须写出来，便于发现闸门失效/并行进程。"""
+        stocks = [self._stock(offsets=[i * 3.0, i * 3.0 + 1, i * 3.0 + 2])
+                  for i in range(8)]
+        rt = runtime_audit.summarize_runtime(stocks, "Clef", 5.0, 12.0, 30.0)
+        # 相邻仅隔 1s => 60 RPM，明显高于配置 5 RPM
+        self.assertGreater(rt["effective_rpm"], rt["configured_rpm"])
+        lines = []
+        report_writer._render_model_facts(lines, {
+            "jev_model": "Clef", "jev_runtime": rt})
+        md = "\n".join(lines)
+        self.assertIn("实测首尾间隔", md)
+
+    def test_run_jev_records_served_model_and_attempts(self):
+        quote = {"code": "sh600276", "name": "恒瑞医药", "price": 46.0,
+                 "anchor": 47, "deviation": -2.13, "status": "偏低估",
+                 "change_pct": -2.91}
+        state = jev_questions.build_state(quote, {"items": []}, {"summary": "x"})
+        with mock.patch.object(jev_questions, "_jev_acquire_token", return_value=True):
+            with mock.patch.object(jev_questions.jev_adapter, "jev_yes_no",
+                                   return_value=_ok()):
+                out = jev_questions.run_jev(
+                    state, "entry", quote, {"items": []}, {"summary": "x"})
+        self.assertEqual(out["requested_model"], "Clef")
+        self.assertEqual(out["served_model"], "Clef")
+        self.assertEqual(out["attempts"], 1)
+        self.assertEqual(out["rate_limited"], 0)
+        self.assertEqual(out["mode"], "real")
+        self.assertIsNotNone(out["elapsed_s"])
+
+
+class TestIndexTurnover(unittest.TestCase):
+    """成交额口径：单指数展示，成分重叠不可加总。"""
+
+    RAW = (
+        'v_sh000001="1~上证指数~000001~3501.93~3548.37~3522.59~249603981~0~0~0.00~0~0.00~0~0.00~0~0.00~0~0.00~0~0.00~0~0.00~0~0.00~0~0.00~0~0.00~0~~20261125140000~-46.44~-1.31~3526.34~3508.39~3501.93/249603981/377240184855~249603981~37724018~0.51~16.08";\n'
+    )
+
+    def test_parses_turnover_per_index(self):
+        rows = market.parse_index_raw(self.RAW)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["turnover_yi"], 3772.4)
+        self.assertEqual(rows[0]["change_pct"], -1.31)
+
+    def test_limitations_refuse_aggregation(self):
+        lims = market._monitor_limitations(has_index=True)
+        joined = "；".join(lims)
+        self.assertIn("不可加总", joined)
+        self.assertIn("涨跌家数", joined)
+        self.assertNotIn("无成交额", joined)
+
+    def test_market_lines_show_turnover(self):
+        lines = []
+        report_writer._render_market(lines, {"indices": [
+            {"name": "上证指数", "code": "sh000001", "price": 3501.93,
+             "change_pct": -1.31, "turnover_yi": 3772.4}]})
+        md = "\n".join(lines)
+        self.assertIn("成交额 3772 亿", md)
+
+
 class TestJevRetry(unittest.TestCase):
     """T-MR: JEV 重试与退避。"""
 
@@ -558,6 +870,72 @@ class TestActionMap(unittest.TestCase):
         self.assertIn("分歧", out["reason"])
 
 
+class TestRunAssembly(unittest.TestCase):
+    """run() 全流程冒烟：装配错误（缺函数、少参数）必须在这里被挡住。"""
+
+    def test_run_with_mock_inputs_completes(self):
+        from monitor import run as run_mod
+        from stock_codes import ALL_POOL
+
+        quote = {"code": ALL_POOL[0].code, "name": ALL_POOL[0].name,
+                 "price": 10.0, "anchor": 11.0, "deviation": -9.09,
+                 "status": "below", "has_anchor": True, "change_pct": -1.0}
+
+        def fake_judge(q, n, m, use_mock=False):
+            return {
+                "code": q["code"], "name": q["name"], "quote": q, "news": n,
+                "social_fund": {"status": "unavailable"},
+                "jev": {k: {"ok": True, "answer": "no", "margin": 0.3,
+                            "mode": "mock", "served_model": "mock",
+                            "attempts": 1}
+                        for k in ("entry", "add", "reduce")},
+                "action": "WAIT", "action_reason": "t", "action_basis": "jev_entry",
+            }
+
+        with mock.patch.object(run_mod.data_collect, "collect_quotes",
+                               return_value=[quote]), \
+                mock.patch.object(run_mod.market, "build_market_context",
+                                  return_value={"verdict": "mixed", "summary": "t"}), \
+                mock.patch.object(run_mod.decide, "judge_stock", side_effect=fake_judge), \
+                mock.patch.object(run_mod.report_writer, "save",
+                                  return_value="/tmp/x.md"):
+            result = run_mod.run(mock_jev=True, no_search=True,
+                                 update_anchor=False,
+                                 session={"phase": "post_close", "note": "n"})
+
+        self.assertEqual(len(result["stocks"]), len(ALL_POOL))
+        self.assertEqual(result["jev_runtime"]["mode"], "mock")
+
+
+class TestInstanceLock(unittest.TestCase):
+    """真实运行单实例锁：第二路必须让路，不是排队把额度跑两遍。"""
+
+    def setUp(self):
+        import tempfile
+        from monitor import instance_lock
+        self._tmp = tempfile.TemporaryDirectory()
+        self.lock_path = os.path.join(self._tmp.name, "instance.lock")
+        self._patch = mock.patch.object(
+            instance_lock, "INSTANCE_LOCK", self.lock_path)
+        self._patch.start()
+        self.mod = instance_lock
+
+    def tearDown(self):
+        self._patch.stop()
+        self._tmp.cleanup()
+
+    def test_second_holder_is_rejected_and_released(self):
+        fd1 = self.mod.acquire()
+        self.assertIsNotNone(fd1)
+        try:
+            self.assertIsNone(self.mod.acquire())
+        finally:
+            self.mod.release(fd1)
+        fd2 = self.mod.acquire()
+        self.assertIsNotNone(fd2)
+        self.mod.release(fd2)
+
+
 class TestSessionGuard(unittest.TestCase):
     """T-MS: 交易时段守卫。"""
 
@@ -577,6 +955,11 @@ class TestSessionGuard(unittest.TestCase):
         """T-MS03: 午休非连续竞价 -> 允许运行。"""
         status = session_guard.session_status(_dt(2026, 10, 22, 12, 0))
         self.assertFalse(status["in_trading_session"])
+
+    def test_lunch_break_phase_is_reported(self):
+        """T-MS04: 午休必须能被调用方识别并跳过，不能当成收盘后。"""
+        status = session_guard.session_status(_dt(2026, 10, 22, 12, 0))
+        self.assertEqual(status["phase"], "lunch_break")
 
 
 def _dt(y, m, d, hh, mm):

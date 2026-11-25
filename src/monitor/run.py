@@ -20,6 +20,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, List
 
@@ -27,7 +28,8 @@ _SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from monitor import data_collect, decide, market, report_writer, session_guard
+from monitor import (data_collect, decide, instance_lock, jev_questions, market,
+                     report_writer, runtime_audit, session_guard)
 from stock_codes import ALL_POOL
 
 TZ = timezone(timedelta(hours=8))
@@ -49,10 +51,11 @@ def _dev_text(q):
 
 
 def run(dry_run=False, mock_jev=False, no_search=False, report_date=None,
-        update_anchor=True):
+        update_anchor=True, session=None):
     """执行完整监测流程，返回结果字典。"""
     now = _now()
     report_date = report_date or now.strftime("%Y-%m-%d")
+    session = session or session_guard.session_status()
     total = 5
 
     _print_step(1, total, "抓取价格与锚价偏离")
@@ -80,7 +83,14 @@ def run(dry_run=False, mock_jev=False, no_search=False, report_date=None,
             print("  %s %s: %d 条 (%s)" % (
                 s.code, s.name, len(n.get("items", [])), n.get("status")))
 
-    _print_step(4, total, "JEV 决策（AMD Clef）")
+    _jev_model = jev_questions.JEV_MODEL or jev_questions.jev_adapter.DEFAULT_MODEL
+    _print_step(4, total, "JEV 决策（请求 %s，串行 %.0f RPM）" % (
+        _jev_model, jev_questions.JEV_RPM))
+    print("  每只 3 问 × %d 只 = %d 次调用，按 %.1fs 间隔约需 %.0f 分钟" % (
+        len(ALL_POOL), len(ALL_POOL) * 3, jev_questions.JEV_INTER_CALL_DELAY_S,
+        len(ALL_POOL) * 3 * jev_questions.JEV_INTER_CALL_DELAY_S / 60.0))
+    runtime_audit.start_run()
+    _jev_started = time.monotonic()
     stocks = []
     for s in ALL_POOL:
         q = next((x for x in quotes if x.get("code") == s.code), None)
@@ -102,6 +112,23 @@ def run(dry_run=False, mock_jev=False, no_search=False, report_date=None,
             s.code, s.name, d["action"],
             entry.get("answer") or entry.get("error_code")))
 
+    _jev_runtime = runtime_audit.summarize_runtime(
+        stocks, _jev_model, jev_questions.JEV_RPM,
+        jev_questions.JEV_INTER_CALL_DELAY_S, time.monotonic() - _jev_started)
+    _rpm_txt = ("%.2f RPM" % _jev_runtime["effective_rpm"]
+                if _jev_runtime["effective_rpm"] is not None
+                else "mock 不计 RPM")
+    if (_jev_runtime["effective_rpm"] is not None
+            and _jev_runtime["effective_rpm"] > _jev_runtime["configured_rpm"] * 1.2):
+        # 实测明显超过配置，说明闸门没生效或有并行进程共用同一额度。
+        print("  [warn] 实测 %s 高于配置 %.0f RPM，检查限速闸门与并行进程"
+              % (_rpm_txt, _jev_runtime["configured_rpm"]))
+    print("  实际调用 %d 次 / 重试 %d / 429 %d / %.1fs（实际 %s）；"
+          "供应商回显模型：%s" % (
+              _jev_runtime["calls"], _jev_runtime["retries"],
+              _jev_runtime["rate_limited"], _jev_runtime["window_s"], _rpm_txt,
+              ", ".join(_jev_runtime["served_models"]) or "未回显"))
+
     _print_step(5, total, "生成监测报告")
     ts = next((q.get("timestamp") for q in quotes if q.get("timestamp")), None)
     result = {
@@ -110,6 +137,11 @@ def run(dry_run=False, mock_jev=False, no_search=False, report_date=None,
         "quote_timestamp": ts,
         "mock_jev": bool(mock_jev),
         "no_search": bool(no_search),
+        "session_phase": session.get("phase"),
+        "session_note": session.get("note"),
+        "jev_model": _jev_model,
+        "jev_rpm": jev_questions.JEV_RPM,
+        "jev_runtime": _jev_runtime,
         "market": mkt,
         "stocks": stocks,
     }
@@ -154,14 +186,29 @@ def main() -> int:
     if status["in_trading_session"] and not args.force:
         print("处于连续竞价时段，按约定跳过监测（用 --force 可强制运行）。")
         return 0
+    if status["phase"] == "lunch_break" and not args.force:
+        print("处于午休时段，行情为上午收盘快照；按约定跳过监测"
+              "（用 --force 可强制运行）。")
+        return 0
 
-    result = run(
-        dry_run=args.dry_run,
-        mock_jev=args.mock_jev,
-        no_search=args.no_search,
-        report_date=args.date,
-        update_anchor=not args.no_anchor_update,
-    )
+    lock_fd = None
+    if not args.mock_jev:
+        lock_fd = instance_lock.acquire()
+        if lock_fd is None:
+            print("已有一路真实监测在运行（单实例锁 %s），本次跳过。"
+                  % instance_lock.INSTANCE_LOCK)
+            return 0
+    try:
+        result = run(
+            dry_run=args.dry_run,
+            mock_jev=args.mock_jev,
+            no_search=args.no_search,
+            report_date=args.date,
+            update_anchor=not args.no_anchor_update,
+            session=status,
+        )
+    finally:
+        instance_lock.release(lock_fd)
 
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:

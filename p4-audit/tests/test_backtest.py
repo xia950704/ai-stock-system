@@ -147,9 +147,26 @@ check("C4", "缺 model_id 拒绝", not ok4)
 # ---- decision registry tests ----
 print("\n=== Decision Registry Tests ===")
 
-# R1: 空注册表
+# R1: 随仓库发布的注册表（AMD 三路决策模型，Clef 为主）
+# 旧断言写的是「空注册表=0」，在 registry.json 落地后必然失败；改测真实契约：
+# 文件存在时应加载出注册的模型，且 primary 指向其中一个已注册模型。
 reg = registry.load_registry()
-check("R1", "空注册表加载", len(reg.models) == 0 and reg.primary_model_id is None)
+check("R1", f"注册表加载: {len(reg.models)} 个模型, primary={reg.primary_model_id}",
+      len(reg.models) > 0
+      and reg.primary_model_id in {m.model_id for m in reg.models}
+      and all(m.enabled for m in reg.models))
+
+# R1b: 注册表文件缺失时才应回退为空注册表
+with tempfile.TemporaryDirectory() as _tmp:
+    _missing = str(Path(_tmp) / "no_such_registry.json")
+    _orig = registry.REGISTRY_PATH
+    registry.REGISTRY_PATH = _missing
+    try:
+        empty = registry.load_registry()
+    finally:
+        registry.REGISTRY_PATH = _orig
+check("R1b", "文件缺失时回退空注册表",
+      len(empty.models) == 0 and empty.primary_model_id is None)
 
 # R2: 添加模型
 spec = registry.DecisionModelSpec(
