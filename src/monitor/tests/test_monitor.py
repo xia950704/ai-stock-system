@@ -353,6 +353,12 @@ class TestJevRetry(unittest.TestCase):
     """T-MR: JEV 重试与退避。"""
 
     def setUp(self):
+        # 限速闸门单独测（test_rate_gate_runs_before_api_call），
+        # 其他用例隔离掉，避免每个用例真实等待数秒。
+        self._bucket = mock.patch.object(
+            jev_questions, "_jev_acquire_token", return_value=True)
+        self._bucket.start()
+        self.addCleanup(self._bucket.stop)
         self.quote = {"code": "sh600276", "name": "恒瑞医药", "price": 46.0,
                       "anchor": 47, "deviation": -2.13, "status": "偏低估",
                       "change_pct": -2.91, "pe": 36.0}
@@ -372,9 +378,37 @@ class TestJevRetry(unittest.TestCase):
         self.assertTrue(out["ok"])
         self.assertEqual(out["answer"], "no")
         self.assertEqual(call.call_count, 2)
-        # 退避 4s + 调用间隔 3s
+        # 重试退避 4s
         slept = [c.args[0] for c in sleeper.call_args_list]
         self.assertIn(4.0, slept)
+
+    def test_rate_gate_runs_before_api_call(self):
+        """T-MR08: 闸门先于请求执行，否则限不住本次突发。"""
+        order = []
+        with mock.patch.object(
+            jev_questions, "_jev_acquire_token",
+            side_effect=lambda **kw: order.append("acquire") or True,
+        ):
+            with mock.patch.object(
+                jev_questions.jev_adapter, "jev_yes_no",
+                side_effect=lambda **kw: order.append("call") or _ok(),
+            ):
+                jev_questions.run_jev(
+                    self.state, "entry", self.quote, self.news, self.market)
+        self.assertEqual(order, ["acquire", "call"])
+
+    def test_bucket_timeout_skips_api_call(self):
+        """T-MR09: 闸门超时不发请求，显式失败而不是静默放过。"""
+        with mock.patch.object(
+            jev_questions, "_jev_acquire_token", return_value=False
+        ):
+            with mock.patch.object(
+                jev_questions.jev_adapter, "jev_yes_no") as call:
+                out = jev_questions.run_jev(
+                    self.state, "entry", self.quote, self.news, self.market)
+        call.assert_not_called()
+        self.assertFalse(out["ok"])
+        self.assertEqual(out["error_code"], "rate_gate_timeout")
 
     def test_exhausted_retries_returns_rate_limit(self):
         """T-MR02: 连续 429 直到耗尽重试 -> error_code=rate_limit（非 unknown）。"""

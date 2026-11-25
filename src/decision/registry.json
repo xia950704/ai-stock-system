@@ -6,7 +6,7 @@
       "provider": "AMD",
       "base_url": "https://developer.amd.com.cn/radeon/api/v1",
       "api_key_env": "AMD_API_KEY",
-      "api_key_location": "~/.codex/.env (AMD_API_KEY=rc-c8cd1139b79ebb6578de5dfe25771aad4d7c58201c776ba7)",
+      "api_key_location": "~/.codex/.env (AMD_API_KEY)",
       "context_window": null,
       "priority": 0,
       "enabled": true,

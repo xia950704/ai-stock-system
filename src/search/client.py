@@ -72,7 +72,7 @@ MAX_RETRIES = int(os.environ.get("SEARCH_API_MAX_RETRIES", "2"))
 BACKOFF_BASE_S = float(os.environ.get("SEARCH_API_BACKOFF_BASE_S", "4.0"))
 # 连接超时独立于读写超时，避免 TIMEOUT_S < 10 时连接超时被反直觉地放大
 CONNECT_TIMEOUT_S = float(os.environ.get("SEARCH_API_CONNECT_TIMEOUT", "10"))
-LOG_DIR = os.expanduser(os.environ.get("SEARCH_LOG_DIR", "~/harness/logs/search"))
+LOG_DIR = os.path.expanduser(os.environ.get("SEARCH_LOG_DIR", "~/harness/logs/search"))
 
 # ---- 错误分类 ----
 def _classify_error(http_status: Optional[int], detail: str) -> str:
@@ -162,13 +162,14 @@ def search(query: str, limit: int = 5, provider: Optional[str] = None,
     for attempt in range(MAX_RETRIES + 1):
         start = time.time()
         try:
-            # httpx.Timeout 的四个参数依次为 connect/read/write/pool；
-            # 原写法 httpx.Timeout(TIMEOUT_S, connect=10.0) 只显式传了 connect，
-            # 其余三项被首参 TIMEOUT_S 填充，造成 read/write/pool 与 connect 不一致。
-            # 显式补齐四项，并把 connect 限制在 min(10.0, TIMEOUT_S)，
-            # 避免 TIMEOUT_S < 10 时连接超时反直觉地大于总超时。
+            # httpx.Timeout 只有首个参数可位置传参，其余必须用关键字；
+            # 用关键字写满四项，避免默认值把 connect 之外的三项覆盖成 TIMEOUT_S。
             with httpx.Client(timeout=httpx.Timeout(
-                min(TIMEOUT_S, CONNECT_TIMEOUT_S), CONNECT_TIMEOUT_S, TIMEOUT_S, TIMEOUT_S,
+                None,
+                connect=min(TIMEOUT_S, CONNECT_TIMEOUT_S),
+                read=TIMEOUT_S,
+                write=TIMEOUT_S,
+                pool=TIMEOUT_S,
             )) as client:
                 r = client.post(url, headers=headers, json=payload)
         except httpx.TimeoutException:
