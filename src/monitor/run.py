@@ -163,7 +163,7 @@ def main() -> int:
     parser.add_argument("--no-search", action="store_true", help="跳过新闻抓取")
     parser.add_argument("--no-anchor-update", action="store_true",
                         help="不更新 anchor_status.json 的 current/prev_close")
-    parser.add_argument("--json", help="把结果 JSON 写到指定路径")
+    parser.add_argument("--json", help="结果 JSON 路径（默认与 md 并排）")
     parser.add_argument("--force", action="store_true",
                         help="交易时段内也强制运行（默认跳过）")
     parser.add_argument("--install-cron", action="store_true",
@@ -210,10 +210,15 @@ def main() -> int:
     finally:
         instance_lock.release(lock_fd)
 
-    if args.json:
-        with open(args.json, "w", encoding="utf-8") as f:
+    if not args.dry_run:
+        # 默认与 md 并排落一份 JSON，便于重渲染报告时不重复消耗 JEV 额度。
+        json_path = args.json or os.path.join(
+            report_writer.REPORTS_DIR,
+            "%s.json" % result.get("report_date"))
+        os.makedirs(os.path.dirname(json_path), exist_ok=True)
+        with open(json_path, "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=2, default=str)
-        print("JSON 已保存：%s" % args.json)
+        print("JSON 已保存：%s" % json_path)
 
     print("=" * 60)
     print("完成（不执行任何交易）")

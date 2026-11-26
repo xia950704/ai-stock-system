@@ -6,6 +6,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- [改进] src/monitor/price_call.py：B0「直接结论」表新增社保（最新期）列，社保动向不再只藏在 B 汇总表与逐股段落
+- [新功能] src/monitor/price_call.py：新增 B1「社保基金动向」段，只列本期新进/增持/减持/跌出前十，未进前十单独标注「不代表未持有」，ETF 单列不适用口径
+- [修复] src/monitor/run.py：非 dry-run 默认与 md 并排写出 JSON，重渲染报告不必再消耗 JEV 额度
+- [测试] src/monitor/tests/test_monitor.py：新增 B0 社保列、state 回退、B1 变动列举、未进前十不误报未持有、ETF 不误归入未进前十、社保不可用不静默中性，共 80 项
 - [新功能] 报告头与 JSON 记录运行期模型口径：jev_runtime 汇总请求模型、供应商回显模型（served_models）、实际调用次数/重试/429 次数、时间窗与实际 RPM，配置值不再冒充实测值
 - [改进] src/monitor/jev_questions.py：每次 JEV 调用记录 requested_model/served_model/attempts/rate_limited/elapsed_s
 - [新功能] src/monitor/runtime_audit.py：新增 summarize_runtime()/render_model_facts()，汇总期望模型、供应商回显模型、调用/重试/429 次数与实际 RPM

@@ -119,6 +119,63 @@ def _verdict_core(row: Dict[str, Any]) -> Tuple[str, str, str]:
     return ("持有观望", "加仓参考单价 %s%s" % (_band_text(band), note), basis)
 
 
+def _social_of(row: Dict[str, Any]) -> Dict[str, Any]:
+    """社保字段兼容两种结构：监测结果在顶层，引擎结果嵌在 state 里。"""
+    return (row.get("social_fund")
+            or (row.get("state") or {}).get("social_fund")
+            or {})
+
+
+def render_social_changes(lines, rows) -> None:
+    """社保动向：只列本期有变化或需注意的标的，无变化时明说。"""
+    from monitor.social_fund_view import CHANGE_LABELS, short_social
+
+    notable = []
+    quiet = []
+    etf = []
+    for r in rows:
+        sf = _social_of(r)
+        status = sf.get("status")
+        if status == "not_applicable":
+            etf.append(r.get("name"))
+            continue
+        if status == "unavailable":
+            notable.append("%s（%s）：数据不可用，不能据此推断未持有"
+                           % (r.get("name"), r.get("code")))
+            continue
+        if sf.get("held"):
+            change = sf.get("latest_change")
+            label = CHANGE_LABELS.get(change, change or "")
+            text = "%s（%s）：%d 家组合合计 %s 股，本期%s（%s）" % (
+                r.get("name"), r.get("code"), int(sf.get("funds_count") or 0),
+                "{:,}".format(int(sf.get("total_shares") or 0)), label,
+                sf.get("as_of") or sf.get("quarter") or "N/A")
+            if sf.get("coverage") == "stale_snapshot":
+                text += "，来源为本地快照"
+            notable.append(text)
+        elif sf.get("exit_period"):
+            notable.append("%s（%s）：本期跌出前十（上期 %s），不等于清仓"
+                           % (r.get("name"), r.get("code"), sf.get("exit_period")))
+        else:
+            quiet.append("%s（%s）" % (r.get("name"), r.get("code")))
+
+    lines.append("## B1. 社保基金动向")
+    lines.append("")
+    lines.append("> 口径：东方财富十大流通股东，最新报告期；**不在前十 ≠ 未持有**，"
+                 "且披露滞后一个季度。以下为事实层，不含推断。")
+    lines.append("")
+    if notable:
+        for t in notable:
+            lines.append("- %s" % t)
+    else:
+        lines.append("- 本期监控池内无社保持仓变动记录")
+    if quiet:
+        lines.append("- 本期未进前十（不代表未持有）：%s" % "、".join(quiet))
+    if etf:
+        lines.append("- ETF 不适用十大流通股东口径：%s" % "、".join(etf))
+    lines.append("")
+
+
 def render_price_calls(lines, rows) -> None:
     """渲染「直接结论与参考单价」表。"""
     lines.append("## B0. 直接结论与参考单价")
@@ -126,15 +183,17 @@ def render_price_calls(lines, rows) -> None:
     lines.append("> 参考单价以**现价 ±3%** 推算，便于分批执行；锚价仅作估值背景。"
                  "全部为**推断**，不是实盘指令，不构成投资建议。")
     lines.append("")
-    lines.append("| 标的 | 现价 | 结论 | 参考单价 | 依据 |")
-    lines.append("|---|---|---|---|---|")
+    from monitor.social_fund_view import short_social
+
+    lines.append("| 标的 | 现价 | 社保（最新期） | 结论 | 参考单价 | 依据 |")
+    lines.append("|---|---|---|---|---|---|")
     for r in rows:
         q = r.get("quote") or {}
         try:
             head, ref_txt, basis = _verdict_core(r)
         except Exception:
             head, ref_txt, basis = ("结论生成失败", "N/A", "internal_error")
-        lines.append("| %s（%s） | %s | %s | %s | %s |" % (
+        lines.append("| %s（%s） | %s | %s | %s | %s | %s |" % (
             r.get("name"), r.get("code"), _fmt(_num(q.get("price"))),
-            head, ref_txt, basis))
+            short_social(_social_of(r)), head, ref_txt, basis))
     lines.append("")

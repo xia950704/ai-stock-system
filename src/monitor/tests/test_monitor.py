@@ -416,6 +416,76 @@ class TestPriceCall(unittest.TestCase):
         self.assertIn("科伦药业", md)
         self.assertIn("不是实盘指令", md)
 
+    def test_b0_table_carries_social_column(self):
+        """B0 是最先被读到的表，社保持仓必须在这里可见。"""
+        row = self._row("CONSIDER_ENTRY", 43.42, 42.0, 3.38)
+        row["social_fund"] = {"status": "ok", "held": True, "funds_count": 1,
+                              "latest_change": "new", "coverage": "top10_free_float"}
+        lines = []
+        price_call.render_price_calls(lines, [row])
+        md = "\n".join(lines)
+        self.assertIn("社保（最新期）", md)
+        self.assertIn("1 家 / 新进", md)
+
+    def test_b0_reads_social_from_state_fallback(self):
+        """引擎结果把社保放在 state 里时也要显示。"""
+        row = self._row("CONSIDER_ENTRY", 43.42, 42.0, 3.38)
+        row["state"] = {"social_fund": {"status": "ok", "held": True,
+                                        "funds_count": 2,
+                                        "latest_change": "increase"}}
+        lines = []
+        price_call.render_price_calls(lines, [row])
+        self.assertIn("2 家 / 增持", "\n".join(lines))
+
+
+class TestSocialChanges(unittest.TestCase):
+    """B1 社保动向：只列变动，且不得把未进前十说成未持有。"""
+
+    def _row(self, name, code, sf):
+        return {"name": name, "code": code, "social_fund": sf,
+                "quote": {"price": 10.0}}
+
+    def test_lists_held_change(self):
+        rows = [self._row("华东医药", "sz000963", {
+            "status": "ok", "held": True, "funds_count": 1, "total_shares": 9154328,
+            "latest_change": "decrease", "as_of": "2026-09-30",
+            "coverage": "top10_free_float"})]
+        lines = []
+        price_call.render_social_changes(lines, rows)
+        md = "\n".join(lines)
+        self.assertIn("社保基金动向", md)
+        self.assertIn("减持", md)
+        self.assertIn("9,154,328", md)
+
+    def test_absent_from_top10_not_reported_as_not_held(self):
+        rows = [self._row("恒瑞医药", "sh600276", {
+            "status": "ok", "held": False, "as_of": "2026-09-30"})]
+        lines = []
+        price_call.render_social_changes(lines, rows)
+        md = "\n".join(lines)
+        self.assertIn("不在前十 ≠ 未持有", md)
+        self.assertNotIn("未持有：恒瑞医药", md)
+        self.assertNotIn("或未持有：恒瑞医药", md)
+        self.assertIn("不代表未持有", md)
+
+    def test_etf_not_listed_as_absent_from_top10(self):
+        rows = [self._row("有色金属ETF南方", "sh512400", {
+            "status": "not_applicable", "coverage": "not_applicable"})]
+        lines = []
+        price_call.render_social_changes(lines, rows)
+        md = "\n".join(lines)
+        self.assertIn("ETF 不适用十大流通股东口径", md)
+        self.assertNotIn("未进前十", md)
+
+    def test_unavailable_is_not_silently_neutral(self):
+        rows = [self._row("药明康德", "sh603259", {
+            "status": "unavailable", "error": "timeout"})]
+        lines = []
+        price_call.render_social_changes(lines, rows)
+        md = "\n".join(lines)
+        self.assertIn("数据不可用", md)
+        self.assertIn("不能据此推断未持有", md)
+
 
 class TestSnapshotMarker(unittest.TestCase):
     """盘中快照必须在报告顶部显式标注，避免被当成收盘价。"""

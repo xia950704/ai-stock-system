@@ -12,7 +12,7 @@ from typing import Any, Dict, List
 
 TZ = timezone(timedelta(hours=8))
 from monitor.social_fund_view import render_social, short_social
-from monitor.price_call import render_price_calls
+from monitor.price_call import render_price_calls, render_social_changes
 from monitor.runtime_audit import render_model_facts
 
 REPORTS_DIR = os.path.expanduser(
@@ -274,6 +274,7 @@ def render(result: Dict[str, Any]) -> str:
                          result.get("session_note") or phase, phase))
     lines.append("")
     render_price_calls(lines, rows)
+    render_social_changes(lines, rows)
     _render_market(lines, market)
     _render_summary(lines, rows)
     lines.append("## C. 逐股明细")
