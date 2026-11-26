@@ -1807,7 +1807,7 @@
   ],
   "market_social": {
     "status": "ok",
-    "data_dir": "/Users/xiashuang/harness/social_fund",
+    "data_dir": "/Volumes/夏爽/_AGENT-INBOX_/03_数据文件/social_fund/normalized",
     "quarters": [
       "2026Q3",
       "2026Q2",
@@ -1816,10 +1816,10 @@
     ],
     "latest": "2026Q3",
     "prev": "2026Q2",
-    "total_stocks": 146,
-    "total_rows": 159,
-    "total_funds": 10,
-    "total_mv_yi": 587.13,
+    "total_stocks": 390,
+    "total_rows": 456,
+    "total_funds": 27,
+    "total_mv_yi": 1509.76,
     "groups": {
       "new": [
         {
@@ -1829,6 +1829,54 @@
           "funds_count": 1,
           "signal": "new",
           "market_value_yi": 25.56
+        },
+        {
+          "code": "sh601888",
+          "name": "中国中免",
+          "shares": 33192098,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 17.07
+        },
+        {
+          "code": "sz002714",
+          "name": "牧原股份",
+          "shares": 31868817,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 13.53
+        },
+        {
+          "code": "sz002126",
+          "name": "银轮股份",
+          "shares": 38627162,
+          "funds_count": 3,
+          "signal": "new",
+          "market_value_yi": 13.11
+        },
+        {
+          "code": "sz002444",
+          "name": "巨星科技",
+          "shares": 47948906,
+          "funds_count": 3,
+          "signal": "new",
+          "market_value_yi": 12.87
+        },
+        {
+          "code": "sh603129",
+          "name": "春风动力",
+          "shares": 3683550,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 10.57
+        },
+        {
+          "code": "sh600958",
+          "name": "东方证券",
+          "shares": 115112670,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 9.96
         },
         {
           "code": "sh603993",
@@ -1847,6 +1895,22 @@
           "market_value_yi": 9.51
         },
         {
+          "code": "sh603345",
+          "name": "安井食品",
+          "shares": 11739683,
+          "funds_count": 3,
+          "signal": "new",
+          "market_value_yi": 9.32
+        },
+        {
+          "code": "sz002318",
+          "name": "久立特材",
+          "shares": 50713448,
+          "funds_count": 4,
+          "signal": "new",
+          "market_value_yi": 9.04
+        },
+        {
           "code": "sz000725",
           "name": "京东方A",
           "shares": 155098200,
@@ -1863,12 +1927,28 @@
           "market_value_yi": 8.39
         },
         {
-          "code": "sz002444",
-          "name": "巨星科技",
-          "shares": 30451241,
+          "code": "sz000415",
+          "name": "渤海租赁",
+          "shares": 197024386,
           "funds_count": 2,
           "signal": "new",
-          "market_value_yi": 8.17
+          "market_value_yi": 8.14
+        },
+        {
+          "code": "sh601233",
+          "name": "桐昆股份",
+          "shares": 35714642,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 8.12
+        },
+        {
+          "code": "sz200725",
+          "name": "京东方B",
+          "shares": 155098200,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 7.71
         },
         {
           "code": "sh603268",
@@ -1887,6 +1967,22 @@
           "market_value_yi": 7.5
         },
         {
+          "code": "sh601168",
+          "name": "西部矿业",
+          "shares": 20825853,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 7.36
+        },
+        {
+          "code": "sh688506",
+          "name": "百利天恒",
+          "shares": 2553719,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 6.18
+        },
+        {
           "code": "sz002353",
           "name": "杰瑞股份",
           "shares": 5091302,
@@ -1895,20 +1991,76 @@
           "market_value_yi": 5.61
         },
         {
-          "code": "sz002126",
-          "name": "银轮股份",
-          "shares": 16069131,
+          "code": "sz002422",
+          "name": "科伦药业",
+          "shares": 12714288,
           "funds_count": 1,
           "signal": "new",
-          "market_value_yi": 5.46
+          "market_value_yi": 5.19
         },
         {
-          "code": "sh603129",
-          "name": "春风动力",
-          "shares": 1550632,
+          "code": "sz000700",
+          "name": "模塑科技",
+          "shares": 40280997,
+          "funds_count": 3,
+          "signal": "new",
+          "market_value_yi": 4.95
+        },
+        {
+          "code": "sz002155",
+          "name": "湖南黄金",
+          "shares": 21255440,
           "funds_count": 1,
           "signal": "new",
-          "market_value_yi": 4.45
+          "market_value_yi": 4.93
+        },
+        {
+          "code": "sz300814",
+          "name": "中富电路",
+          "shares": 3962068,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.83
+        },
+        {
+          "code": "sh688052",
+          "name": "纳芯微",
+          "shares": 2000560,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.73
+        },
+        {
+          "code": "sz000534",
+          "name": "万泽股份",
+          "shares": 21773254,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 4.71
+        },
+        {
+          "code": "sz300487",
+          "name": "蓝晓科技",
+          "shares": 6899781,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.62
+        },
+        {
+          "code": "sh601628",
+          "name": "中国人寿",
+          "shares": 11889326,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.36
+        },
+        {
+          "code": "sz002028",
+          "name": "思源电气",
+          "shares": 3600000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.34
         },
         {
           "code": "sz300454",
@@ -1919,12 +2071,52 @@
           "market_value_yi": 4.3
         },
         {
+          "code": "sh688808",
+          "name": "联讯仪器",
+          "shares": 268462,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.15
+        },
+        {
+          "code": "sh603298",
+          "name": "杭叉集团",
+          "shares": 18575180,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 4.06
+        },
+        {
+          "code": "sz000768",
+          "name": "中航西飞",
+          "shares": 17528618,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.05
+        },
+        {
           "code": "sh603119",
           "name": "浙江荣泰",
           "shares": 7606301,
           "funds_count": 1,
           "signal": "new",
           "market_value_yi": 4.0
+        },
+        {
+          "code": "sh600038",
+          "name": "中直股份",
+          "shares": 14703823,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 3.98
+        },
+        {
+          "code": "sh600863",
+          "name": "华能蒙电",
+          "shares": 83557936,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 3.94
         },
         {
           "code": "sh600256",
@@ -1935,12 +2127,12 @@
           "market_value_yi": 3.88
         },
         {
-          "code": "sz000700",
-          "name": "模塑科技",
-          "shares": 29686367,
+          "code": "sz002299",
+          "name": "圣农发展",
+          "shares": 23471701,
           "funds_count": 2,
           "signal": "new",
-          "market_value_yi": 3.65
+          "market_value_yi": 3.66
         },
         {
           "code": "sh603667",
@@ -1959,6 +2151,22 @@
           "market_value_yi": 3.53
         },
         {
+          "code": "sh688630",
+          "name": "芯碁微装",
+          "shares": 879451,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 3.42
+        },
+        {
+          "code": "sz300369",
+          "name": "绿盟科技",
+          "shares": 36382327,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 3.37
+        },
+        {
           "code": "sz002600",
           "name": "领益智造",
           "shares": 28249743,
@@ -1967,12 +2175,52 @@
           "market_value_yi": 3.36
         },
         {
+          "code": "sh688835",
+          "name": "高凯技术",
+          "shares": 987187,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 3.36
+        },
+        {
+          "code": "sz002001",
+          "name": "新和成",
+          "shares": 12928361,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 3.35
+        },
+        {
+          "code": "sh603338",
+          "name": "浙江鼎力",
+          "shares": 5856061,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 3.12
+        },
+        {
           "code": "sz300953",
           "name": "震裕科技",
           "shares": 2979070,
           "funds_count": 1,
           "signal": "new",
           "market_value_yi": 2.75
+        },
+        {
+          "code": "sh603606",
+          "name": "东方电缆",
+          "shares": 7426526,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.71
+        },
+        {
+          "code": "sh688617",
+          "name": "惠泰医疗",
+          "shares": 1088341,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.7
         },
         {
           "code": "sz000921",
@@ -1991,12 +2239,60 @@
           "market_value_yi": 2.62
         },
         {
+          "code": "sz000657",
+          "name": "中钨高新",
+          "shares": 4891788,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.58
+        },
+        {
+          "code": "sz300593",
+          "name": "新雷能",
+          "shares": 8740667,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.51
+        },
+        {
+          "code": "sz002460",
+          "name": "赣锋锂业",
+          "shares": 5615373,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.44
+        },
+        {
+          "code": "sh600549",
+          "name": "厦门钨业",
+          "shares": 5513469,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.43
+        },
+        {
+          "code": "sz300684",
+          "name": "中石科技",
+          "shares": 2250000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.43
+        },
+        {
           "code": "sh600415",
           "name": "小商品城",
           "shares": 21833100,
           "funds_count": 1,
           "signal": "new",
           "market_value_yi": 2.42
+        },
+        {
+          "code": "sh600409",
+          "name": "三友化工",
+          "shares": 38494800,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.37
         },
         {
           "code": "sh688593",
@@ -2007,12 +2303,44 @@
           "market_value_yi": 2.34
         },
         {
-          "code": "sh603298",
-          "name": "杭叉集团",
-          "shares": 8677180,
+          "code": "sh601677",
+          "name": "明泰铝业",
+          "shares": 14043146,
           "funds_count": 1,
           "signal": "new",
-          "market_value_yi": 1.9
+          "market_value_yi": 2.27
+        },
+        {
+          "code": "sz002850",
+          "name": "科达利",
+          "shares": 1423100,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.22
+        },
+        {
+          "code": "sh603379",
+          "name": "三美股份",
+          "shares": 4446200,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.18
+        },
+        {
+          "code": "sz300260",
+          "name": "新莱应材",
+          "shares": 3790200,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 2.06
+        },
+        {
+          "code": "sh688561",
+          "name": "奇安信",
+          "shares": 6606261,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.98
         },
         {
           "code": "sz002049",
@@ -2023,12 +2351,52 @@
           "market_value_yi": 1.84
         },
         {
-          "code": "sz000935",
-          "name": "四川双马",
-          "shares": 8636249,
+          "code": "sz002466",
+          "name": "天齐锂业",
+          "shares": 4526383,
           "funds_count": 1,
           "signal": "new",
-          "market_value_yi": 1.68
+          "market_value_yi": 1.82
+        },
+        {
+          "code": "sz301396",
+          "name": "宏景科技",
+          "shares": 1130392,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.76
+        },
+        {
+          "code": "sh688225",
+          "name": "亚信集团",
+          "shares": 10803367,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.7
+        },
+        {
+          "code": "sh688023",
+          "name": "安恒信息",
+          "shares": 3505160,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.62
+        },
+        {
+          "code": "sz300438",
+          "name": "鹏辉能源",
+          "shares": 3309042,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.62
+        },
+        {
+          "code": "sh603358",
+          "name": "华达科技",
+          "shares": 3628359,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.61
         },
         {
           "code": "sz002779",
@@ -2039,12 +2407,68 @@
           "market_value_yi": 1.57
         },
         {
+          "code": "sz002250",
+          "name": "联化科技",
+          "shares": 10958700,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.56
+        },
+        {
+          "code": "sz000729",
+          "name": "燕京啤酒",
+          "shares": 13493700,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.48
+        },
+        {
+          "code": "sz002266",
+          "name": "浙富控股",
+          "shares": 32011001,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.48
+        },
+        {
           "code": "sz002379",
           "name": "宏桥控股",
           "shares": 9044900,
           "funds_count": 1,
           "signal": "new",
           "market_value_yi": 1.47
+        },
+        {
+          "code": "sh600054",
+          "name": "黄山旅游",
+          "shares": 13976756,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 1.47
+        },
+        {
+          "code": "sh603093",
+          "name": "南华期货",
+          "shares": 11099440,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 1.46
+        },
+        {
+          "code": "sz301291",
+          "name": "明阳电气",
+          "shares": 3969800,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.43
+        },
+        {
+          "code": "sh600737",
+          "name": "中粮糖业",
+          "shares": 9613550,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.41
         },
         {
           "code": "sh688508",
@@ -2055,12 +2479,36 @@
           "market_value_yi": 1.4
         },
         {
-          "code": "sh601888",
-          "name": "中国中免",
-          "shares": 2465947,
+          "code": "sz000688",
+          "name": "国城矿业",
+          "shares": 5786224,
           "funds_count": 1,
           "signal": "new",
-          "market_value_yi": 1.27
+          "market_value_yi": 1.4
+        },
+        {
+          "code": "sh601975",
+          "name": "招商南油",
+          "shares": 30999920,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.4
+        },
+        {
+          "code": "sh605167",
+          "name": "利柏特",
+          "shares": 8644246,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.36
+        },
+        {
+          "code": "sz000708",
+          "name": "中信特钢",
+          "shares": 9214500,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.21
         },
         {
           "code": "sz301529",
@@ -2071,9 +2519,57 @@
           "market_value_yi": 1.2
         },
         {
+          "code": "sh688475",
+          "name": "萤石网络",
+          "shares": 4380032,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.19
+        },
+        {
+          "code": "sh603678",
+          "name": "火炬电子",
+          "shares": 2643600,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.13
+        },
+        {
+          "code": "sz002283",
+          "name": "天润工业",
+          "shares": 15009900,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.13
+        },
+        {
+          "code": "sz300083",
+          "name": "创世纪",
+          "shares": 9601400,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.1
+        },
+        {
           "code": "sz002164",
           "name": "宁波东力",
           "shares": 8138700,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.08
+        },
+        {
+          "code": "sz002545",
+          "name": "东方铁塔",
+          "shares": 7804600,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.08
+        },
+        {
+          "code": "sh603005",
+          "name": "晶方科技",
+          "shares": 4010920,
           "funds_count": 1,
           "signal": "new",
           "market_value_yi": 1.08
@@ -2103,6 +2599,30 @@
           "market_value_yi": 1.02
         },
         {
+          "code": "sz002487",
+          "name": "大金重工",
+          "shares": 2160000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.0
+        },
+        {
+          "code": "sz300679",
+          "name": "电连技术",
+          "shares": 2443853,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.98
+        },
+        {
+          "code": "sz002034",
+          "name": "旺能环境",
+          "shares": 6801025,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.96
+        },
+        {
           "code": "sz300174",
           "name": "元力股份",
           "shares": 5355900,
@@ -2119,12 +2639,20 @@
           "market_value_yi": 0.9
         },
         {
-          "code": "sz300260",
-          "name": "新莱应材",
-          "shares": 1629500,
+          "code": "sz301717",
+          "name": "超纯应材",
+          "shares": 262026,
           "funds_count": 1,
           "signal": "new",
           "market_value_yi": 0.89
+        },
+        {
+          "code": "sz002943",
+          "name": "宇晶股份",
+          "shares": 3102680,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.88
         },
         {
           "code": "sh603187",
@@ -2135,9 +2663,49 @@
           "market_value_yi": 0.87
         },
         {
+          "code": "sz002697",
+          "name": "红旗连锁",
+          "shares": 15400020,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.73
+        },
+        {
+          "code": "sz301270",
+          "name": "汉仪股份",
+          "shares": 2026100,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.65
+        },
+        {
+          "code": "sz301603",
+          "name": "乔锋智能",
+          "shares": 568591,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.64
+        },
+        {
+          "code": "sz002626",
+          "name": "金达威",
+          "shares": 3877900,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.63
+        },
+        {
           "code": "sh688665",
           "name": "四方光电",
           "shares": 1366017,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.56
+        },
+        {
+          "code": "sh601133",
+          "name": "柏诚股份",
+          "shares": 2511000,
           "funds_count": 1,
           "signal": "new",
           "market_value_yi": 0.56
@@ -2151,12 +2719,36 @@
           "market_value_yi": 0.53
         },
         {
+          "code": "sz002668",
+          "name": "TCL智家",
+          "shares": 6030400,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.52
+        },
+        {
           "code": "sh688087",
           "name": "英科再生",
           "shares": 1582346,
           "funds_count": 1,
           "signal": "new",
           "market_value_yi": 0.51
+        },
+        {
+          "code": "sz002345",
+          "name": "潮宏基",
+          "shares": 6034300,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.5
+        },
+        {
+          "code": "sh688813",
+          "name": "泰金新能",
+          "shares": 370456,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.47
         },
         {
           "code": "sz300547",
@@ -2167,15 +2759,87 @@
           "market_value_yi": 0.39
         },
         {
+          "code": "sh603901",
+          "name": "永创智能",
+          "shares": 4061000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.38
+        },
+        {
           "code": "sz002448",
           "name": "中原内配",
           "shares": 3248400,
           "funds_count": 1,
           "signal": "new",
           "market_value_yi": 0.35
+        },
+        {
+          "code": "sh688698",
+          "name": "伟创电气",
+          "shares": 806028,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.34
+        },
+        {
+          "code": "sz001248",
+          "name": "华润新能源",
+          "shares": 2000000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.23
+        },
+        {
+          "code": "sh603808",
+          "name": "歌力思",
+          "shares": 2000000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.18
+        },
+        {
+          "code": "sh605598",
+          "name": "上海港湾",
+          "shares": 704900,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.17
+        },
+        {
+          "code": "sh603211",
+          "name": "晋拓股份",
+          "shares": 853100,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.16
+        },
+        {
+          "code": "sz301073",
+          "name": "君亭酒店",
+          "shares": 719600,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.12
+        },
+        {
+          "code": "sh900942",
+          "name": "黄山B股",
+          "shares": 13976756,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 0.09
         }
       ],
       "increase": [
+        {
+          "code": "sz002594",
+          "name": "比亚迪",
+          "shares": 54704200,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 45.57
+        },
         {
           "code": "sz002938",
           "name": "鹏鼎控股",
@@ -2201,6 +2865,22 @@
           "market_value_yi": 17.38
         },
         {
+          "code": "sh601058",
+          "name": "赛轮轮胎",
+          "shares": 127998380,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 16.95
+        },
+        {
+          "code": "sh603087",
+          "name": "甘李药业",
+          "shares": 18614962,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 14.41
+        },
+        {
           "code": "sh600426",
           "name": "华鲁恒升",
           "shares": 69152145,
@@ -2217,6 +2897,14 @@
           "market_value_yi": 13.32
         },
         {
+          "code": "sh600352",
+          "name": "浙江龙盛",
+          "shares": 105432140,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 13.27
+        },
+        {
           "code": "sz300136",
           "name": "信维通信",
           "shares": 24000000,
@@ -2225,12 +2913,92 @@
           "market_value_yi": 12.3
         },
         {
-          "code": "sh605117",
-          "name": "德业股份",
-          "shares": 12000000,
+          "code": "sh688036",
+          "name": "传音控股",
+          "shares": 22541546,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 12.13
+        },
+        {
+          "code": "sz002262",
+          "name": "恩华药业",
+          "shares": 50540351,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 11.49
+        },
+        {
+          "code": "sz000975",
+          "name": "山金国际",
+          "shares": 50362930,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 11.46
+        },
+        {
+          "code": "sh688777",
+          "name": "中控技术",
+          "shares": 13741415,
           "funds_count": 1,
           "signal": "increase",
-          "market_value_yi": 9.38
+          "market_value_yi": 11.0
+        },
+        {
+          "code": "sz001979",
+          "name": "招商蛇口",
+          "shares": 135460993,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 10.27
+        },
+        {
+          "code": "sh600233",
+          "name": "圆通速递",
+          "shares": 57000085,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 10.14
+        },
+        {
+          "code": "sh600048",
+          "name": "保利发展",
+          "shares": 172918866,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 9.98
+        },
+        {
+          "code": "sh688029",
+          "name": "南微医学",
+          "shares": 10798002,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 9.37
+        },
+        {
+          "code": "sz002236",
+          "name": "大华股份",
+          "shares": 59940000,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 9.18
+        },
+        {
+          "code": "sz002027",
+          "name": "分众传媒",
+          "shares": 191402852,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 9.05
+        },
+        {
+          "code": "sz002595",
+          "name": "豪迈科技",
+          "shares": 22473865,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 8.63
         },
         {
           "code": "sz002432",
@@ -2241,12 +3009,60 @@
           "market_value_yi": 8.26
         },
         {
+          "code": "sh601128",
+          "name": "常熟银行",
+          "shares": 131528149,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 8.23
+        },
+        {
           "code": "sh601633",
           "name": "长城汽车",
           "shares": 57500000,
           "funds_count": 1,
           "signal": "increase",
           "market_value_yi": 7.89
+        },
+        {
+          "code": "sz300236",
+          "name": "上海新阳",
+          "shares": 9227909,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 7.83
+        },
+        {
+          "code": "sz002180",
+          "name": "奔图科技",
+          "shares": 45055452,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 7.27
+        },
+        {
+          "code": "sz002436",
+          "name": "兴森科技",
+          "shares": 17739800,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 7.26
+        },
+        {
+          "code": "sh600760",
+          "name": "中航沈飞",
+          "shares": 16441068,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 7.17
+        },
+        {
+          "code": "sz002271",
+          "name": "东方雨虹",
+          "shares": 67456789,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 7.16
         },
         {
           "code": "sz002947",
@@ -2257,28 +3073,12 @@
           "market_value_yi": 7.03
         },
         {
-          "code": "sh603345",
-          "name": "安井食品",
-          "shares": 8105561,
+          "code": "sz001301",
+          "name": "尚太科技",
+          "shares": 13687766,
           "funds_count": 2,
           "signal": "increase",
-          "market_value_yi": 6.44
-        },
-        {
-          "code": "sz002236",
-          "name": "大华股份",
-          "shares": 39000000,
-          "funds_count": 1,
-          "signal": "increase",
-          "market_value_yi": 5.97
-        },
-        {
-          "code": "sz000975",
-          "name": "山金国际",
-          "shares": 26236750,
-          "funds_count": 1,
-          "signal": "increase",
-          "market_value_yi": 5.97
+          "market_value_yi": 6.48
         },
         {
           "code": "sz002832",
@@ -2289,12 +3089,28 @@
           "market_value_yi": 5.96
         },
         {
-          "code": "sz000415",
-          "name": "渤海租赁",
-          "shares": 138300119,
+          "code": "sz300395",
+          "name": "菲利华",
+          "shares": 5753226,
           "funds_count": 1,
           "signal": "increase",
-          "market_value_yi": 5.71
+          "market_value_yi": 5.46
+        },
+        {
+          "code": "sh605376",
+          "name": "博迁新材",
+          "shares": 4497902,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 5.14
+        },
+        {
+          "code": "sh688143",
+          "name": "长盈通",
+          "shares": 2880043,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 5.03
         },
         {
           "code": "sz300115",
@@ -2305,12 +3121,76 @@
           "market_value_yi": 4.76
         },
         {
-          "code": "sh601058",
-          "name": "赛轮轮胎",
-          "shares": 34575980,
+          "code": "sh600761",
+          "name": "安徽合力",
+          "shares": 31579094,
           "funds_count": 1,
           "signal": "increase",
-          "market_value_yi": 4.58
+          "market_value_yi": 4.69
+        },
+        {
+          "code": "sz002440",
+          "name": "闰土股份",
+          "shares": 34405271,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 4.56
+        },
+        {
+          "code": "sh600985",
+          "name": "淮北矿业",
+          "shares": 27258642,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 4.33
+        },
+        {
+          "code": "sh603816",
+          "name": "顾家家居",
+          "shares": 17338138,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 4.13
+        },
+        {
+          "code": "sz001287",
+          "name": "中电港",
+          "shares": 17959451,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 4.06
+        },
+        {
+          "code": "sz002472",
+          "name": "双环传动",
+          "shares": 10536004,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 4.01
+        },
+        {
+          "code": "sz002064",
+          "name": "华峰化学",
+          "shares": 39165806,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 3.78
+        },
+        {
+          "code": "sh600801",
+          "name": "华新建材",
+          "shares": 15667300,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 3.73
+        },
+        {
+          "code": "sz000997",
+          "name": "新大陆",
+          "shares": 19270344,
+          "funds_count": 3,
+          "signal": "increase",
+          "market_value_yi": 3.72
         },
         {
           "code": "sz002158",
@@ -2345,12 +3225,68 @@
           "market_value_yi": 3.41
         },
         {
-          "code": "sz002847",
-          "name": "盐津铺子",
-          "shares": 5138620,
+          "code": "sz000061",
+          "name": "农产品",
+          "shares": 54830099,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 3.31
+        },
+        {
+          "code": "sh600873",
+          "name": "梅花生物",
+          "shares": 44137938,
           "funds_count": 1,
           "signal": "increase",
-          "market_value_yi": 2.23
+          "market_value_yi": 3.3
+        },
+        {
+          "code": "sz000581",
+          "name": "威孚高科",
+          "shares": 18045001,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 3.29
+        },
+        {
+          "code": "sz002847",
+          "name": "盐津铺子",
+          "shares": 6851371,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 2.97
+        },
+        {
+          "code": "sz002245",
+          "name": "蔚蓝锂芯",
+          "shares": 17963995,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.9
+        },
+        {
+          "code": "sh600009",
+          "name": "上海机场",
+          "shares": 11216792,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.53
+        },
+        {
+          "code": "sz200581",
+          "name": "苏威孚B",
+          "shares": 18045001,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 2.35
+        },
+        {
+          "code": "sz000060",
+          "name": "中金岭南",
+          "shares": 38400000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.24
         },
         {
           "code": "sh600132",
@@ -2361,12 +3297,52 @@
           "market_value_yi": 2.15
         },
         {
-          "code": "sh603338",
-          "name": "浙江鼎力",
-          "shares": 3850341,
+          "code": "sh600389",
+          "name": "江山股份",
+          "shares": 12001598,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 2.15
+        },
+        {
+          "code": "sz000778",
+          "name": "新兴铸管",
+          "shares": 58950000,
           "funds_count": 1,
           "signal": "increase",
-          "market_value_yi": 2.05
+          "market_value_yi": 2.1
+        },
+        {
+          "code": "sh688677",
+          "name": "海泰新光",
+          "shares": 2750065,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.09
+        },
+        {
+          "code": "sz002152",
+          "name": "广电运通",
+          "shares": 23310015,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.09
+        },
+        {
+          "code": "sh600820",
+          "name": "隧道股份",
+          "shares": 38880000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.06
+        },
+        {
+          "code": "sz002895",
+          "name": "川恒股份",
+          "shares": 6669777,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.02
         },
         {
           "code": "sz300483",
@@ -2377,6 +3353,118 @@
           "market_value_yi": 2.01
         },
         {
+          "code": "sh688028",
+          "name": "沃尔德",
+          "shares": 1705810,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.87
+        },
+        {
+          "code": "sh600528",
+          "name": "中铁工业",
+          "shares": 27210000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.86
+        },
+        {
+          "code": "sz300957",
+          "name": "贝泰妮",
+          "shares": 5628444,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.84
+        },
+        {
+          "code": "sz300969",
+          "name": "恒帅股份",
+          "shares": 2326400,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 1.76
+        },
+        {
+          "code": "sz300263",
+          "name": "隆华科技",
+          "shares": 17699346,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.73
+        },
+        {
+          "code": "sz002461",
+          "name": "珠江啤酒",
+          "shares": 20430000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.71
+        },
+        {
+          "code": "sz000935",
+          "name": "四川双马",
+          "shares": 8636249,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.68
+        },
+        {
+          "code": "sz300836",
+          "name": "佰奥智能",
+          "shares": 3014234,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.67
+        },
+        {
+          "code": "sz000528",
+          "name": "柳工",
+          "shares": 21518859,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 1.62
+        },
+        {
+          "code": "sz000400",
+          "name": "许继电气",
+          "shares": 7500000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.62
+        },
+        {
+          "code": "sz002706",
+          "name": "良信股份",
+          "shares": 18847250,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.57
+        },
+        {
+          "code": "sh688363",
+          "name": "华熙生物",
+          "shares": 4426727,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.54
+        },
+        {
+          "code": "sh603393",
+          "name": "新天然气",
+          "shares": 6128393,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.5
+        },
+        {
+          "code": "sh601966",
+          "name": "玲珑轮胎",
+          "shares": 13680000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.44
+        },
+        {
           "code": "sh688376",
           "name": "美埃科技",
           "shares": 2541001,
@@ -2385,12 +3473,36 @@
           "market_value_yi": 1.42
         },
         {
-          "code": "sz000997",
-          "name": "新大陆",
-          "shares": 7271767,
+          "code": "sz002891",
+          "name": "中宠股份",
+          "shares": 5012780,
           "funds_count": 1,
           "signal": "increase",
-          "market_value_yi": 1.41
+          "market_value_yi": 1.39
+        },
+        {
+          "code": "sz000830",
+          "name": "鲁西化工",
+          "shares": 11970000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.37
+        },
+        {
+          "code": "sh600125",
+          "name": "铁龙物流",
+          "shares": 26040000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.37
+        },
+        {
+          "code": "sh600395",
+          "name": "盘江股份",
+          "shares": 27510064,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.37
         },
         {
           "code": "sh600236",
@@ -2401,12 +3513,36 @@
           "market_value_yi": 1.34
         },
         {
-          "code": "sz300969",
-          "name": "恒帅股份",
-          "shares": 1426098,
+          "code": "sh605016",
+          "name": "百龙创园",
+          "shares": 6172614,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.3
+        },
+        {
+          "code": "sh688518",
+          "name": "联赢激光",
+          "shares": 5455646,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.1
+        },
+        {
+          "code": "sh600391",
+          "name": "航发科技",
+          "shares": 2668848,
           "funds_count": 1,
           "signal": "increase",
           "market_value_yi": 1.08
+        },
+        {
+          "code": "sh600033",
+          "name": "福建高速",
+          "shares": 28450014,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.04
         },
         {
           "code": "sz301525",
@@ -2417,12 +3553,36 @@
           "market_value_yi": 1.02
         },
         {
+          "code": "sh603683",
+          "name": "晶华新材",
+          "shares": 6547800,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.98
+        },
+        {
+          "code": "sz003010",
+          "name": "若羽臣",
+          "shares": 3036215,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.85
+        },
+        {
           "code": "sh603926",
           "name": "铁流股份",
           "shares": 4488700,
           "funds_count": 1,
           "signal": "increase",
           "market_value_yi": 0.75
+        },
+        {
+          "code": "sh688006",
+          "name": "杭可科技",
+          "shares": 3600000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.73
         },
         {
           "code": "sh600429",
@@ -2433,6 +3593,14 @@
           "market_value_yi": 0.67
         },
         {
+          "code": "sh601512",
+          "name": "中新集团",
+          "shares": 7840200,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.66
+        },
+        {
           "code": "sz301608",
           "name": "博实结",
           "shares": 1262135,
@@ -2441,22 +3609,62 @@
           "market_value_yi": 0.63
         },
         {
+          "code": "sz300772",
+          "name": "运达股份",
+          "shares": 5768258,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.57
+        },
+        {
           "code": "sh603992",
           "name": "松霖科技",
           "shares": 2100000,
           "funds_count": 1,
           "signal": "increase",
           "market_value_yi": 0.41
+        },
+        {
+          "code": "sh600230",
+          "name": "沧州大化",
+          "shares": 2443816,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.32
+        },
+        {
+          "code": "sh900933",
+          "name": "华新B股",
+          "shares": 15667300,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 0.3
         }
       ],
       "decrease": [
         {
           "code": "sh600031",
           "name": "三一重工",
-          "shares": 119500000,
+          "shares": 219500000,
+          "funds_count": 2,
+          "signal": "decrease",
+          "market_value_yi": 38.39
+        },
+        {
+          "code": "sz300866",
+          "name": "安克创新",
+          "shares": 14289700,
           "funds_count": 1,
           "signal": "decrease",
-          "market_value_yi": 20.9
+          "market_value_yi": 17.81
+        },
+        {
+          "code": "sz000776",
+          "name": "广发证券",
+          "shares": 80000089,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 15.9
         },
         {
           "code": "sz000408",
@@ -2475,6 +3683,22 @@
           "market_value_yi": 14.77
         },
         {
+          "code": "sh600309",
+          "name": "万华化学",
+          "shares": 17642100,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 12.16
+        },
+        {
+          "code": "sh601872",
+          "name": "招商轮船",
+          "shares": 49699337,
+          "funds_count": 2,
+          "signal": "decrease",
+          "market_value_yi": 10.01
+        },
+        {
           "code": "sh600803",
           "name": "新奥股份",
           "shares": 41391520,
@@ -2489,6 +3713,22 @@
           "funds_count": 1,
           "signal": "decrease",
           "market_value_yi": 7.81
+        },
+        {
+          "code": "sz300760",
+          "name": "迈瑞医疗",
+          "shares": 4663260,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 7.52
+        },
+        {
+          "code": "sh601336",
+          "name": "新华保险",
+          "shares": 13057117,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 7.36
         },
         {
           "code": "sz002078",
@@ -2507,12 +3747,44 @@
           "market_value_yi": 6.52
         },
         {
-          "code": "sh688036",
-          "name": "传音控股",
-          "shares": 11014624,
+          "code": "sh600988",
+          "name": "赤峰黄金",
+          "shares": 16062887,
           "funds_count": 1,
           "signal": "decrease",
-          "market_value_yi": 5.93
+          "market_value_yi": 6.35
+        },
+        {
+          "code": "sh600511",
+          "name": "国药股份",
+          "shares": 22876101,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 5.97
+        },
+        {
+          "code": "sz000680",
+          "name": "山推股份",
+          "shares": 62644460,
+          "funds_count": 3,
+          "signal": "decrease",
+          "market_value_yi": 5.68
+        },
+        {
+          "code": "sh600188",
+          "name": "兖矿能源",
+          "shares": 28644123,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 5.57
+        },
+        {
+          "code": "sh600741",
+          "name": "华域汽车",
+          "shares": 35121534,
+          "funds_count": 2,
+          "signal": "decrease",
+          "market_value_yi": 5.4
         },
         {
           "code": "sz002648",
@@ -2539,6 +3811,30 @@
           "market_value_yi": 4.54
         },
         {
+          "code": "sz300672",
+          "name": "国科微",
+          "shares": 2378003,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 4.3
+        },
+        {
+          "code": "sh600547",
+          "name": "山东黄金",
+          "shares": 15137646,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 4.13
+        },
+        {
+          "code": "sh600196",
+          "name": "复星医药",
+          "shares": 12849130,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 3.09
+        },
+        {
           "code": "sz002138",
           "name": "顺络电子",
           "shares": 5730560,
@@ -2553,14 +3849,6 @@
           "funds_count": 1,
           "signal": "decrease",
           "market_value_yi": 2.75
-        },
-        {
-          "code": "sh600741",
-          "name": "华域汽车",
-          "shares": 17465372,
-          "funds_count": 1,
-          "signal": "decrease",
-          "market_value_yi": 2.69
         },
         {
           "code": "sh605589",
@@ -2587,12 +3875,84 @@
           "market_value_yi": 2.48
         },
         {
-          "code": "sz002318",
-          "name": "久立特材",
-          "shares": 11384967,
+          "code": "sz002558",
+          "name": "巨人网络",
+          "shares": 10934095,
           "funds_count": 1,
           "signal": "decrease",
-          "market_value_yi": 2.03
+          "market_value_yi": 2.46
+        },
+        {
+          "code": "sh601901",
+          "name": "方正证券",
+          "shares": 36352800,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.44
+        },
+        {
+          "code": "sh688122",
+          "name": "西部超导",
+          "shares": 4554177,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.37
+        },
+        {
+          "code": "sh600315",
+          "name": "上海家化",
+          "shares": 12490730,
+          "funds_count": 2,
+          "signal": "decrease",
+          "market_value_yi": 2.3
+        },
+        {
+          "code": "sh605111",
+          "name": "新洁能",
+          "shares": 4133198,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.23
+        },
+        {
+          "code": "sz002859",
+          "name": "洁美科技",
+          "shares": 3617433,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.14
+        },
+        {
+          "code": "sz300761",
+          "name": "立华股份",
+          "shares": 9970280,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.07
+        },
+        {
+          "code": "sh688308",
+          "name": "欧科亿",
+          "shares": 2674123,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.06
+        },
+        {
+          "code": "sh688190",
+          "name": "云路股份",
+          "shares": 2965687,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.95
+        },
+        {
+          "code": "sz002043",
+          "name": "兔宝宝",
+          "shares": 16124479,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.94
         },
         {
           "code": "sz000962",
@@ -2603,12 +3963,12 @@
           "market_value_yi": 1.8
         },
         {
-          "code": "sh600801",
-          "name": "华新建材",
-          "shares": 6547300,
+          "code": "sz002643",
+          "name": "万润股份",
+          "shares": 13000000,
           "funds_count": 1,
           "signal": "decrease",
-          "market_value_yi": 1.56
+          "market_value_yi": 1.63
         },
         {
           "code": "sz002410",
@@ -2617,6 +3977,22 @@
           "funds_count": 1,
           "signal": "decrease",
           "market_value_yi": 1.52
+        },
+        {
+          "code": "sh605183",
+          "name": "确成股份",
+          "shares": 9000000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.48
+        },
+        {
+          "code": "sh601952",
+          "name": "苏垦农发",
+          "shares": 15930000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.43
         },
         {
           "code": "sz002003",
@@ -2635,12 +4011,20 @@
           "market_value_yi": 1.32
         },
         {
-          "code": "sz000680",
-          "name": "山推股份",
-          "shares": 13014564,
+          "code": "sz002459",
+          "name": "晶澳科技",
+          "shares": 17388818,
           "funds_count": 1,
           "signal": "decrease",
-          "market_value_yi": 1.18
+          "market_value_yi": 1.17
+        },
+        {
+          "code": "sh600208",
+          "name": "衢州发展",
+          "shares": 40000000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.16
         },
         {
           "code": "sh603619",
@@ -2659,6 +4043,14 @@
           "market_value_yi": 0.9
         },
         {
+          "code": "sh688456",
+          "name": "有研粉材",
+          "shares": 1185968,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.8
+        },
+        {
           "code": "sz300382",
           "name": "斯莱克",
           "shares": 5597190,
@@ -2673,6 +4065,14 @@
           "funds_count": 1,
           "signal": "decrease",
           "market_value_yi": 0.75
+        },
+        {
+          "code": "sz301078",
+          "name": "孩子王",
+          "shares": 9136300,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.64
         },
         {
           "code": "sh603285",
@@ -2691,12 +4091,28 @@
           "market_value_yi": 0.58
         },
         {
+          "code": "sh603866",
+          "name": "桃李面包",
+          "shares": 13740000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.58
+        },
+        {
           "code": "sz300695",
           "name": "兆丰股份",
           "shares": 1168700,
           "funds_count": 1,
           "signal": "decrease",
           "market_value_yi": 0.57
+        },
+        {
+          "code": "sh600325",
+          "name": "华发股份",
+          "shares": 19091100,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.56
         },
         {
           "code": "sh603983",
@@ -2725,6 +4141,30 @@
       ],
       "unchanged": [
         {
+          "code": "sz300124",
+          "name": "汇川技术",
+          "shares": 32600000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 16.92
+        },
+        {
+          "code": "sh601377",
+          "name": "兴业证券",
+          "shares": 191332414,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 10.94
+        },
+        {
+          "code": "sh605117",
+          "name": "德业股份",
+          "shares": 12000000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 9.38
+        },
+        {
           "code": "sz002179",
           "name": "中航光电",
           "shares": 27347391,
@@ -2741,6 +4181,14 @@
           "market_value_yi": 8.53
         },
         {
+          "code": "sz002223",
+          "name": "鱼跃医疗",
+          "shares": 30805881,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 8.09
+        },
+        {
           "code": "sh600486",
           "name": "扬农化工",
           "shares": 15635246,
@@ -2749,12 +4197,36 @@
           "market_value_yi": 8.0
         },
         {
+          "code": "sh688018",
+          "name": "乐鑫科技",
+          "shares": 5826557,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 6.71
+        },
+        {
           "code": "sh600323",
           "name": "瀚蓝环境",
           "shares": 22265159,
           "funds_count": 2,
           "signal": "unchanged",
           "market_value_yi": 6.56
+        },
+        {
+          "code": "sh600219",
+          "name": "南山铝业",
+          "shares": 130000000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 6.12
+        },
+        {
+          "code": "sh601111",
+          "name": "中国国航",
+          "shares": 93823770,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 5.54
         },
         {
           "code": "sz000902",
@@ -2773,12 +4245,28 @@
           "market_value_yi": 5.38
         },
         {
+          "code": "sh688188",
+          "name": "柏楚电子",
+          "shares": 5385583,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 5.28
+        },
+        {
           "code": "sh601877",
           "name": "正泰电器",
           "shares": 20454662,
           "funds_count": 1,
           "signal": "unchanged",
           "market_value_yi": 5.1
+        },
+        {
+          "code": "sz002831",
+          "name": "裕同科技",
+          "shares": 18522185,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 5.05
         },
         {
           "code": "sh688608",
@@ -2789,12 +4277,28 @@
           "market_value_yi": 4.92
         },
         {
-          "code": "sh601128",
-          "name": "常熟银行",
-          "shares": 67547497,
+          "code": "sh605196",
+          "name": "华通线缆",
+          "shares": 14346400,
           "funds_count": 1,
           "signal": "unchanged",
-          "market_value_yi": 4.23
+          "market_value_yi": 4.76
+        },
+        {
+          "code": "sh601187",
+          "name": "厦门银行",
+          "shares": 66000000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 4.55
+        },
+        {
+          "code": "sh600057",
+          "name": "厦门象屿",
+          "shares": 63895430,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.9
         },
         {
           "code": "sh600970",
@@ -2805,12 +4309,92 @@
           "market_value_yi": 3.84
         },
         {
+          "code": "sh601012",
+          "name": "隆基绿能",
+          "shares": 34064197,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.82
+        },
+        {
+          "code": "sz000876",
+          "name": "新希望",
+          "shares": 54372343,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.76
+        },
+        {
+          "code": "sz002655",
+          "name": "共达电声",
+          "shares": 10818200,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.52
+        },
+        {
+          "code": "sh600085",
+          "name": "同仁堂",
+          "shares": 14472698,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.44
+        },
+        {
+          "code": "sz301029",
+          "name": "怡合达",
+          "shares": 14119430,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.4
+        },
+        {
+          "code": "sh688258",
+          "name": "卓易信息",
+          "shares": 4082556,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.39
+        },
+        {
           "code": "sh603885",
           "name": "吉祥航空",
           "shares": 33919566,
           "funds_count": 2,
           "signal": "unchanged",
           "market_value_yi": 3.38
+        },
+        {
+          "code": "sz300910",
+          "name": "瑞丰新材",
+          "shares": 11599711,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.25
+        },
+        {
+          "code": "sz002294",
+          "name": "信立泰",
+          "shares": 10504200,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.22
+        },
+        {
+          "code": "sz301333",
+          "name": "诺思格",
+          "shares": 4698790,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.13
+        },
+        {
+          "code": "sh603195",
+          "name": "公牛集团",
+          "shares": 7879000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.05
         },
         {
           "code": "sz002568",
@@ -2821,12 +4405,84 @@
           "market_value_yi": 2.89
         },
         {
-          "code": "sh600048",
-          "name": "保利发展",
-          "shares": 47931400,
+          "code": "sz300257",
+          "name": "开山股份",
+          "shares": 16160081,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.81
+        },
+        {
+          "code": "sz000922",
+          "name": "佳电股份",
+          "shares": 23253835,
           "funds_count": 1,
           "signal": "unchanged",
           "market_value_yi": 2.77
+        },
+        {
+          "code": "sz300207",
+          "name": "欣旺达",
+          "shares": 12526900,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.76
+        },
+        {
+          "code": "sz001288",
+          "name": "运机集团",
+          "shares": 8827866,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.76
+        },
+        {
+          "code": "sz300677",
+          "name": "英科医疗",
+          "shares": 5230987,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.67
+        },
+        {
+          "code": "sz300001",
+          "name": "特锐德",
+          "shares": 7651500,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.64
+        },
+        {
+          "code": "sh603596",
+          "name": "伯特利",
+          "shares": 9145808,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.57
+        },
+        {
+          "code": "sh601636",
+          "name": "旗滨集团",
+          "shares": 47517919,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.56
+        },
+        {
+          "code": "sz002153",
+          "name": "石基信息",
+          "shares": 34132978,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.52
+        },
+        {
+          "code": "sz000028",
+          "name": "国药一致",
+          "shares": 12827225,
+          "funds_count": 2,
+          "signal": "unchanged",
+          "market_value_yi": 2.52
         },
         {
           "code": "sh688385",
@@ -2845,12 +4501,68 @@
           "market_value_yi": 2.2
         },
         {
+          "code": "sz300687",
+          "name": "赛意信息",
+          "shares": 7213003,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.05
+        },
+        {
+          "code": "sz300470",
+          "name": "中密控股",
+          "shares": 7400099,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.01
+        },
+        {
+          "code": "sh688083",
+          "name": "中望软件",
+          "shares": 3971232,
+          "funds_count": 2,
+          "signal": "unchanged",
+          "market_value_yi": 1.99
+        },
+        {
+          "code": "sh601702",
+          "name": "华峰铝业",
+          "shares": 12111147,
+          "funds_count": 2,
+          "signal": "unchanged",
+          "market_value_yi": 1.8
+        },
+        {
+          "code": "sh601117",
+          "name": "中国化学",
+          "shares": 24907795,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.79
+        },
+        {
+          "code": "sh600710",
+          "name": "苏美达",
+          "shares": 15730001,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.77
+        },
+        {
           "code": "sh600862",
           "name": "中航高科",
           "shares": 9582021,
           "funds_count": 1,
           "signal": "unchanged",
           "market_value_yi": 1.71
+        },
+        {
+          "code": "sh600435",
+          "name": "北方导航",
+          "shares": 14888700,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.66
         },
         {
           "code": "sh688568",
@@ -2861,6 +4573,38 @@
           "market_value_yi": 1.61
         },
         {
+          "code": "sz002096",
+          "name": "易普力",
+          "shares": 17490000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.59
+        },
+        {
+          "code": "sz200028",
+          "name": "一致B",
+          "shares": 12827225,
+          "funds_count": 2,
+          "signal": "unchanged",
+          "market_value_yi": 1.54
+        },
+        {
+          "code": "sh600623",
+          "name": "华谊集团",
+          "shares": 17365800,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.47
+        },
+        {
+          "code": "sh601098",
+          "name": "中南传媒",
+          "shares": 13440000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.38
+        },
+        {
           "code": "sh600258",
           "name": "首旅酒店",
           "shares": 12364140,
@@ -2869,33 +4613,105 @@
           "market_value_yi": 1.36
         },
         {
-          "code": "sz000581",
-          "name": "威孚高科",
-          "shares": 6795000,
+          "code": "sh600861",
+          "name": "北京人力",
+          "shares": 10359711,
           "funds_count": 1,
           "signal": "unchanged",
-          "market_value_yi": 1.24
+          "market_value_yi": 1.33
         },
         {
-          "code": "sh600389",
-          "name": "江山股份",
-          "shares": 6940080,
+          "code": "sh600597",
+          "name": "光明乳业",
+          "shares": 18450000,
           "funds_count": 1,
           "signal": "unchanged",
-          "market_value_yi": 1.24
+          "market_value_yi": 1.28
         },
         {
-          "code": "sh688083",
-          "name": "中望软件",
-          "shares": 2049866,
+          "code": "sz000069",
+          "name": "华侨城A",
+          "shares": 60510073,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.19
+        },
+        {
+          "code": "sz301489",
+          "name": "思泉新材",
+          "shares": 1088580,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.18
+        },
+        {
+          "code": "sz301257",
+          "name": "普蕊斯",
+          "shares": 2668400,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.14
+        },
+        {
+          "code": "sz301155",
+          "name": "海力风电",
+          "shares": 2526200,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.13
+        },
+        {
+          "code": "sh688543",
+          "name": "国科军工",
+          "shares": 2660316,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.12
+        },
+        {
+          "code": "sh600479",
+          "name": "千金药业",
+          "shares": 8880060,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.1
+        },
+        {
+          "code": "sh688563",
+          "name": "航材股份",
+          "shares": 2087201,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.05
+        },
+        {
+          "code": "sh603290",
+          "name": "斯达半导",
+          "shares": 1264879,
           "funds_count": 1,
           "signal": "unchanged",
           "market_value_yi": 1.03
         },
         {
+          "code": "sz000726",
+          "name": "鲁泰A",
+          "shares": 16800051,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.0
+        },
+        {
           "code": "sz000526",
           "name": "学大教育",
           "shares": 2752637,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.99
+        },
+        {
+          "code": "sz002746",
+          "name": "仙坛股份",
+          "shares": 15990000,
           "funds_count": 1,
           "signal": "unchanged",
           "market_value_yi": 0.99
@@ -2909,20 +4725,20 @@
           "market_value_yi": 0.97
         },
         {
+          "code": "sz002452",
+          "name": "长高电气",
+          "shares": 8000000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.91
+        },
+        {
           "code": "sz000089",
           "name": "深圳机场",
           "shares": 13509268,
           "funds_count": 1,
           "signal": "unchanged",
           "market_value_yi": 0.9
-        },
-        {
-          "code": "sh601702",
-          "name": "华峰铝业",
-          "shares": 5998361,
-          "funds_count": 1,
-          "signal": "unchanged",
-          "market_value_yi": 0.89
         },
         {
           "code": "sh600754",
@@ -2933,12 +4749,44 @@
           "market_value_yi": 0.88
         },
         {
-          "code": "sz000528",
-          "name": "柳工",
-          "shares": 11576242,
+          "code": "sh603530",
+          "name": "神马电力",
+          "shares": 2134762,
           "funds_count": 1,
           "signal": "unchanged",
-          "market_value_yi": 0.87
+          "market_value_yi": 0.88
+        },
+        {
+          "code": "sh688586",
+          "name": "江航装备",
+          "shares": 7910518,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.86
+        },
+        {
+          "code": "sh600559",
+          "name": "老白干酒",
+          "shares": 7009887,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.77
+        },
+        {
+          "code": "sz200726",
+          "name": "鲁泰B",
+          "shares": 16800051,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.74
+        },
+        {
+          "code": "sz000869",
+          "name": "张裕A",
+          "shares": 3425055,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.58
         },
         {
           "code": "sh688125",
@@ -2949,6 +4797,14 @@
           "market_value_yi": 0.57
         },
         {
+          "code": "sh603199",
+          "name": "九华旅游",
+          "shares": 1756500,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.56
+        },
+        {
           "code": "sh600004",
           "name": "白云机场",
           "shares": 6963233,
@@ -2957,9 +4813,41 @@
           "market_value_yi": 0.54
         },
         {
+          "code": "sh688786",
+          "name": "悦安新材",
+          "shares": 2071238,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.54
+        },
+        {
           "code": "sz002507",
           "name": "涪陵榨菜",
           "shares": 4614891,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.52
+        },
+        {
+          "code": "sz300055",
+          "name": "万邦达",
+          "shares": 9122912,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.52
+        },
+        {
+          "code": "sh600558",
+          "name": "大西洋",
+          "shares": 10994978,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.52
+        },
+        {
+          "code": "sh601033",
+          "name": "永兴股份",
+          "shares": 3694964,
           "funds_count": 1,
           "signal": "unchanged",
           "market_value_yi": 0.52
@@ -2981,6 +4869,22 @@
           "market_value_yi": 0.48
         },
         {
+          "code": "sz002950",
+          "name": "奥美医疗",
+          "shares": 5345350,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.46
+        },
+        {
+          "code": "sz300858",
+          "name": "科拓生物",
+          "shares": 2291825,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.35
+        },
+        {
           "code": "sz300258",
           "name": "精锻科技",
           "shares": 3668600,
@@ -2989,12 +4893,60 @@
           "market_value_yi": 0.33
         },
         {
+          "code": "sz300729",
+          "name": "乐歌股份",
+          "shares": 2778728,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.31
+        },
+        {
+          "code": "sz200869",
+          "name": "张裕B",
+          "shares": 3425055,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.27
+        },
+        {
           "code": "sh605166",
           "name": "聚合顺",
           "shares": 2847100,
           "funds_count": 1,
           "signal": "unchanged",
           "market_value_yi": 0.24
+        },
+        {
+          "code": "sz300837",
+          "name": "浙矿股份",
+          "shares": 842700,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.19
+        },
+        {
+          "code": "sz301175",
+          "name": "中科环保",
+          "shares": 2845000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.16
+        },
+        {
+          "code": "sh900909",
+          "name": "华谊B股",
+          "shares": 17365800,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.09
+        },
+        {
+          "code": "sh900934",
+          "name": "锦江B股",
+          "shares": 4900200,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.07
         }
       ]
     },
@@ -3002,13 +4954,19 @@
       {
         "code": "sh600176",
         "name": "中国巨石",
-        "market_value_yi": 27.06,
+        "market_value_yi": 75.24,
+        "funds_count": 4
+      },
+      {
+        "code": "sh600183",
+        "name": "生益科技",
+        "market_value_yi": 16.55,
         "funds_count": 1
       },
       {
-        "code": "sh600309",
-        "name": "万华化学",
-        "market_value_yi": 22.23,
+        "code": "sh600690",
+        "name": "海尔智家",
+        "market_value_yi": 12.27,
         "funds_count": 1
       },
       {
@@ -3018,9 +4976,57 @@
         "funds_count": 1
       },
       {
+        "code": "sh688548",
+        "name": "广钢气体",
+        "market_value_yi": 9.79,
+        "funds_count": 2
+      },
+      {
+        "code": "sz000988",
+        "name": "华工科技",
+        "market_value_yi": 9.16,
+        "funds_count": 1
+      },
+      {
+        "code": "sh600019",
+        "name": "宝钢股份",
+        "market_value_yi": 8.96,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688187",
+        "name": "时代电气",
+        "market_value_yi": 8.46,
+        "funds_count": 2
+      },
+      {
         "code": "sh600522",
         "name": "中天科技",
         "market_value_yi": 8.07,
+        "funds_count": 1
+      },
+      {
+        "code": "sz000100",
+        "name": "TCL科技",
+        "market_value_yi": 8.02,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300433",
+        "name": "蓝思科技",
+        "market_value_yi": 7.56,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300285",
+        "name": "国瓷材料",
+        "market_value_yi": 7.02,
+        "funds_count": 1
+      },
+      {
+        "code": "sz000636",
+        "name": "风华高科",
+        "market_value_yi": 6.69,
         "funds_count": 1
       },
       {
@@ -3030,21 +5036,21 @@
         "funds_count": 1
       },
       {
+        "code": "sz000425",
+        "name": "徐工机械",
+        "market_value_yi": 6.13,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300975",
+        "name": "商络电子",
+        "market_value_yi": 5.46,
+        "funds_count": 1
+      },
+      {
         "code": "sz000893",
         "name": "亚钾国际",
         "market_value_yi": 5.42,
-        "funds_count": 1
-      },
-      {
-        "code": "sz000534",
-        "name": "万泽股份",
-        "market_value_yi": 5.31,
-        "funds_count": 1
-      },
-      {
-        "code": "sz002436",
-        "name": "兴森科技",
-        "market_value_yi": 4.78,
         "funds_count": 1
       },
       {
@@ -3054,27 +5060,81 @@
         "funds_count": 2
       },
       {
-        "code": "sh688187",
-        "name": "时代电气",
-        "market_value_yi": 3.62,
+        "code": "sh603799",
+        "name": "华友钴业",
+        "market_value_yi": 4.08,
         "funds_count": 1
       },
       {
-        "code": "sh601628",
-        "name": "中国人寿",
-        "market_value_yi": 3.44,
+        "code": "sz300142",
+        "name": "沃森生物",
+        "market_value_yi": 3.94,
         "funds_count": 1
       },
       {
-        "code": "sz002706",
-        "name": "良信股份",
+        "code": "sh688213",
+        "name": "思特威",
+        "market_value_yi": 3.66,
+        "funds_count": 1
+      },
+      {
+        "code": "sh600362",
+        "name": "江西铜业",
+        "market_value_yi": 3.2,
+        "funds_count": 1
+      },
+      {
+        "code": "sh603477",
+        "name": "巨星农牧",
+        "market_value_yi": 3.08,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002129",
+        "name": "TCL中环",
+        "market_value_yi": 2.7,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688484",
+        "name": "南芯科技",
+        "market_value_yi": 2.61,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300413",
+        "name": "芒果超媒",
         "market_value_yi": 2.56,
         "funds_count": 1
       },
       {
-        "code": "sz002223",
-        "name": "鱼跃医疗",
-        "market_value_yi": 2.16,
+        "code": "sz002738",
+        "name": "中矿资源",
+        "market_value_yi": 2.47,
+        "funds_count": 1
+      },
+      {
+        "code": "sh603612",
+        "name": "索通发展",
+        "market_value_yi": 2.33,
+        "funds_count": 2
+      },
+      {
+        "code": "sz300122",
+        "name": "智飞生物",
+        "market_value_yi": 2.22,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300181",
+        "name": "佐力药业",
+        "market_value_yi": 2.21,
+        "funds_count": 1
+      },
+      {
+        "code": "sh601155",
+        "name": "新城控股",
+        "market_value_yi": 2.09,
         "funds_count": 1
       },
       {
@@ -3084,15 +5144,45 @@
         "funds_count": 1
       },
       {
+        "code": "sz002624",
+        "name": "完美世界",
+        "market_value_yi": 1.94,
+        "funds_count": 1
+      },
+      {
         "code": "sh600600",
         "name": "青岛啤酒",
         "market_value_yi": 1.9,
         "funds_count": 1
       },
       {
+        "code": "sz200039",
+        "name": "中集B",
+        "market_value_yi": 1.86,
+        "funds_count": 1
+      },
+      {
+        "code": "sz301536",
+        "name": "星宸科技",
+        "market_value_yi": 1.74,
+        "funds_count": 1
+      },
+      {
         "code": "sh600312",
         "name": "平高电气",
         "market_value_yi": 1.7,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688432",
+        "name": "有研硅",
+        "market_value_yi": 1.69,
+        "funds_count": 1
+      },
+      {
+        "code": "sz000039",
+        "name": "中集集团",
+        "market_value_yi": 1.56,
         "funds_count": 1
       },
       {
@@ -3108,15 +5198,39 @@
         "funds_count": 1
       },
       {
-        "code": "sz300910",
-        "name": "瑞丰新材",
+        "code": "sh603737",
+        "name": "三棵树",
         "market_value_yi": 1.45,
         "funds_count": 1
       },
       {
-        "code": "sh603612",
-        "name": "索通发展",
-        "market_value_yi": 1.25,
+        "code": "sh601678",
+        "name": "滨化股份",
+        "market_value_yi": 1.41,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688559",
+        "name": "海目星",
+        "market_value_yi": 1.41,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688001",
+        "name": "华兴源创",
+        "market_value_yi": 1.3,
+        "funds_count": 1
+      },
+      {
+        "code": "sh603950",
+        "name": "长源东谷",
+        "market_value_yi": 1.3,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688795",
+        "name": "摩尔线程",
+        "market_value_yi": 1.15,
         "funds_count": 1
       },
       {
@@ -3132,8 +5246,44 @@
         "funds_count": 1
       },
       {
+        "code": "sh688783",
+        "name": "西安奕材",
+        "market_value_yi": 1.08,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300850",
+        "name": "新强联",
+        "market_value_yi": 0.97,
+        "funds_count": 2
+      },
+      {
+        "code": "sh601101",
+        "name": "昊华能源",
+        "market_value_yi": 0.95,
+        "funds_count": 1
+      },
+      {
+        "code": "sz003006",
+        "name": "百亚股份",
+        "market_value_yi": 0.86,
+        "funds_count": 1
+      },
+      {
+        "code": "sz000582",
+        "name": "北部湾港",
+        "market_value_yi": 0.85,
+        "funds_count": 1
+      },
+      {
         "code": "sz301160",
         "name": "翔楼新材",
+        "market_value_yi": 0.84,
+        "funds_count": 1
+      },
+      {
+        "code": "sh600363",
+        "name": "ST联光",
         "market_value_yi": 0.84,
         "funds_count": 1
       },
@@ -3144,9 +5294,39 @@
         "funds_count": 1
       },
       {
+        "code": "sh601139",
+        "name": "深圳燃气",
+        "market_value_yi": 0.83,
+        "funds_count": 1
+      },
+      {
         "code": "sh688352",
         "name": "颀中科技",
         "market_value_yi": 0.8,
+        "funds_count": 1
+      },
+      {
+        "code": "sh600605",
+        "name": "汇通能源",
+        "market_value_yi": 0.8,
+        "funds_count": 1
+      },
+      {
+        "code": "sz000949",
+        "name": "新乡化纤",
+        "market_value_yi": 0.78,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002478",
+        "name": "常宝股份",
+        "market_value_yi": 0.76,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002100",
+        "name": "天康生物",
+        "market_value_yi": 0.74,
         "funds_count": 1
       },
       {
@@ -3156,9 +5336,45 @@
         "funds_count": 1
       },
       {
+        "code": "sz002402",
+        "name": "和而泰",
+        "market_value_yi": 0.68,
+        "funds_count": 1
+      },
+      {
+        "code": "bj920982",
+        "name": "锦波生物",
+        "market_value_yi": 0.67,
+        "funds_count": 1
+      },
+      {
+        "code": "sh603132",
+        "name": "金徽股份",
+        "market_value_yi": 0.66,
+        "funds_count": 1
+      },
+      {
         "code": "sz300590",
         "name": "移为通信",
         "market_value_yi": 0.64,
+        "funds_count": 1
+      },
+      {
+        "code": "sz301563",
+        "name": "云汉芯城",
+        "market_value_yi": 0.63,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002276",
+        "name": "万马股份",
+        "market_value_yi": 0.61,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688356",
+        "name": "键凯科技",
+        "market_value_yi": 0.51,
         "funds_count": 1
       },
       {
@@ -3168,9 +5384,27 @@
         "funds_count": 1
       },
       {
+        "code": "sh688311",
+        "name": "盟升电子",
+        "market_value_yi": 0.47,
+        "funds_count": 1
+      },
+      {
         "code": "sz002062",
         "name": "宏润建设",
         "market_value_yi": 0.46,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688269",
+        "name": "凯立新材",
+        "market_value_yi": 0.42,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300926",
+        "name": "博俊科技",
+        "market_value_yi": 0.38,
         "funds_count": 1
       },
       {
@@ -3180,9 +5414,21 @@
         "funds_count": 1
       },
       {
-        "code": "sh600861",
-        "name": "北京人力",
-        "market_value_yi": 0.3,
+        "code": "sz300895",
+        "name": "铜牛信息",
+        "market_value_yi": 0.29,
+        "funds_count": 1
+      },
+      {
+        "code": "sh605555",
+        "name": "德昌股份",
+        "market_value_yi": 0.25,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300833",
+        "name": "浩洋股份",
+        "market_value_yi": 0.23,
         "funds_count": 1
       },
       {
@@ -3190,9 +5436,39 @@
         "name": "迪森股份",
         "market_value_yi": 0.15,
         "funds_count": 1
+      },
+      {
+        "code": "sz002457",
+        "name": "青龙管业",
+        "market_value_yi": 0.13,
+        "funds_count": 1
       }
     ],
     "overlap": [
+      {
+        "code": "sz002262",
+        "name": "恩华药业",
+        "shares": 50540351,
+        "funds_count": 2,
+        "signal": "increase",
+        "market_value_yi": 11.49
+      },
+      {
+        "code": "sh688506",
+        "name": "百利天恒",
+        "shares": 2553719,
+        "funds_count": 1,
+        "signal": "new",
+        "market_value_yi": 6.18
+      },
+      {
+        "code": "sz002422",
+        "name": "科伦药业",
+        "shares": 12714288,
+        "funds_count": 1,
+        "signal": "new",
+        "market_value_yi": 5.19
+      },
       {
         "code": "sz000963",
         "name": "华东医药",
@@ -3202,6 +5478,7 @@
         "market_value_yi": 2.53
       }
     ],
-    "coverage_note": "本地快照每只基金仅抓第 1 页，为已知残缺下限口径"
+    "coverage": "full_combination_enum",
+    "coverage_note": "按社保组合号枚举有效组合、按季度分页拉全"
   }
 }

@@ -6,6 +6,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- [新功能] src/data_provider/social_fund_allmarket.py：按社保组合号段（700101xx / 700104xx）反向查询东财十大流通股东，分页拉全不截断；命中 0 行（code=9201）视为正常空结果而非故障
+- [新功能] src/scripts/fetch/fetch_social_allmarket.py：全市场社保持仓抓取器，只保留目标季度季末行，变动口径复用 social_fund_live 的 _classify/_delta_shares，输出 holdings_<quarter>.json + holdings_latest.json + manifest.csv
+- [改进] src/data_provider/social_fund_snapshot.py：区分全量组合口径（coverage=top10_free_float_snapshot，status=snapshot）与旧首页快照（coverage=stale_snapshot，status=degraded），不再把完整数据说成已知残缺
+- [改进] src/monitor/market_social.py：按行 source 判定口径并渲染对应说明；混入旧快照行时保守回落到下限口径；新增 staleness_days，快照超 120 天才提示刷新（正常披露滞后 57 天不报警）
+- [测试] src/monitor/tests/test_monitor.py：新增全量组合口径不标下限、新旧行混用回落、过期提醒 120 天阈值、空结果 code=9201、真实错误仍抛错、组合号段覆盖 70010110/70010410/70010418，共 92 项
 - [新功能] src/monitor/market_social.py：新增全市场社保动向（覆盖全部社保持仓股，按新进/增持/减持/跌出前十分组，按股票聚合多组合持仓，并与监控池交叉）
 - [改进] src/monitor/report_writer.py：报告新增 C「全市场社保动向」段，逐股明细顺延为 D，需重点关注为 F，口径免责为 G
 - [测试] src/monitor/tests/test_monitor.py：新增全市场覆盖池外标的、多组合聚合、跌出前十取上期口径、快照下限标注、不可用不渲染空表，共 86 项

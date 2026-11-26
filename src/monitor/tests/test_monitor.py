@@ -22,6 +22,7 @@ if _SRC not in sys.path:
 
 from monitor import (action_map, jev_questions, market, market_social, price_call,
                      report_writer, runtime_audit, session_guard)
+from data_provider import social_fund_allmarket
 
 
 def _ok(choice="no", yes=0.4, no=0.6):
@@ -554,6 +555,55 @@ class TestMarketSocial(unittest.TestCase):
         self.assertIn("全市场社保动向", md)
         self.assertIn("下限口径", md)
         self.assertIn("紫金矿业", md)
+
+    def test_full_combination_source_is_not_labelled_lower_bound(self):
+        """全量组合口径不能被说成「已知残缺下限口径」，否则用户会低估覆盖。"""
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            row = self._row("70010110", "sh601899", "紫金矿业", 25.56e8, "new")
+            row["source"] = "eastmoney_rpt_f10_allmarket"
+            self._write(td, "2026Q3", [row])
+            data = market_social.build_market_social(data_dir=td)
+        self.assertEqual(data["coverage"], "full_combination_enum")
+        lines = []
+        market_social.render_market_social(lines, data)
+        md = "\n".join(lines)
+        self.assertIn("按社保组合号枚举", md)
+        self.assertNotIn("这是下限口径", md)
+        self.assertNotIn("旧版首页快照", md)
+
+    def test_mixed_snapshot_rows_fall_back_to_lower_bound_label(self):
+        """新旧行混在一起时必须保守标注，不能声称已全量覆盖。"""
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            new_row = self._row("70010110", "sh601899", "紫金矿业", 1e8, "new")
+            new_row["source"] = "eastmoney_rpt_f10_allmarket"
+            old_row = self._row("70010101", "sz000963", "华东医药", 2e8, "decrease")
+            self._write(td, "2026Q3", [new_row, old_row])
+            data = market_social.build_market_social(data_dir=td)
+        self.assertEqual(data["coverage"], "stale_snapshot")
+        lines = []
+        market_social.render_market_social(lines, data)
+        self.assertIn("这是下限口径", "\n".join(lines))
+
+    def test_staleness_warning_only_past_120_days(self):
+        """披露滞后一个季度是常态：57 天不该报警，超 120 天才提示刷新。"""
+        from datetime import date
+        self.assertEqual(
+            market_social.staleness_days("2026Q3", date(2026, 11, 26)), 57)
+        self.assertIsNone(market_social.staleness_days("", date(2026, 11, 26)))
+        fresh = {"status": "ok", "coverage": "full_combination_enum",
+                 "coverage_note": market_social.COVERAGE_NOTE_FULL,
+                 "latest": "2026Q3", "prev": "2026Q2", "staleness_days": 57,
+                 "total_stocks": 0, "total_funds": 0, "total_mv_yi": 0.0,
+                 "groups": {}, "exited": [], "overlap": []}
+        lines = []
+        market_social.render_market_social(lines, fresh)
+        self.assertNotIn("未更新", "\n".join(lines))
+        stale = dict(fresh, latest="2026Q1", staleness_days=239)
+        lines = []
+        market_social.render_market_social(lines, stale)
+        self.assertIn("快照已 239 天未更新", "\n".join(lines))
 
     def test_unavailable_data_does_not_render_empty_tables(self):
         data = {"status": "unavailable", "reason": "无季度数据文件",
@@ -1122,6 +1172,38 @@ def _dt(y, m, d, hh, mm):
     from datetime import datetime, timezone, timedelta
     return datetime(y, m, d, hh, mm,
                     tzinfo=timezone(timedelta(hours=8)))
+
+
+class TestSocialAllMarketFetch(unittest.TestCase):
+    """全市场抓取口径：组合号段枚举与空结果处理，都是曾经踩过的坑。"""
+
+    def test_empty_result_is_not_an_error(self):
+        """东财命中 0 行返回 code=9201，已停用组合必须视为空而不是失败。"""
+        fake = mock.Mock()
+        fake.read.return_value = b'{"result":null,"success":false,"code":9201}'
+        fake.__enter__ = mock.Mock(return_value=fake)
+        fake.__exit__ = mock.Mock(return_value=False)
+        with mock.patch("urllib.request.urlopen", return_value=fake):
+            payload = social_fund_allmarket.request({"x": 1}, timeout=1)
+        self.assertTrue(payload.get("empty"))
+        self.assertIsNone(payload.get("result"))
+
+    def test_real_error_still_raises(self):
+        fake = mock.Mock()
+        fake.read.return_value = b'{"result":null,"success":false,"code":500,"message":"boom"}'
+        fake.__enter__ = mock.Mock(return_value=fake)
+        fake.__exit__ = mock.Mock(return_value=False)
+        with mock.patch("urllib.request.urlopen", return_value=fake):
+            with mock.patch("time.sleep"):
+                with self.assertRaises(RuntimeError):
+                    social_fund_allmarket.request({"x": 1}, timeout=1, retries=2)
+
+    def test_fund_code_range_covers_110_and_410_to_418(self):
+        """一一零组合与四一零~四一八组合曾因逐位中文映射被漏抓。"""
+        codes = {"%s%02d" % (p, s) for p in social_fund_allmarket.FUND_CODE_PREFIXES
+                 for s in social_fund_allmarket.FUND_CODE_RANGE}
+        for expected in ("70010110", "70010410", "70010418"):
+            self.assertIn(expected, codes)
 
 
 if __name__ == "__main__":

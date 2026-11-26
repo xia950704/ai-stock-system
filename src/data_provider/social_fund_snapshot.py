@@ -1,7 +1,13 @@
 """社保基金持仓快照数据源（读取 Eastmoney API 归一化后的本地 JSON）。
 
-注意：本地快照存在已知残缺（每只基金 raw 只抓了第 1 页 500 行），
-因此该源在 JEV 链路中只作为实时源的降级兜底，且必须标注 coverage=stale_snapshot。
+两代快照并存，覆盖口径不同，必须分别标注：
+  - 全量组合口径（source=eastmoney_rpt_f10_allmarket，由
+    src/scripts/fetch/fetch_social_allmarket.py 生成）：按组合号枚举、分页拉全，
+    coverage=top10_free_float_snapshot，status=snapshot。
+  - 旧首页快照（每只基金只抓第 1 页 500 行）：已知残缺，
+    coverage=stale_snapshot，status=degraded。
+
+该源在 JEV 链路中仍只作为实时源的降级兜底；两者都只覆盖十大流通股东。
 """
 from __future__ import annotations
 
@@ -17,6 +23,10 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _PROJECT_ROOT = os.path.dirname(os.path.dirname(_HERE))
 
 load_env(["SOCIAL_FUND_DATA_DIR"], os.path.join(_PROJECT_ROOT, ".env"))
+
+FULL_SOURCE = "eastmoney_rpt_f10_allmarket"
+COVERAGE_FULL = "top10_free_float_snapshot"
+COVERAGE_STALE = "stale_snapshot"
 
 
 @dataclass
@@ -136,10 +146,14 @@ class SocialSecurityFundDataSource(DataSource):
         return [h.to_dict() for h in hs]
 
     def get_stock_signal(self, stock_code: str, quarter: str = "latest") -> Dict[str, Any]:
-        """快照口径单票信号；缺失时标 degraded，不与「确实未持有」混同。"""
+        """快照口径单票信号；缺失时不与「确实未持有」混同。
+
+        全量组合口径的快照仍是离线数据，但覆盖完整度高于旧首页快照，
+        因此用 coverage/status 区分，避免把新数据也说成「已知残缺」。
+        """
         base = {"held": False, "funds_count": 0, "total_shares": 0,
                 "total_mv_yi": 0.0, "latest_change": "none", "quarter": quarter,
-                "status": "degraded", "coverage": "stale_snapshot",
+                "status": "degraded", "coverage": COVERAGE_STALE,
                 "source": "local_snapshot", "exit_period": None, "holders": []}
         try:
             hs = self.fetch_stock_holders(stock_code, quarter)
@@ -148,6 +162,9 @@ class SocialSecurityFundDataSource(DataSource):
             return base
         if not hs:
             return base
+        full = all(h.get("source") == FULL_SOURCE for h in hs)
+        coverage = COVERAGE_FULL if full else COVERAGE_STALE
+        status = "snapshot" if full else "degraded"
         rank = {"unchanged": 0, "decrease": 1, "increase": 2, "new": 3, "exit": 4}
         kinds = [h.get("change_type_qoq") or h.get("change_type", "unchanged") for h in hs]
         holders = [{
@@ -163,7 +180,7 @@ class SocialSecurityFundDataSource(DataSource):
             "total_mv_yi": round(sum(float(h.get("market_value", 0)) for h in hs) / 1e8, 2),
             "latest_change": max(kinds, key=lambda x: rank.get(x, 0)),
             "quarter": hs[0].get("quarter", quarter),
-            "status": "degraded", "coverage": "stale_snapshot",
+            "status": status, "coverage": coverage,
             "source": "local_snapshot", "exit_period": None, "holders": holders,
         }
 
