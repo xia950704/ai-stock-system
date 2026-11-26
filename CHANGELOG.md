@@ -6,6 +6,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- [新功能] src/monitor/market_social.py：新增全市场社保动向（覆盖全部社保持仓股，按新进/增持/减持/跌出前十分组，按股票聚合多组合持仓，并与监控池交叉）
+- [改进] src/monitor/report_writer.py：报告新增 C「全市场社保动向」段，逐股明细顺延为 D，需重点关注为 F，口径免责为 G
+- [测试] src/monitor/tests/test_monitor.py：新增全市场覆盖池外标的、多组合聚合、跌出前十取上期口径、快照下限标注、不可用不渲染空表，共 86 项
 - [改进] src/monitor/price_call.py：B0「直接结论」表新增社保（最新期）列，社保动向不再只藏在 B 汇总表与逐股段落
 - [新功能] src/monitor/price_call.py：新增 B1「社保基金动向」段，只列本期新进/增持/减持/跌出前十，未进前十单独标注「不代表未持有」，ETF 单列不适用口径
 - [修复] src/monitor/run.py：非 dry-run 默认与 md 并排写出 JSON，重渲染报告不必再消耗 JEV 额度

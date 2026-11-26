@@ -29,7 +29,7 @@ if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
 from monitor import (data_collect, decide, instance_lock, jev_questions, market,
-                     report_writer, runtime_audit, session_guard)
+                     market_social, report_writer, runtime_audit, session_guard)
 from stock_codes import ALL_POOL
 
 TZ = timezone(timedelta(hours=8))
@@ -129,6 +129,17 @@ def run(dry_run=False, mock_jev=False, no_search=False, report_date=None,
               _jev_runtime["rate_limited"], _jev_runtime["window_s"], _rpm_txt,
               ", ".join(_jev_runtime["served_models"]) or "未回显"))
 
+    print("[4b/5] 汇总全市场社保动向...")
+    try:
+        ms = market_social.build_market_social(
+            pool_codes=[s.code for s in ALL_POOL])
+        print("  覆盖 %s 只股票 / %s 个组合，报告期 %s" % (
+            ms.get("total_stocks", "N/A"), ms.get("total_funds", "N/A"),
+            ms.get("latest", "N/A")))
+    except Exception as e:
+        ms = {"status": "unavailable", "reason": str(e)[:120]}
+        print("  [warn] 全市场社保汇总失败：%s" % str(e)[:120])
+
     _print_step(5, total, "生成监测报告")
     ts = next((q.get("timestamp") for q in quotes if q.get("timestamp")), None)
     result = {
@@ -143,6 +154,7 @@ def run(dry_run=False, mock_jev=False, no_search=False, report_date=None,
         "jev_rpm": jev_questions.JEV_RPM,
         "jev_runtime": _jev_runtime,
         "market": mkt,
+        "market_social": ms,
         "stocks": stocks,
     }
     if dry_run:

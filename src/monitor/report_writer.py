@@ -12,6 +12,7 @@ from typing import Any, Dict, List
 
 TZ = timezone(timedelta(hours=8))
 from monitor.social_fund_view import render_social, short_social
+from monitor.market_social import render_market_social
 from monitor.price_call import render_price_calls, render_social_changes
 from monitor.runtime_audit import render_model_facts
 
@@ -218,7 +219,7 @@ def _render_stock(lines: List[str], r: Dict[str, Any],
 
 
 def _render_focus(lines: List[str], rows: List[Dict[str, Any]]) -> None:
-    lines.append("## D. 需重点关注")
+    lines.append("## F. 需重点关注")
     lines.append("")
     highlighted = [r for r in rows if r.get("highlight")]
     if highlighted:
@@ -232,7 +233,7 @@ def _render_focus(lines: List[str], rows: List[Dict[str, Any]]) -> None:
 
 
 def _render_footer(lines: List[str]) -> None:
-    lines.append("## E. 口径与免责")
+    lines.append("## G. 口径与免责")
     lines.append("")
     lines.append("- 本报告不执行任何交易，只输出判断。")
     lines.append("- 事实层：价格/涨跌/锚价偏离来自腾讯行情公开接口与 ~/harness/anchor_status.json；新闻标题来自 Search API 检索结果，尚未逐条人工核实。")
@@ -277,7 +278,8 @@ def render(result: Dict[str, Any]) -> str:
     render_social_changes(lines, rows)
     _render_market(lines, market)
     _render_summary(lines, rows)
-    lines.append("## C. 逐股明细")
+    render_market_social(lines, result.get("market_social") or {})
+    lines.append("## D. 逐股明细")
     lines.append("")
     model_label = _model_label(result)
     for r in rows:

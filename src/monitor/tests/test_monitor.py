@@ -20,8 +20,8 @@ _SRC = os.path.dirname(os.path.dirname(_HERE))
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from monitor import (action_map, jev_questions, market, price_call, report_writer,
-                     runtime_audit, session_guard)
+from monitor import (action_map, jev_questions, market, market_social, price_call,
+                     report_writer, runtime_audit, session_guard)
 
 
 def _ok(choice="no", yes=0.4, no=0.6):
@@ -485,6 +485,92 @@ class TestSocialChanges(unittest.TestCase):
         md = "\n".join(lines)
         self.assertIn("数据不可用", md)
         self.assertIn("不能据此推断未持有", md)
+
+
+class TestMarketSocial(unittest.TestCase):
+    """全市场社保动向：不能只覆盖监控池，且必须标出快照残缺口径。"""
+
+    def _write(self, tmpdir, quarter, rows):
+        import json
+        path = os.path.join(tmpdir, "holdings_%s.json" % quarter)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(rows, f)
+
+    def _row(self, fund, code, name, mv, signal, shares=100):
+        return {"fund_code": fund, "fund_name": fund, "stock_code": code,
+                "stock_name": name, "quarter": "2026Q3", "market_value": mv,
+                "shares": shares, "change_type_qoq": signal,
+                "change_type": signal}
+
+    def test_covers_stocks_outside_monitor_pool(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            self._write(td, "2026Q3", [
+                self._row("70010101", "sh601899", "紫金矿业", 25.56e8, "new"),
+                self._row("70010102", "sz000963", "华东医药", 2.53e8, "decrease")])
+            self._write(td, "2026Q2", [
+                self._row("70010102", "sz000963", "华东医药", 3.0e8, "unchanged")])
+            data = market_social.build_market_social(
+                data_dir=td, pool_codes=["sz000963"])
+        self.assertEqual(data["status"], "ok")
+        self.assertEqual(data["total_stocks"], 2)
+        names = [v["name"] for v in data["groups"]["new"]]
+        self.assertIn("紫金矿业", names)   # 池外标的必须出现
+        self.assertEqual([v["name"] for v in data["overlap"]], ["华东医药"])
+
+    def test_multi_fund_aggregates_into_one_row(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            self._write(td, "2026Q3", [
+                self._row("70010101", "sz002311", "海大集团", 10e8, "increase"),
+                self._row("70010102", "sz002311", "海大集团", 8.73e8, "increase"),
+                self._row("70010103", "sz002311", "海大集团", 1e8, "unchanged")])
+            data = market_social.build_market_social(data_dir=td)
+        row = data["groups"]["increase"][0]
+        self.assertEqual(row["funds_count"], 3)
+        self.assertEqual(row["signal"], "increase")
+        self.assertAlmostEqual(row["market_value_yi"], 19.73, places=2)
+
+    def test_exits_are_reported_from_prev_quarter(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            self._write(td, "2026Q3", [
+                self._row("70010101", "sh601899", "紫金矿业", 25.56e8, "new")])
+            self._write(td, "2026Q2", [
+                self._row("70010101", "sh600176", "中国巨石", 27.06e8, "unchanged")])
+            data = market_social.build_market_social(data_dir=td)
+        self.assertEqual([v["name"] for v in data["exited"]], ["中国巨石"])
+        self.assertEqual(data["exited"][0]["funds_count"], 1)
+
+    def test_render_marks_snapshot_as_lower_bound(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            self._write(td, "2026Q3", [
+                self._row("70010101", "sh601899", "紫金矿业", 25.56e8, "new")])
+            data = market_social.build_market_social(data_dir=td)
+        lines = []
+        market_social.render_market_social(lines, data)
+        md = "\n".join(lines)
+        self.assertIn("全市场社保动向", md)
+        self.assertIn("下限口径", md)
+        self.assertIn("紫金矿业", md)
+
+    def test_unavailable_data_does_not_render_empty_tables(self):
+        data = {"status": "unavailable", "reason": "无季度数据文件",
+                "data_dir": "/nonexistent"}
+        lines = []
+        market_social.render_market_social(lines, data)
+        md = "\n".join(lines)
+        self.assertIn("数据不可用", md)
+        self.assertNotIn("| 名称 | 代码 |", md)
+
+    def test_report_includes_market_social_section(self):
+        result = {"generated_at": "2026-11-26 16:00:00", "report_date": "2026-11-26",
+                  "market": {"indices": []}, "stocks": [],
+                  "market_social": {"status": "unavailable", "reason": "test",
+                                    "data_dir": "/x"}}
+        md = report_writer.render(result)
+        self.assertIn("全市场社保动向", md)
 
 
 class TestSnapshotMarker(unittest.TestCase):
