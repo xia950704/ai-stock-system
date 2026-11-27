@@ -1,0 +1,1812 @@
+{
+  "generated_at": "2026-11-27 16:10:04",
+  "report_date": "2026-11-27",
+  "quote_timestamp": "20261127160951",
+  "mock_jev": true,
+  "no_search": false,
+  "session_phase": "post_close",
+  "session_note": "收盘后 15:00 之后",
+  "jev_model": "Clef",
+  "jev_rpm": 5.0,
+  "jev_runtime": {
+    "requested_model": "Clef",
+    "served_models": {
+      "mock": 24
+    },
+    "served_unknown": 0,
+    "calls": 24,
+    "attempts": 24,
+    "retries": 0,
+    "rate_limited": 0,
+    "errors": 0,
+    "mode": "mock",
+    "window_s": 2.6,
+    "span_s": 2.4,
+    "effective_rpm": null,
+    "gross_rpm": null,
+    "configured_rpm": 5.0,
+    "interval_s": 12.0,
+    "serial": true
+  },
+  "market": {
+    "verdict": "中性",
+    "confidence": "low",
+    "index_bias": "普涨",
+    "avg_index_change_pct": 6.69,
+    "indices": [
+      {
+        "code": "sh000001",
+        "name": "上证指数",
+        "price": 3606.49,
+        "prev_close": 3476.88,
+        "change_pct": 3.73,
+        "timestamp": "20261127160927",
+        "turnover_yi": 9297.8
+      },
+      {
+        "code": "sz399001",
+        "name": "深证成指",
+        "price": 10814.02,
+        "prev_close": 10084.04,
+        "change_pct": 7.24,
+        "timestamp": "20261127160912",
+        "turnover_yi": 10700.2
+      },
+      {
+        "code": "sh000300",
+        "name": "沪深300",
+        "price": 4063.06,
+        "prev_close": 3900.55,
+        "change_pct": 4.17,
+        "timestamp": "20261127160909",
+        "turnover_yi": 6143.4
+      },
+      {
+        "code": "sz399006",
+        "name": "创业板指",
+        "price": 2443.96,
+        "prev_close": 2189.82,
+        "change_pct": 11.61,
+        "timestamp": "20261127160927",
+        "turnover_yi": 5440.5
+      }
+    ],
+    "index_error": null,
+    "pool_up": 8,
+    "pool_down": 0,
+    "local_verdict": "中性",
+    "local_evidence": [
+      "锚价池 56 只股票平均偏离 +11.87%",
+      "正偏离 48 只，负偏离 7 只",
+      "池内股票整体高于锚价，反映风险偏好偏高",
+      "排名池 26 只：买入信号 0，观望 0，卖出信号 26",
+      "排名池平均综合评分 29.7/100"
+    ],
+    "local_counter_evidence": [
+      "卖出信号多于买入信号"
+    ],
+    "local_limitations": [
+      "无成交额、市场广度（涨跌家数）等外部数据",
+      "大盘判断仅基于本地股票池聚合统计，不能等同于真实大盘"
+    ],
+    "monitor_limitations": [
+      "指数成交额为单指数口径，四大指数成分重叠，不可加总为全市场成交额",
+      "未接入市场级涨跌家数，池内 4-8 只标的的涨跌统计不等于全市场广度"
+    ],
+    "summary": "四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性",
+    "fact_vs_inference": {
+      "facts": [
+        "四大指数实时涨跌幅与单指数成交额（腾讯行情公开接口）",
+        "关注池 8 只个股实时涨跌幅",
+        "各股锚价与锚价偏离（~/harness/anchor_status.json）"
+      ],
+      "inferences": [
+        "「普涨」的大盘方向判断",
+        "本地池聚合的「中性」结论"
+      ]
+    }
+  },
+  "market_social": {
+    "status": "unavailable",
+    "reason": "[Errno 1] Operation not permitted: '/Volumes/夏爽/_AGENT-INBOX_/03_数据文件/social_fund/normalized'"
+  },
+  "stocks": [
+    {
+      "code": "sh600276",
+      "name": "恒瑞医药",
+      "quote": {
+        "code": "sh600276",
+        "name": "恒瑞医药",
+        "price": 48.87,
+        "prev_close": 47.35,
+        "change_pct": 3.21,
+        "timestamp": "20261127160951",
+        "anchor": 47,
+        "deviation": 3.98,
+        "status": "合理",
+        "pe": 36,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sh600276",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "恒瑞医药",
+            "url": "https://www.hengrui.com/investor/",
+            "snippet": "恒瑞医药 ## 创造持续增长的价值 #### 明规则，识风险 SH 600276 HK 1276 - 2026-11-26 翌日披露報表 - [股份購回] 翌日披露報表 - 2026-11-25 公告及通告 - [海外監管公告-其他] 海外監管公告 - 關於獲得藥物臨床試驗批准通知書的公告 - 2026-11-25 翌日披露報表 - [股份購回] 翌日披露報表 - 2026-11-24 翌日披露報…",
+            "published_at": "2026-11-26",
+            "domain": "www.hengrui.com"
+          },
+          {
+            "title": "恒瑞医药：对外许可成业绩新引擎-证券日报网",
+            "url": "http://www.zqrb.cn/gscy/gongsi/2026-11-27/A1795715644449.html",
+            "snippet": "恒瑞医药：对外许可成业绩新引擎-证券日报网 # 恒瑞医药：对外许可成业绩新引擎 2026-11-27 01:54 来源：证券日报 本报记者 陈红 11月26日上午，江苏恒瑞医药股份有限公司（以下简称“恒瑞医药”）召开2026年三季度业绩说明会。公司管理层就创新药与非肿瘤领域布局、对外许可及国际化进展、研发管线获批进展等市场关切问题作出回应。 公告显示，2026年前三季度，恒瑞医药实现营业收入244…",
+            "published_at": "2026-11-27",
+            "domain": "www.zqrb.cn"
+          },
+          {
+            "title": "江苏恒瑞医药股份有限公司 关于召开 2026 年第三季度业绩说明会的公告",
+            "url": "http://static.cninfo.com.cn/finalpage/2026-11-19/1225677567.PDF",
+            "snippet": "证券代码：600276 证券简称：恒瑞医药 公告编号：临 2026-179 ## 江苏恒瑞医药股份有限公司 关于召开 2026 年第三季度业绩说明会的公告 本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述 或者重大遗漏，并对其内容的真实性、准确性和完整性承担法律责任。 重要内容提示  会议内容：恒瑞医药 2026 年第三季度业绩说明会  会议时间：2026 年 11 月 26…",
+            "published_at": null,
+            "domain": "static.cninfo.com.cn"
+          }
+        ],
+        "query": "恒瑞医药 600276 最新消息 公告 业绩 2026年11月"
+      },
+      "state": {
+        "code": "sh600276",
+        "name": "恒瑞医药",
+        "price": 48.87,
+        "prev_close": 47.35,
+        "change_pct": 3.21,
+        "anchor_price": 47,
+        "anchor_deviation_pct": 3.98,
+        "anchor_status": "合理",
+        "pe": 36,
+        "news_titles": [
+          "恒瑞医药",
+          "恒瑞医药：对外许可成业绩新引擎-证券日报网",
+          "江苏恒瑞医药股份有限公司 关于召开 2026 年第三季度业绩说明会的公告"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261127160951",
+        "social_fund": {
+          "held": false,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 0,
+          "total_shares": 0,
+          "change_shares": 0,
+          "latest_change": "none",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": []
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "恒瑞医药（sh600276）当前价 48.87 元，锚价 47 元，偏离锚价 3.98%（合理），今日涨跌 3.21%。最新公开消息：恒瑞医药；恒瑞医药：对外许可成业绩新引擎-证券日报网；江苏恒瑞医药股份有限公司 关于召开 2026 年第三季度业绩说明会的公告。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 0.25,
+          "mode": "mock"
+        },
+        "add": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "恒瑞医药（sh600276）当前价 48.87 元，锚价 47 元，偏离锚价 3.98%（合理），今日涨跌 3.21%。最新公开消息：恒瑞医药；恒瑞医药：对外许可成业绩新引擎-证券日报网；江苏恒瑞医药股份有限公司 关于召开 2026 年第三季度业绩说明会的公告。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 0.25,
+          "mode": "mock"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "恒瑞医药（sh600276）当前价 48.87 元，锚价 47 元，偏离锚价 3.98%（合理），今日涨跌 3.21%。最新公开消息：恒瑞医药；恒瑞医药：对外许可成业绩新引擎-证券日报网；江苏恒瑞医药股份有限公司 关于召开 2026 年第三季度业绩说明会的公告。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 0.25,
+          "mode": "mock"
+        }
+      },
+      "action": "HOLD",
+      "action_reason": "股价接近锚价（偏离 4.0%）；JEV 三问均为 no（最大 margin 0.50），未支持建仓/加仓/减仓",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": false,
+        "funds_count": 0,
+        "total_shares": 0,
+        "total_mv_yi": 0.0,
+        "change_shares": 0,
+        "latest_change": "none",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": false
+    },
+    {
+      "code": "sz000963",
+      "name": "华东医药",
+      "quote": {
+        "code": "sz000963",
+        "name": "华东医药",
+        "price": 24.0,
+        "prev_close": 23.34,
+        "change_pct": 2.83,
+        "timestamp": "20261127160930",
+        "anchor": 27,
+        "deviation": -11.11,
+        "status": "买入区间",
+        "pe": 14.77,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sz000963",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "华东医药股份有限公司 关于控股股东部分股份质押的公告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-11-26/1225689040.PDF",
+            "snippet": "## 证券代码：000963 证券简称：华东医药 公告编号：2026-065 华东医药股份有限公司 关于控股股东部分股份质押的公告 本公司及董事会全体成员保证信息披露的内容真实、准确、完整，没有虚假 记载、误导性陈述或重大遗漏。 一、股东股份质押基本情况 股东及其一致行动人所持股份涉及以下哪种情形： 股份质押 □股份冻结 □股份拍卖 华东医药股份有限公司（以下简称“本公司”或“公司”）近日接到…",
+            "published_at": "2026-11-02",
+            "domain": "static.cninfo.com.cn"
+          },
+          {
+            "title": "华东医药：该审查决定对公司现阶段生产经营尚未产生进一步实质影响",
+            "url": "https://stock.10jqka.com.cn/20261126/c682256336.shtml",
+            "snippet": "华东医药：该审查决定对公司现阶段生产经营尚未产生进一步实质影响 # 华东医药：该审查决定对公司现阶段生产经营尚未产生进一步实质影响中性 2026-11-26 17:06:26 来源：证券之星 ### 问财摘要 1、华东医药近期收到国家知识产权局做出的第589633号无效宣告请求审查决定，涉及专利为杭州中美华东制药有限公司持有的“一种吲哚布芬晶型D及其制备方法”(专利号：ZL202211596913…",
+            "published_at": "2026-11-26",
+            "domain": "stock.10jqka.com.cn"
+          },
+          {
+            "title": "华东医药股份有限公司 关于全资子公司产品及合作产品纳入国家医保目录及商保 创新药目录的公告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-11-16/1225672387.PDF",
+            "snippet": "证券代码：000963 证券简称：华东医药 公告编号：2026-063 华东医药股份有限公司 关于全资子公司产品及合作产品纳入国家医保目录及商保 创新药目录的公告 四、对公司的影响 公司上述子公司的其他已纳入国家医保目录的产品本次未发生 目录调出变动。新版药品目录自2027年1月1日起正式执行，医保支付 标准、医保报销细则等相关信息，需以国家医疗保障局等相关政府部 门公示信息为准。上述产品被纳入国…",
+            "published_at": "2026-11-14",
+            "domain": "static.cninfo.com.cn"
+          }
+        ],
+        "query": "华东医药 000963 最新消息 公告 业绩 2026年11月"
+      },
+      "state": {
+        "code": "sz000963",
+        "name": "华东医药",
+        "price": 24.0,
+        "prev_close": 23.34,
+        "change_pct": 2.83,
+        "anchor_price": 27,
+        "anchor_deviation_pct": -11.11,
+        "anchor_status": "买入区间",
+        "pe": 14.77,
+        "news_titles": [
+          "华东医药股份有限公司 关于控股股东部分股份质押的公告",
+          "华东医药：该审查决定对公司现阶段生产经营尚未产生进一步实质影响",
+          "华东医药股份有限公司 关于全资子公司产品及合作产品纳入国家医保目录及商保 创新药目录的公告"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261127160930",
+        "social_fund": {
+          "held": true,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 1,
+          "total_shares": 9154328,
+          "change_shares": -1265000,
+          "latest_change": "decrease",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": [
+            {
+              "fund_name": "全国社保基金一一零组合",
+              "shares": 9154328,
+              "change_type": "decrease"
+            }
+          ]
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "华东医药（sz000963）当前价 24.0 元，锚价 27 元，偏离锚价 -11.11%（买入区间），今日涨跌 2.83%。最新公开消息：华东医药股份有限公司 关于控股股东部分股份质押的公告；华东医药：该审查决定对公司现阶段生产经营尚未产生进一步实质影响；华东医药股份有限公司 关于全资子公司产品及合作产品纳入国家医保目录及商保 创新药目录的公告。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 9,154,328 股（-1,265,000），最新变动：减持，报告期 2026-09-30。组合明细：全国社保基金一一零组合 9,154,328 股（减持）。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 0.64,
+          "mode": "mock"
+        },
+        "add": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "华东医药（sz000963）当前价 24.0 元，锚价 27 元，偏离锚价 -11.11%（买入区间），今日涨跌 2.83%。最新公开消息：华东医药股份有限公司 关于控股股东部分股份质押的公告；华东医药：该审查决定对公司现阶段生产经营尚未产生进一步实质影响；华东医药股份有限公司 关于全资子公司产品及合作产品纳入国家医保目录及商保 创新药目录的公告。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 9,154,328 股（-1,265,000），最新变动：减持，报告期 2026-09-30。组合明细：全国社保基金一一零组合 9,154,328 股（减持）。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 0.64,
+          "mode": "mock"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "华东医药（sz000963）当前价 24.0 元，锚价 27 元，偏离锚价 -11.11%（买入区间），今日涨跌 2.83%。最新公开消息：华东医药股份有限公司 关于控股股东部分股份质押的公告；华东医药：该审查决定对公司现阶段生产经营尚未产生进一步实质影响；华东医药股份有限公司 关于全资子公司产品及合作产品纳入国家医保目录及商保 创新药目录的公告。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 9,154,328 股（-1,265,000），最新变动：减持，报告期 2026-09-30。组合明细：全国社保基金一一零组合 9,154,328 股（减持）。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 0.64,
+          "mode": "mock"
+        }
+      },
+      "action": "CONSIDER_ENTRY",
+      "action_reason": "股价低于锚价 11.1%，处于买入区间；分歧：JEV 不支持建仓，本动作仅由价格分档触发，需人工确认；JEV 三问均为 no（最大 margin 0.50），未支持建仓/加仓/减仓",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": true,
+        "funds_count": 1,
+        "total_shares": 9154328,
+        "total_mv_yi": 2.53,
+        "change_shares": -1265000,
+        "latest_change": "decrease",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [
+          {
+            "fund_name": "全国社保基金一一零组合",
+            "shares": 9154328,
+            "change_shares": -1265000,
+            "change_type": "decrease",
+            "rank": 8,
+            "market_value_yi": 2.53
+          }
+        ],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 1,
+            "total_shares": 9154328,
+            "change_shares": -1265000
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 1,
+            "total_shares": 10419328,
+            "change_shares": 10419328
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 1,
+            "total_shares": 17589744,
+            "change_shares": 600000
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 1,
+            "total_shares": 16989744,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 1,
+            "total_shares": 16989744,
+            "change_shares": -600000
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 1,
+            "total_shares": 17589744,
+            "change_shares": 5508620
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 1,
+            "total_shares": 12081124,
+            "change_shares": 12081124
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 1,
+            "total_shares": 10983604,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": true
+    },
+    {
+      "code": "sz002262",
+      "name": "恩华药业",
+      "quote": {
+        "code": "sz002262",
+        "name": "恩华药业",
+        "price": 22.94,
+        "prev_close": 22.12,
+        "change_pct": 3.71,
+        "timestamp": "20261127161000",
+        "anchor": 21,
+        "deviation": 9.24,
+        "status": "偏高",
+        "pe": 20.9,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sz002262",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "江苏恩华药业股份有限公司 第七届董事会第十二次会议决议公告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-11-24/1225683342.PDF",
+            "snippet": "证券代码：002262 证券简称：恩华药业 公告编号：2026-044 江苏恩华药业股份有限公司 第七届董事会第十二次会议决议公告 本公司及董事会全体成员保证公告内容真实、准确、完整，对公告的虚假记载、误导性 陈述或重大遗漏负连带责任。 一、董事会会议召开情况 江苏恩华药业股份有限公司（以下简称“公司”）第七届董事会第十二次会议于2026 年 11 月 23 日在徐州市经济技术开发区龙湖西路 31…",
+            "published_at": "2026-11-24",
+            "domain": "static.cninfo.com.cn"
+          },
+          {
+            "title": "公司公告",
+            "url": "https://webf10.gw.com.cn/SZ/B14/SZ002262_B14.html",
+            "snippet": "公司公告 ◆ 公司公告 ◆ - 2026-11-24恩华药业：第七届董事会第十二次会议决议公告 - 2026-11-24恩华药业：关于变更公司财务总监(财务负责人)的公告 - 2026-11-17恩华药业：关于获得《药品注册证书》的公告 - 2026-10-24恩华药业：2026年三季度报告 - 2026-10-24恩华药业：第七届董事会第十一次会议决议公告 - 2026-09-30恩华药业：第七…",
+            "published_at": "2026-11-24",
+            "domain": "webf10.gw.com.cn"
+          },
+          {
+            "title": "恩华药业：聘任郑永熙先生为公司财务总监 | 每经网",
+            "url": "https://www.nbd.com.cn/articles/2026-11-23/4656021.html",
+            "snippet": "恩华药业：聘任郑永熙先生为公司财务总监 | 每经网 # 恩华药业：聘任郑永熙先生为公司财务总监 每日经济新闻 2026-11-23 17:25:37 每经AI快讯，恩华药业11月23日晚间发布公告称，公司财务总监何竹子先生因其个人原因申请辞去公司财务总监职务，董事会同意何竹子先生辞去公司财务总监职务，何竹子先生辞去公司财务总监职务后，不再在公司担任任何职务。经公司总经理孙家权先生提名，董事会提名委…",
+            "published_at": "2026-11-23",
+            "domain": "www.nbd.com.cn"
+          }
+        ],
+        "query": "恩华药业 002262 最新消息 公告 业绩 2026年11月"
+      },
+      "state": {
+        "code": "sz002262",
+        "name": "恩华药业",
+        "price": 22.94,
+        "prev_close": 22.12,
+        "change_pct": 3.71,
+        "anchor_price": 21,
+        "anchor_deviation_pct": 9.24,
+        "anchor_status": "偏高",
+        "pe": 20.9,
+        "news_titles": [
+          "江苏恩华药业股份有限公司 第七届董事会第十二次会议决议公告",
+          "公司公告",
+          "恩华药业：聘任郑永熙先生为公司财务总监 | 每经网"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261127161000",
+        "social_fund": {
+          "held": true,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 2,
+          "total_shares": 50540351,
+          "change_shares": 6810108,
+          "latest_change": "increase",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": [
+            {
+              "fund_name": "全国社保基金一一三组合",
+              "shares": 34130318,
+              "change_type": "increase"
+            },
+            {
+              "fund_name": "全国社保基金四一三组合",
+              "shares": 16410033,
+              "change_type": "increase"
+            }
+          ]
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "恩华药业（sz002262）当前价 22.94 元，锚价 21 元，偏离锚价 9.24%（偏高），今日涨跌 3.71%。最新公开消息：江苏恩华药业股份有限公司 第七届董事会第十二次会议决议公告；公司公告；恩华药业：聘任郑永熙先生为公司财务总监 | 每经网。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 2 家组合进入十大流通股东，合计 50,540,351 股（+6,810,108），最新变动：增持，报告期 2026-09-30。组合明细：全国社保基金一一三组合 34,130,318 股（增持）、全国社保基金四一三组合 16,410,033 股（增持）。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 0.86,
+          "mode": "mock"
+        },
+        "add": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "恩华药业（sz002262）当前价 22.94 元，锚价 21 元，偏离锚价 9.24%（偏高），今日涨跌 3.71%。最新公开消息：江苏恩华药业股份有限公司 第七届董事会第十二次会议决议公告；公司公告；恩华药业：聘任郑永熙先生为公司财务总监 | 每经网。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 2 家组合进入十大流通股东，合计 50,540,351 股（+6,810,108），最新变动：增持，报告期 2026-09-30。组合明细：全国社保基金一一三组合 34,130,318 股（增持）、全国社保基金四一三组合 16,410,033 股（增持）。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 0.86,
+          "mode": "mock"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "恩华药业（sz002262）当前价 22.94 元，锚价 21 元，偏离锚价 9.24%（偏高），今日涨跌 3.71%。最新公开消息：江苏恩华药业股份有限公司 第七届董事会第十二次会议决议公告；公司公告；恩华药业：聘任郑永熙先生为公司财务总监 | 每经网。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 2 家组合进入十大流通股东，合计 50,540,351 股（+6,810,108），最新变动：增持，报告期 2026-09-30。组合明细：全国社保基金一一三组合 34,130,318 股（增持）、全国社保基金四一三组合 16,410,033 股（增持）。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 0.86,
+          "mode": "mock"
+        }
+      },
+      "action": "HOLD",
+      "action_reason": "股价高于锚价 9.2%，偏高但未到减仓区间；JEV 三问均为 no（最大 margin 0.50），未支持建仓/加仓/减仓",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": true,
+        "funds_count": 2,
+        "total_shares": 50540351,
+        "total_mv_yi": 11.49,
+        "change_shares": 6810108,
+        "latest_change": "increase",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [
+          {
+            "fund_name": "全国社保基金一一三组合",
+            "shares": 34130318,
+            "change_shares": 6600108,
+            "change_type": "increase",
+            "rank": 2,
+            "market_value_yi": 7.76
+          },
+          {
+            "fund_name": "全国社保基金四一三组合",
+            "shares": 16410033,
+            "change_shares": 210000,
+            "change_type": "increase",
+            "rank": 5,
+            "market_value_yi": 3.73
+          }
+        ],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 2,
+            "total_shares": 50540351,
+            "change_shares": 6810108
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 2,
+            "total_shares": 43730243,
+            "change_shares": 7249908
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 3,
+            "total_shares": 49408626,
+            "change_shares": 10571804
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 3,
+            "total_shares": 38836822,
+            "change_shares": 17006562
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 2,
+            "total_shares": 21830260,
+            "change_shares": 21830260
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 1,
+            "total_shares": 8551940,
+            "change_shares": 8551940
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": false
+    },
+    {
+      "code": "sz002422",
+      "name": "科伦药业",
+      "quote": {
+        "code": "sz002422",
+        "name": "科伦药业",
+        "price": 45.05,
+        "prev_close": 44.15,
+        "change_pct": 2.04,
+        "timestamp": "20261127160945",
+        "anchor": 42,
+        "deviation": 7.26,
+        "status": "偏高",
+        "pe": 15,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sz002422",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "2026 11 16 2026 年11 月18 9 人，实到董事9",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-11-19/1225677358.PDF",
+            "snippet": "证券代码：002422 证券简称：科伦药业 公告编号：2026-086 ## 四川科伦药业股份有限公司 第八届董事会第十七次会议决议公告 本公司及董事会全体成员保证信息披露内容的真实、准确和完整，没有虚假记载、误 导性陈述或重大遗漏。 四川科伦药业股份有限公司（以下简称“公司”或“科伦药业”）第八届董 事会第十七次会议通知于 2026 年 11 月 16 日以电话和电子邮件方式送达全体董 事和高级…",
+            "published_at": null,
+            "domain": "static.cninfo.com.cn"
+          },
+          {
+            "title": "四川科伦药业股份有限公司",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225636308.PDF",
+            "snippet": "证券代码：002422 证券简称：科伦药业 公告编号：2026-083 四川科伦药业股份有限公司 ## 2026 年第三季度报告 本公司及董事会全体成员保证信息披露的内容真实、准确、完整，没有虚假记载、误导性陈述或重大遗漏。 ### 重要内容提示： 1.董事会及董事、高级管理人员保证季度报告的真实、准确、完整，不存在虚假记载、误导性陈述或重大遗漏，并承担个 别和连带的法律责任。 2.公司负责人、主…",
+            "published_at": null,
+            "domain": "static.cninfo.com.cn"
+          },
+          {
+            "title": "2026 11 14 目录>（2026 年）的通知》（医保发〔2026〕29 业股份有限公司（以下简称“公司”）及其控股子公司共计4 个品种（3 新增纳入、1 2 险药品目录（2026 年）》（以下简称“《2026",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-11-17/1225673640.PDF",
+            "snippet": "证券代码：002422 证券简称：科伦药业 公告编号：2026-085 四川科伦药业股份有限公司 关于公司药品纳入国家医保目录的公告 本公司及董事会全体成员保证信息披露内容的真实、准确和完整，没有虚假记载、误 导性陈述或重大遗漏。 2026 年 11 月 14 日，国家医保局、人力资源社会保障部发布《关于印发<国 家基本医疗保险、生育保险和工伤保险药品目录>以及<商业健康保险创新药品 目录>（20…",
+            "published_at": "2027-01-01",
+            "domain": "static.cninfo.com.cn"
+          }
+        ],
+        "query": "科伦药业 002422 最新消息 公告 业绩 2026年11月"
+      },
+      "state": {
+        "code": "sz002422",
+        "name": "科伦药业",
+        "price": 45.05,
+        "prev_close": 44.15,
+        "change_pct": 2.04,
+        "anchor_price": 42,
+        "anchor_deviation_pct": 7.26,
+        "anchor_status": "偏高",
+        "pe": 15,
+        "news_titles": [
+          "2026 11 16 2026 年11 月18 9 人，实到董事9",
+          "四川科伦药业股份有限公司",
+          "2026 11 14 目录>（2026 年）的通知》（医保发〔2026〕29 业股份有限公司（以下简称“公司”）及其控股子公司共计4 个品种（3 新增纳入、1 2 险药品目录（2026 年）》（以下简称“《2026"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261127160945",
+        "social_fund": {
+          "held": true,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 1,
+          "total_shares": 12714288,
+          "change_shares": 12714288,
+          "latest_change": "new",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": [
+            {
+              "fund_name": "全国社保基金四零一组合",
+              "shares": 12714288,
+              "change_type": "new"
+            }
+          ]
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "科伦药业（sz002422）当前价 45.05 元，锚价 42 元，偏离锚价 7.26%（偏高），今日涨跌 2.04%。最新公开消息：2026 11 16 2026 年11 月18 9 人，实到董事9；四川科伦药业股份有限公司；2026 11 14 目录>（2026 年）的通知》（医保发〔2026〕29 业股份有限公司（以下简称“公司”）及其控股子公司共计4 个品种（3 新增纳入、1 2 险药品目录（2026 年）》（以下简称“《2026。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 12,714,288 股（+12,714,288），最新变动：新进，报告期 2026-09-30。组合明细：全国社保基金四零一组合 12,714,288 股（新进）。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 1.1,
+          "mode": "mock"
+        },
+        "add": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "科伦药业（sz002422）当前价 45.05 元，锚价 42 元，偏离锚价 7.26%（偏高），今日涨跌 2.04%。最新公开消息：2026 11 16 2026 年11 月18 9 人，实到董事9；四川科伦药业股份有限公司；2026 11 14 目录>（2026 年）的通知》（医保发〔2026〕29 业股份有限公司（以下简称“公司”）及其控股子公司共计4 个品种（3 新增纳入、1 2 险药品目录（2026 年）》（以下简称“《2026。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 12,714,288 股（+12,714,288），最新变动：新进，报告期 2026-09-30。组合明细：全国社保基金四零一组合 12,714,288 股（新进）。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 1.1,
+          "mode": "mock"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "科伦药业（sz002422）当前价 45.05 元，锚价 42 元，偏离锚价 7.26%（偏高），今日涨跌 2.04%。最新公开消息：2026 11 16 2026 年11 月18 9 人，实到董事9；四川科伦药业股份有限公司；2026 11 14 目录>（2026 年）的通知》（医保发〔2026〕29 业股份有限公司（以下简称“公司”）及其控股子公司共计4 个品种（3 新增纳入、1 2 险药品目录（2026 年）》（以下简称“《2026。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 12,714,288 股（+12,714,288），最新变动：新进，报告期 2026-09-30。组合明细：全国社保基金四零一组合 12,714,288 股（新进）。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 1.1,
+          "mode": "mock"
+        }
+      },
+      "action": "HOLD",
+      "action_reason": "股价高于锚价 7.3%，偏高但未到减仓区间；JEV 三问均为 no（最大 margin 0.50），未支持建仓/加仓/减仓",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": true,
+        "funds_count": 1,
+        "total_shares": 12714288,
+        "total_mv_yi": 5.19,
+        "change_shares": 12714288,
+        "latest_change": "new",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [
+          {
+            "fund_name": "全国社保基金四零一组合",
+            "shares": 12714288,
+            "change_shares": 12714288,
+            "change_type": "new",
+            "rank": 10,
+            "market_value_yi": 5.19
+          }
+        ],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 1,
+            "total_shares": 12714288,
+            "change_shares": 12714288
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 1,
+            "total_shares": 13944473,
+            "change_shares": 13944473
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": false
+    },
+    {
+      "code": "sh603259",
+      "name": "药明康德",
+      "quote": {
+        "code": "sh603259",
+        "name": "药明康德",
+        "price": 153.99,
+        "prev_close": 147.0,
+        "change_pct": 4.76,
+        "timestamp": "20261127160959",
+        "anchor": 145,
+        "deviation": 6.2,
+        "status": "偏高",
+        "pe": 18.5,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sh603259",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "药明康德三季报二次上调全年收入指引至610-619亿元-中讯社",
+            "url": "https://www.cnsonews.com.cn/medicine/20261125/99157c6650231478ebe08b83a854de08.html",
+            "snippet": "药明康德三季报二次上调全年收入指引至610-619亿元-中讯社 药明康德三季报二次上调全年收入指引至610-619亿元 2026-11-25 · 文/苏芷宁 · 来源/中讯社 中讯社11月25日消息，药明康德在三季报中将全年收入指引二次上调至610-619亿元，同比增速提到40%-42%。这家企业前三季度营收455.4亿元，同比增长38.6%，归母净利润同比增长60.6%。 截至2026年9月底，…",
+            "published_at": "2026-11-25",
+            "domain": "www.cnsonews.com.cn"
+          },
+          {
+            "title": "公司公告",
+            "url": "http://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=603259",
+            "snippet": "公司公告 | 上海证券交易所 # 公司公告 ## 上市公司公告全文 * 注： 点击公告标题后的 图标，可直接下载该公告PDF文件。 400投资者服务热线： 400-8888-400",
+            "published_at": null,
+            "domain": "www.sse.com.cn"
+          },
+          {
+            "title": "药明康德前三季度收入455.4亿元 同比增长38.6%-中讯社",
+            "url": "https://www.cnsonews.com.cn/ipo/20261119/0982b6ec7dc1591171c591c17d4ba682.html",
+            "snippet": "药明康德前三季度收入455.4亿元 同比增长38.6%-中讯社 药明康德前三季度收入455.4亿元 同比增长38.6% 2026-11-19 · 文/燕辞秋 · 来源/中讯社 中讯社11月19日消息，2026年前三季度，药明康德收入455.4亿元，增长38.6%。归母净利润194亿元，增长60.6%。三季度单季收入166.4亿元，创上市以来新高，归母净利润83.18亿元，增长136.67%。 截至…",
+            "published_at": "2026-11-19",
+            "domain": "www.cnsonews.com.cn"
+          }
+        ],
+        "query": "药明康德 603259 最新消息 公告 业绩 2026年11月"
+      },
+      "state": {
+        "code": "sh603259",
+        "name": "药明康德",
+        "price": 153.99,
+        "prev_close": 147.0,
+        "change_pct": 4.76,
+        "anchor_price": 145,
+        "anchor_deviation_pct": 6.2,
+        "anchor_status": "偏高",
+        "pe": 18.5,
+        "news_titles": [
+          "药明康德三季报二次上调全年收入指引至610-619亿元-中讯社",
+          "公司公告",
+          "药明康德前三季度收入455.4亿元 同比增长38.6%-中讯社"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261127160959",
+        "social_fund": {
+          "held": false,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 0,
+          "total_shares": 0,
+          "change_shares": 0,
+          "latest_change": "none",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": []
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "药明康德（sh603259）当前价 153.99 元，锚价 145 元，偏离锚价 6.2%（偏高），今日涨跌 4.76%。最新公开消息：药明康德三季报二次上调全年收入指引至610-619亿元-中讯社；公司公告；药明康德前三季度收入455.4亿元 同比增长38.6%-中讯社。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 1.44,
+          "mode": "mock"
+        },
+        "add": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "药明康德（sh603259）当前价 153.99 元，锚价 145 元，偏离锚价 6.2%（偏高），今日涨跌 4.76%。最新公开消息：药明康德三季报二次上调全年收入指引至610-619亿元-中讯社；公司公告；药明康德前三季度收入455.4亿元 同比增长38.6%-中讯社。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 1.44,
+          "mode": "mock"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "药明康德（sh603259）当前价 153.99 元，锚价 145 元，偏离锚价 6.2%（偏高），今日涨跌 4.76%。最新公开消息：药明康德三季报二次上调全年收入指引至610-619亿元-中讯社；公司公告；药明康德前三季度收入455.4亿元 同比增长38.6%-中讯社。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 1.44,
+          "mode": "mock"
+        }
+      },
+      "action": "HOLD",
+      "action_reason": "股价高于锚价 6.2%，偏高但未到减仓区间；JEV 三问均为 no（最大 margin 0.50），未支持建仓/加仓/减仓",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": false,
+        "funds_count": 0,
+        "total_shares": 0,
+        "total_mv_yi": 0.0,
+        "change_shares": 0,
+        "latest_change": "none",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": false
+    },
+    {
+      "code": "sh688506",
+      "name": "百利天恒",
+      "quote": {
+        "code": "sh688506",
+        "name": "百利天恒",
+        "price": 258.01,
+        "prev_close": 256.45,
+        "change_pct": 0.61,
+        "timestamp": "20261127160947",
+        "anchor": 290,
+        "deviation": -11.03,
+        "status": "买入区间",
+        "pe": 138.0,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sh688506",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "四川百利天恒药业股份有限公司 年第三季度报告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225650264.PDF",
+            "snippet": "1 / 12",
+            "published_at": null,
+            "domain": "static.cninfo.com.cn"
+          },
+          {
+            "title": "百利天恒(688506)_公司公告_百利天恒：自愿披露关于“伦康依隆妥单抗”(iza-bren)用于含铂化疗及抗PD-(L)1单抗治疗失败的复发性小细胞肺癌III期临床试验期中分析达到主要终点的公告新浪财经_新浪网",
+            "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12722106&stockid=688506",
+            "snippet": "百利天恒(688506)_公司公告_百利天恒：自愿披露关于“伦康依隆妥单抗”(iza-bren)用于含铂化疗及抗PD-(L)1单抗治疗失败的复发性小细胞肺癌III期临床试验期中分析达到主要终点的公告新浪财经_新浪网",
+            "published_at": "2026-11-25",
+            "domain": "money.finance.sina.com.cn"
+          },
+          {
+            "title": "四川百利天恒药业股份有限公司 关于独立董事任期满六年辞任暨补选独立董事并 调整董事会专门委员会的公告",
+            "url": "http://static.cninfo.com.cn/finalpage/2026-11-24/1225684356.PDF",
+            "snippet": "证券代码：688506 证券简称：百利天恒 公告编号：2026-090 四川百利天恒药业股份有限公司 关于独立董事任期满六年辞任暨补选独立董事并 调整董事会专门委员会的公告 本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述 或者重大遗漏，并对其内容的真实性、准确性和完整性承担法律责任。 重要内容提示： 四川百利天恒药业股份有限公司（以下简称“公司”）董事会于近日收到李 明远先生的…",
+            "published_at": null,
+            "domain": "static.cninfo.com.cn"
+          }
+        ],
+        "query": "百利天恒 688506 最新消息 公告 业绩 2026年11月"
+      },
+      "state": {
+        "code": "sh688506",
+        "name": "百利天恒",
+        "price": 258.01,
+        "prev_close": 256.45,
+        "change_pct": 0.61,
+        "anchor_price": 290,
+        "anchor_deviation_pct": -11.03,
+        "anchor_status": "买入区间",
+        "pe": 138.0,
+        "news_titles": [
+          "四川百利天恒药业股份有限公司 年第三季度报告",
+          "百利天恒(688506)_公司公告_百利天恒：自愿披露关于“伦康依隆妥单抗”(iza-bren)用于含铂化疗及抗PD-(L)1单抗治疗失败的复发性小细胞肺癌III期临床试验期中分析达到主要终点的公告新浪财经_新浪网",
+          "四川百利天恒药业股份有限公司 关于独立董事任期满六年辞任暨补选独立董事并 调整董事会专门委员会的公告"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261127160947",
+        "social_fund": {
+          "held": true,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 1,
+          "total_shares": 2553719,
+          "change_shares": 2553719,
+          "latest_change": "new",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": [
+            {
+              "fund_name": "全国社保基金一一四组合",
+              "shares": 2553719,
+              "change_type": "new"
+            }
+          ]
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "百利天恒（sh688506）当前价 258.01 元，锚价 290 元，偏离锚价 -11.03%（买入区间），今日涨跌 0.61%。最新公开消息：四川百利天恒药业股份有限公司 年第三季度报告；百利天恒(688506)_公司公告_百利天恒：自愿披露关于“伦康依隆妥单抗”(iza-bren)用于含铂化疗及抗PD-(L)1单抗治疗失败的复发性小细胞肺癌III期临床试验期中分析达到主要终点的公告新浪财经_新浪网；四川百利天恒药业股份有限公司 关于独立董事任期满六年辞任暨补选独立董事并 调整董事会专门委员会的公告。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 2,553,719 股（+2,553,719），最新变动：新进，报告期 2026-09-30。组合明细：全国社保基金一一四组合 2,553,719 股（新进）。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 1.99,
+          "mode": "mock"
+        },
+        "add": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "百利天恒（sh688506）当前价 258.01 元，锚价 290 元，偏离锚价 -11.03%（买入区间），今日涨跌 0.61%。最新公开消息：四川百利天恒药业股份有限公司 年第三季度报告；百利天恒(688506)_公司公告_百利天恒：自愿披露关于“伦康依隆妥单抗”(iza-bren)用于含铂化疗及抗PD-(L)1单抗治疗失败的复发性小细胞肺癌III期临床试验期中分析达到主要终点的公告新浪财经_新浪网；四川百利天恒药业股份有限公司 关于独立董事任期满六年辞任暨补选独立董事并 调整董事会专门委员会的公告。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 2,553,719 股（+2,553,719），最新变动：新进，报告期 2026-09-30。组合明细：全国社保基金一一四组合 2,553,719 股（新进）。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 1.99,
+          "mode": "mock"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "百利天恒（sh688506）当前价 258.01 元，锚价 290 元，偏离锚价 -11.03%（买入区间），今日涨跌 0.61%。最新公开消息：四川百利天恒药业股份有限公司 年第三季度报告；百利天恒(688506)_公司公告_百利天恒：自愿披露关于“伦康依隆妥单抗”(iza-bren)用于含铂化疗及抗PD-(L)1单抗治疗失败的复发性小细胞肺癌III期临床试验期中分析达到主要终点的公告新浪财经_新浪网；四川百利天恒药业股份有限公司 关于独立董事任期满六年辞任暨补选独立董事并 调整董事会专门委员会的公告。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 2,553,719 股（+2,553,719），最新变动：新进，报告期 2026-09-30。组合明细：全国社保基金一一四组合 2,553,719 股（新进）。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 1.99,
+          "mode": "mock"
+        }
+      },
+      "action": "CONSIDER_ENTRY",
+      "action_reason": "股价低于锚价 11.0%，处于买入区间；分歧：JEV 不支持建仓，本动作仅由价格分档触发，需人工确认；JEV 三问均为 no（最大 margin 0.50），未支持建仓/加仓/减仓",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": true,
+        "funds_count": 1,
+        "total_shares": 2553719,
+        "total_mv_yi": 6.18,
+        "change_shares": 2553719,
+        "latest_change": "new",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [
+          {
+            "fund_name": "全国社保基金一一四组合",
+            "shares": 2553719,
+            "change_shares": 2553719,
+            "change_type": "new",
+            "rank": 8,
+            "market_value_yi": 6.18
+          }
+        ],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 1,
+            "total_shares": 2553719,
+            "change_shares": 2553719
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": true
+    },
+    {
+      "code": "sh512400",
+      "name": "有色金属ETF南方",
+      "quote": {
+        "code": "sh512400",
+        "name": "有色金属ETF南方",
+        "price": 1.31,
+        "prev_close": 1.233,
+        "change_pct": 6.24,
+        "timestamp": "20261127161003",
+        "anchor": null,
+        "deviation": null,
+        "status": "无锚价",
+        "pe": null,
+        "has_anchor": false
+      },
+      "news": {
+        "code": "sh512400",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "南方中证申万有色金属交易型开放式 指数证券投资基金2026 年第3季度报告",
+            "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-10-27/512400_20261027_DHV3.pdf",
+            "snippet": "## 南方中证申万有色金属交易型开放式 指数证券投资基金2026 年第3季度报告 2026 年 09 月 30 日 基金管理人：南方基金管理股份有限公司 基金托管人：中国工商银行股份有限公司 送出日期：2026 年 10 月 27 日 南方中证申万有色金属交易型开放式指数证券投资基金 2026 年第3 季度报告 ### §1 重要提示 基金管理人的董事会及董事保证本报告所载资料不存在虚假记载、误导…",
+            "published_at": null,
+            "domain": "www.sse.com.cn"
+          },
+          {
+            "title": "南方中证申万有色金属ETF（512400）2026年11月25日申赎清单出炉：成份股数量整体稳定",
+            "url": "https://finance.sina.com.cn/money/fund/aiassistant/etfssqd/2026-11-25/doc-inizxaup1806959.shtml",
+            "snippet": "南方中证申万有色金属ETF（512400）2026年11月25日申赎清单出炉：成份股数量整体稳定_新浪财经_新浪网 # 南方中证申万有色金属ETF（512400）2026年11月25日申赎清单出炉：成份股数量整体稳定 南方中证申万有色金属ETF（512400）2026年11月25日申赎清单出炉：成份股数量整体稳定 2026年11月25日 08:00 新浪基金∞工作室 2026年11月25日，南方基…",
+            "published_at": "2026-11-25",
+            "domain": "finance.sina.com.cn"
+          },
+          {
+            "title": "有色金属ETF南方- 基金经理",
+            "url": "https://www.nffund.com/new/personal-financing/detail.html?fundCode=512400",
+            "snippet": "南方基金管理股份有限公司_基金产品详情 客服电话: 400-889-8899 近1月 近3月 近6月 近1年 今年以来 成立以来 基金收益走势数据根据基金复权净值计算得出 本基金： 业绩基准： 本基金最大回撤： 回撤时间： 认购代码 认购截止日期 认购单位净值 距离认购结束 新基金认购流程 1 认购募集期 2 验资备案 3 封闭运作 4 开放期 以基金公告为准 基金概况 未查询到相关内容 业绩表现…",
+            "published_at": "2019-09-01",
+            "domain": "www.nffund.com"
+          }
+        ],
+        "query": "512400有色金属ETF 512400 最新消息 公告 业绩 2026年11月"
+      },
+      "state": {
+        "code": "sh512400",
+        "name": "有色金属ETF南方",
+        "price": 1.31,
+        "prev_close": 1.233,
+        "change_pct": 6.24,
+        "anchor_price": null,
+        "anchor_deviation_pct": null,
+        "anchor_status": "无锚价",
+        "pe": null,
+        "news_titles": [
+          "南方中证申万有色金属交易型开放式 指数证券投资基金2026 年第3季度报告",
+          "南方中证申万有色金属ETF（512400）2026年11月25日申赎清单出炉：成份股数量整体稳定",
+          "有色金属ETF南方- 基金经理"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261127161003",
+        "social_fund": {
+          "held": false,
+          "status": "not_applicable",
+          "coverage": "not_applicable",
+          "funds_count": 0,
+          "total_shares": 0,
+          "change_shares": 0,
+          "latest_change": "not_applicable",
+          "quarter": "",
+          "as_of": "",
+          "exit_period": null,
+          "holders": []
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "有色金属ETF南方（sh512400）当前价 1.31 元，锚价 无 元，偏离锚价 N/A%（无锚价），今日涨跌 6.24%。最新公开消息：南方中证申万有色金属交易型开放式 指数证券投资基金2026 年第3季度报告；南方中证申万有色金属ETF（512400）2026年11月25日申赎清单出炉：成份股数量整体稳定；有色金属ETF南方- 基金经理。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：该标的为 ETF，不适用十大流通股东口径。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 1.99,
+          "mode": "mock"
+        },
+        "add": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "有色金属ETF南方（sh512400）当前价 1.31 元，锚价 无 元，偏离锚价 N/A%（无锚价），今日涨跌 6.24%。最新公开消息：南方中证申万有色金属交易型开放式 指数证券投资基金2026 年第3季度报告；南方中证申万有色金属ETF（512400）2026年11月25日申赎清单出炉：成份股数量整体稳定；有色金属ETF南方- 基金经理。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：该标的为 ETF，不适用十大流通股东口径。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 1.99,
+          "mode": "mock"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "有色金属ETF南方（sh512400）当前价 1.31 元，锚价 无 元，偏离锚价 N/A%（无锚价），今日涨跌 6.24%。最新公开消息：南方中证申万有色金属交易型开放式 指数证券投资基金2026 年第3季度报告；南方中证申万有色金属ETF（512400）2026年11月25日申赎清单出炉：成份股数量整体稳定；有色金属ETF南方- 基金经理。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：该标的为 ETF，不适用十大流通股东口径。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 1.99,
+          "mode": "mock"
+        }
+      },
+      "action": "INSUFFICIENT_EVIDENCE",
+      "action_reason": "无锚价（ETF 未维护锚价）；JEV 三问均为 no（最大 margin 0.50），未支持建仓/加仓/减仓",
+      "action_basis": "no_anchor",
+      "social_fund": {
+        "status": "not_applicable",
+        "coverage": "not_applicable",
+        "source": "eastmoney_free_holders",
+        "held": false,
+        "funds_count": 0,
+        "total_shares": 0,
+        "total_mv_yi": 0.0,
+        "change_shares": 0,
+        "latest_change": "not_applicable",
+        "quarter": "",
+        "as_of": "",
+        "exit_period": null,
+        "holders": [],
+        "history": [],
+        "note": "ETF 不适用十大流通股东口径（sh512400）"
+      },
+      "highlight": false
+    },
+    {
+      "code": "sh688331",
+      "name": "荣昌生物",
+      "quote": {
+        "code": "sh688331",
+        "name": "荣昌生物",
+        "price": 90.65,
+        "prev_close": 83.2,
+        "change_pct": 8.95,
+        "timestamp": "20261127160958",
+        "anchor": 114,
+        "deviation": -20.48,
+        "status": "买入区间",
+        "pe": 586.0,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sh688331",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "荣昌生物制药（烟台）股份有限公司 投资者关系活动记录表",
+            "url": "https://www.remegen.com/uploadfile/2026/11/16/30d0b48dbe12d708b693a27b4507e38b6afab71b482ef.pdf",
+            "snippet": "证券代码：688331 证券简称：荣昌生物 荣昌生物制药（烟台）股份有限公司 投资者关系活动记录表 梁 玮–董事长助理、证券事务执行总监 王寅晓–证券事务总监 公司采用线上电话会议等形式，就2026年前三季度的业绩情况、业务进展及投资者主要 关心的问题进行沟通。 一、2026年前三季度财务概况？ 答： 1、营业收入：前三季度总收入为67.6亿元，其中商业化销售21.5亿元，同比增长 26.1%，第…",
+            "published_at": "2026-10-30",
+            "domain": "www.remegen.com"
+          },
+          {
+            "title": "荣昌生物制药（烟台）股份有限公司",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225642702.PDF",
+            "snippet": "荣昌生物制药（烟台）股份有限公司2026 年第三季度报告 证券代码：688331 证券简称：荣昌生物 荣昌生物制药（烟台）股份有限公司 ## 2026 年第三季度报告 1 / 10",
+            "published_at": null,
+            "domain": "static.cninfo.com.cn"
+          },
+          {
+            "title": "荣昌生物制药（烟台）股份有限公司 关于与 就《许可协议》签署修订协议的公告",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-11-13/1225669963.PDF",
+            "snippet": "### 证券代码：688331 证券简称：荣昌生物 公告编号：2026-057 港股代码：09995 港股简称：榮昌生物 ## 荣昌生物制药（烟台）股份有限公司 关于与 Vor Bio 就《许可协议》签署修订协议的公告 本公司董事会及全体董事保证本公告内容不存在任何虚假记载、误导性陈述或者重 大遗漏，并对其内容的真实性、准确性和完整性承担法律责任。  重要内容提示 荣昌生物制药（烟台）股份有限公…",
+            "published_at": null,
+            "domain": "static.cninfo.com.cn"
+          }
+        ],
+        "query": "荣昌生物 688331 最新消息 公告 业绩 2026年11月"
+      },
+      "state": {
+        "code": "sh688331",
+        "name": "荣昌生物",
+        "price": 90.65,
+        "prev_close": 83.2,
+        "change_pct": 8.95,
+        "anchor_price": 114,
+        "anchor_deviation_pct": -20.48,
+        "anchor_status": "买入区间",
+        "pe": 586.0,
+        "news_titles": [
+          "荣昌生物制药（烟台）股份有限公司 投资者关系活动记录表",
+          "荣昌生物制药（烟台）股份有限公司",
+          "荣昌生物制药（烟台）股份有限公司 关于与 就《许可协议》签署修订协议的公告"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261127160958",
+        "social_fund": {
+          "held": false,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 0,
+          "total_shares": 0,
+          "change_shares": 0,
+          "latest_change": "none",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": []
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "荣昌生物（sh688331）当前价 90.65 元，锚价 114 元，偏离锚价 -20.48%（买入区间），今日涨跌 8.95%。最新公开消息：荣昌生物制药（烟台）股份有限公司 投资者关系活动记录表；荣昌生物制药（烟台）股份有限公司；荣昌生物制药（烟台）股份有限公司 关于与 就《许可协议》签署修订协议的公告。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 2.62,
+          "mode": "mock"
+        },
+        "add": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "荣昌生物（sh688331）当前价 90.65 元，锚价 114 元，偏离锚价 -20.48%（买入区间），今日涨跌 8.95%。最新公开消息：荣昌生物制药（烟台）股份有限公司 投资者关系活动记录表；荣昌生物制药（烟台）股份有限公司；荣昌生物制药（烟台）股份有限公司 关于与 就《许可协议》签署修订协议的公告。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 2.62,
+          "mode": "mock"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.5,
+          "margin": 0.5,
+          "probabilities": {
+            "yes": 0.5,
+            "no": 0.5
+          },
+          "yes_prob": 0.5,
+          "no_prob": 0.5,
+          "question": "荣昌生物（sh688331）当前价 90.65 元，锚价 114 元，偏离锚价 -20.48%（买入区间），今日涨跌 8.95%。最新公开消息：荣昌生物制药（烟台）股份有限公司 投资者关系活动记录表；荣昌生物制药（烟台）股份有限公司；荣昌生物制药（烟台）股份有限公司 关于与 就《许可协议》签署修订协议的公告。大盘环境：四大指数均普涨，均值 +6.69%；成交额（单指数口径）：上证指数 9298 亿，深证成指 10700 亿，沪深300 6143 亿，创业板指 5440 亿；关注池 8 涨 / 0 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "mock",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 0.0,
+          "at_s": 2.62,
+          "mode": "mock"
+        }
+      },
+      "action": "CONSIDER_ENTRY",
+      "action_reason": "股价低于锚价 20.5%，处于买入区间；分歧：JEV 不支持建仓，本动作仅由价格分档触发，需人工确认；JEV 三问均为 no（最大 margin 0.50），未支持建仓/加仓/减仓",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": false,
+        "funds_count": 0,
+        "total_shares": 0,
+        "total_mv_yi": 0.0,
+        "change_shares": 0,
+        "latest_change": "none",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": true
+    }
+  ]
+}
