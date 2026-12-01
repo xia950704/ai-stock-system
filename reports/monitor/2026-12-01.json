@@ -1,0 +1,5485 @@
+{
+  "generated_at": "2026-12-01 15:50:02",
+  "report_date": "2026-12-01",
+  "quote_timestamp": "20261201155000",
+  "mock_jev": false,
+  "no_search": false,
+  "session_phase": "post_close",
+  "session_note": "收盘后 15:00 之后",
+  "jev_model": "Clef",
+  "jev_rpm": 5.0,
+  "jev_runtime": {
+    "requested_model": "Clef",
+    "served_models": {
+      "Clef": 24
+    },
+    "served_unknown": 0,
+    "calls": 24,
+    "attempts": 24,
+    "retries": 0,
+    "rate_limited": 0,
+    "errors": 0,
+    "mode": "real",
+    "window_s": 277.6,
+    "span_s": 276.1,
+    "effective_rpm": 5.0,
+    "gross_rpm": 5.19,
+    "configured_rpm": 5.0,
+    "interval_s": 12.0,
+    "serial": true
+  },
+  "market": {
+    "verdict": "中性",
+    "confidence": "low",
+    "index_bias": "普跌",
+    "avg_index_change_pct": -1.4,
+    "indices": [
+      {
+        "code": "sh000001",
+        "name": "上证指数",
+        "price": 3653.22,
+        "prev_close": 3674.49,
+        "change_pct": -0.58,
+        "timestamp": "20261201154928",
+        "turnover_yi": 8873.0
+      },
+      {
+        "code": "sz399001",
+        "name": "深证成指",
+        "price": 11001.46,
+        "prev_close": 11153.74,
+        "change_pct": -1.37,
+        "timestamp": "20261201154915",
+        "turnover_yi": 10122.7
+      },
+      {
+        "code": "sh000300",
+        "name": "沪深300",
+        "price": 4082.27,
+        "prev_close": 4114.32,
+        "change_pct": -0.78,
+        "timestamp": "20261201154910",
+        "turnover_yi": 5076.2
+      },
+      {
+        "code": "sz399006",
+        "name": "创业板指",
+        "price": 2469.09,
+        "prev_close": 2542.18,
+        "change_pct": -2.88,
+        "timestamp": "20261201154930",
+        "turnover_yi": 5039.8
+      }
+    ],
+    "index_error": null,
+    "pool_up": 3,
+    "pool_down": 5,
+    "local_verdict": "中性",
+    "local_evidence": [
+      "锚价池 56 只股票平均偏离 +11.92%",
+      "正偏离 48 只，负偏离 7 只",
+      "池内股票整体高于锚价，反映风险偏好偏高",
+      "排名池 26 只：买入信号 0，观望 0，卖出信号 26",
+      "排名池平均综合评分 29.7/100"
+    ],
+    "local_counter_evidence": [
+      "卖出信号多于买入信号"
+    ],
+    "local_limitations": [
+      "无成交额、市场广度（涨跌家数）等外部数据",
+      "大盘判断仅基于本地股票池聚合统计，不能等同于真实大盘"
+    ],
+    "monitor_limitations": [
+      "指数成交额为单指数口径，四大指数成分重叠，不可加总为全市场成交额",
+      "未接入市场级涨跌家数，池内 4-8 只标的的涨跌统计不等于全市场广度"
+    ],
+    "summary": "四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性",
+    "fact_vs_inference": {
+      "facts": [
+        "四大指数实时涨跌幅与单指数成交额（腾讯行情公开接口）",
+        "关注池 8 只个股实时涨跌幅",
+        "各股锚价与锚价偏离（~/harness/anchor_status.json）"
+      ],
+      "inferences": [
+        "「普跌」的大盘方向判断",
+        "本地池聚合的「中性」结论"
+      ]
+    }
+  },
+  "market_social": {
+    "status": "ok",
+    "data_dir": "/Volumes/夏爽/_AGENT-INBOX_/03_数据文件/social_fund/normalized",
+    "quarters": [
+      "2026Q3",
+      "2026Q2",
+      "2026Q1",
+      "2025Q4"
+    ],
+    "latest": "2026Q3",
+    "prev": "2026Q2",
+    "total_stocks": 390,
+    "total_rows": 456,
+    "total_funds": 27,
+    "total_mv_yi": 1509.76,
+    "groups": {
+      "new": [
+        {
+          "code": "sh601899",
+          "name": "紫金矿业",
+          "shares": 85798682,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 25.56
+        },
+        {
+          "code": "sh601888",
+          "name": "中国中免",
+          "shares": 33192098,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 17.07
+        },
+        {
+          "code": "sz002714",
+          "name": "牧原股份",
+          "shares": 31868817,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 13.53
+        },
+        {
+          "code": "sz002126",
+          "name": "银轮股份",
+          "shares": 38627162,
+          "funds_count": 3,
+          "signal": "new",
+          "market_value_yi": 13.11
+        },
+        {
+          "code": "sz002444",
+          "name": "巨星科技",
+          "shares": 47948906,
+          "funds_count": 3,
+          "signal": "new",
+          "market_value_yi": 12.87
+        },
+        {
+          "code": "sh603129",
+          "name": "春风动力",
+          "shares": 3683550,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 10.57
+        },
+        {
+          "code": "sh600958",
+          "name": "东方证券",
+          "shares": 115112670,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 9.96
+        },
+        {
+          "code": "sh603993",
+          "name": "洛阳钼业",
+          "shares": 57000000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 9.62
+        },
+        {
+          "code": "sh603175",
+          "name": "超颖电子",
+          "shares": 9106815,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 9.51
+        },
+        {
+          "code": "sh603345",
+          "name": "安井食品",
+          "shares": 11739683,
+          "funds_count": 3,
+          "signal": "new",
+          "market_value_yi": 9.32
+        },
+        {
+          "code": "sz002318",
+          "name": "久立特材",
+          "shares": 50713448,
+          "funds_count": 4,
+          "signal": "new",
+          "market_value_yi": 9.04
+        },
+        {
+          "code": "sz000725",
+          "name": "京东方A",
+          "shares": 155098200,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 8.87
+        },
+        {
+          "code": "sh603979",
+          "name": "金诚信",
+          "shares": 11607358,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 8.39
+        },
+        {
+          "code": "sz000415",
+          "name": "渤海租赁",
+          "shares": 197024386,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 8.14
+        },
+        {
+          "code": "sh601233",
+          "name": "桐昆股份",
+          "shares": 35714642,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 8.12
+        },
+        {
+          "code": "sz200725",
+          "name": "京东方B",
+          "shares": 155098200,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 7.71
+        },
+        {
+          "code": "sh603268",
+          "name": "松发股份",
+          "shares": 3560140,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 7.61
+        },
+        {
+          "code": "sz002050",
+          "name": "三花智控",
+          "shares": 21007530,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 7.5
+        },
+        {
+          "code": "sh601168",
+          "name": "西部矿业",
+          "shares": 20825853,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 7.36
+        },
+        {
+          "code": "sh688506",
+          "name": "百利天恒",
+          "shares": 2553719,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 6.18
+        },
+        {
+          "code": "sz002353",
+          "name": "杰瑞股份",
+          "shares": 5091302,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 5.61
+        },
+        {
+          "code": "sz002422",
+          "name": "科伦药业",
+          "shares": 12714288,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 5.19
+        },
+        {
+          "code": "sz000700",
+          "name": "模塑科技",
+          "shares": 40280997,
+          "funds_count": 3,
+          "signal": "new",
+          "market_value_yi": 4.95
+        },
+        {
+          "code": "sz002155",
+          "name": "湖南黄金",
+          "shares": 21255440,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.93
+        },
+        {
+          "code": "sz300814",
+          "name": "中富电路",
+          "shares": 3962068,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.83
+        },
+        {
+          "code": "sh688052",
+          "name": "纳芯微",
+          "shares": 2000560,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.73
+        },
+        {
+          "code": "sz000534",
+          "name": "万泽股份",
+          "shares": 21773254,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 4.71
+        },
+        {
+          "code": "sz300487",
+          "name": "蓝晓科技",
+          "shares": 6899781,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.62
+        },
+        {
+          "code": "sh601628",
+          "name": "中国人寿",
+          "shares": 11889326,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.36
+        },
+        {
+          "code": "sz002028",
+          "name": "思源电气",
+          "shares": 3600000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.34
+        },
+        {
+          "code": "sz300454",
+          "name": "深信服",
+          "shares": 3131522,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.3
+        },
+        {
+          "code": "sh688808",
+          "name": "联讯仪器",
+          "shares": 268462,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.15
+        },
+        {
+          "code": "sh603298",
+          "name": "杭叉集团",
+          "shares": 18575180,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 4.06
+        },
+        {
+          "code": "sz000768",
+          "name": "中航西飞",
+          "shares": 17528618,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.05
+        },
+        {
+          "code": "sh603119",
+          "name": "浙江荣泰",
+          "shares": 7606301,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 4.0
+        },
+        {
+          "code": "sh600038",
+          "name": "中直股份",
+          "shares": 14703823,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 3.98
+        },
+        {
+          "code": "sh600863",
+          "name": "华能蒙电",
+          "shares": 83557936,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 3.94
+        },
+        {
+          "code": "sh600256",
+          "name": "广汇能源",
+          "shares": 58194601,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 3.88
+        },
+        {
+          "code": "sz002299",
+          "name": "圣农发展",
+          "shares": 23471701,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 3.66
+        },
+        {
+          "code": "sh603667",
+          "name": "五洲新春",
+          "shares": 7316313,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 3.62
+        },
+        {
+          "code": "sh688652",
+          "name": "京仪装备",
+          "shares": 2700548,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 3.53
+        },
+        {
+          "code": "sh688630",
+          "name": "芯碁微装",
+          "shares": 879451,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 3.42
+        },
+        {
+          "code": "sz300369",
+          "name": "绿盟科技",
+          "shares": 36382327,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 3.37
+        },
+        {
+          "code": "sz002600",
+          "name": "领益智造",
+          "shares": 28249743,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 3.36
+        },
+        {
+          "code": "sh688835",
+          "name": "高凯技术",
+          "shares": 987187,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 3.36
+        },
+        {
+          "code": "sz002001",
+          "name": "新和成",
+          "shares": 12928361,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 3.35
+        },
+        {
+          "code": "sh603338",
+          "name": "浙江鼎力",
+          "shares": 5856061,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 3.12
+        },
+        {
+          "code": "sz300953",
+          "name": "震裕科技",
+          "shares": 2979070,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.75
+        },
+        {
+          "code": "sh603606",
+          "name": "东方电缆",
+          "shares": 7426526,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.71
+        },
+        {
+          "code": "sh688617",
+          "name": "惠泰医疗",
+          "shares": 1088341,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.7
+        },
+        {
+          "code": "sz000921",
+          "name": "海信家电",
+          "shares": 9947412,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.66
+        },
+        {
+          "code": "sz300979",
+          "name": "华利集团",
+          "shares": 7825017,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 2.62
+        },
+        {
+          "code": "sz000657",
+          "name": "中钨高新",
+          "shares": 4891788,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.58
+        },
+        {
+          "code": "sz300593",
+          "name": "新雷能",
+          "shares": 8740667,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.51
+        },
+        {
+          "code": "sz002460",
+          "name": "赣锋锂业",
+          "shares": 5615373,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.44
+        },
+        {
+          "code": "sh600549",
+          "name": "厦门钨业",
+          "shares": 5513469,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.43
+        },
+        {
+          "code": "sz300684",
+          "name": "中石科技",
+          "shares": 2250000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.43
+        },
+        {
+          "code": "sh600415",
+          "name": "小商品城",
+          "shares": 21833100,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.42
+        },
+        {
+          "code": "sh600409",
+          "name": "三友化工",
+          "shares": 38494800,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.37
+        },
+        {
+          "code": "sh688593",
+          "name": "新相微",
+          "shares": 7586739,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.34
+        },
+        {
+          "code": "sh601677",
+          "name": "明泰铝业",
+          "shares": 14043146,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.27
+        },
+        {
+          "code": "sz002850",
+          "name": "科达利",
+          "shares": 1423100,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.22
+        },
+        {
+          "code": "sh603379",
+          "name": "三美股份",
+          "shares": 4446200,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 2.18
+        },
+        {
+          "code": "sz300260",
+          "name": "新莱应材",
+          "shares": 3790200,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 2.06
+        },
+        {
+          "code": "sh688561",
+          "name": "奇安信",
+          "shares": 6606261,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.98
+        },
+        {
+          "code": "sz002049",
+          "name": "紫光国微",
+          "shares": 3177000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.84
+        },
+        {
+          "code": "sz002466",
+          "name": "天齐锂业",
+          "shares": 4526383,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.82
+        },
+        {
+          "code": "sz301396",
+          "name": "宏景科技",
+          "shares": 1130392,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.76
+        },
+        {
+          "code": "sh688225",
+          "name": "亚信集团",
+          "shares": 10803367,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.7
+        },
+        {
+          "code": "sh688023",
+          "name": "安恒信息",
+          "shares": 3505160,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.62
+        },
+        {
+          "code": "sz300438",
+          "name": "鹏辉能源",
+          "shares": 3309042,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.62
+        },
+        {
+          "code": "sh603358",
+          "name": "华达科技",
+          "shares": 3628359,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.61
+        },
+        {
+          "code": "sz002779",
+          "name": "中坚科技",
+          "shares": 2075093,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.57
+        },
+        {
+          "code": "sz002250",
+          "name": "联化科技",
+          "shares": 10958700,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.56
+        },
+        {
+          "code": "sz000729",
+          "name": "燕京啤酒",
+          "shares": 13493700,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.48
+        },
+        {
+          "code": "sz002266",
+          "name": "浙富控股",
+          "shares": 32011001,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.48
+        },
+        {
+          "code": "sz002379",
+          "name": "宏桥控股",
+          "shares": 9044900,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.47
+        },
+        {
+          "code": "sh600054",
+          "name": "黄山旅游",
+          "shares": 13976756,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 1.47
+        },
+        {
+          "code": "sh603093",
+          "name": "南华期货",
+          "shares": 11099440,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 1.46
+        },
+        {
+          "code": "sz301291",
+          "name": "明阳电气",
+          "shares": 3969800,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.43
+        },
+        {
+          "code": "sh600737",
+          "name": "中粮糖业",
+          "shares": 9613550,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.41
+        },
+        {
+          "code": "sh688508",
+          "name": "芯朋微",
+          "shares": 1832691,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.4
+        },
+        {
+          "code": "sz000688",
+          "name": "国城矿业",
+          "shares": 5786224,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.4
+        },
+        {
+          "code": "sh601975",
+          "name": "招商南油",
+          "shares": 30999920,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.4
+        },
+        {
+          "code": "sh605167",
+          "name": "利柏特",
+          "shares": 8644246,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.36
+        },
+        {
+          "code": "sz000708",
+          "name": "中信特钢",
+          "shares": 9214500,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.21
+        },
+        {
+          "code": "sz301529",
+          "name": "福赛科技",
+          "shares": 853059,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.2
+        },
+        {
+          "code": "sh688475",
+          "name": "萤石网络",
+          "shares": 4380032,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.19
+        },
+        {
+          "code": "sh603678",
+          "name": "火炬电子",
+          "shares": 2643600,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.13
+        },
+        {
+          "code": "sz002283",
+          "name": "天润工业",
+          "shares": 15009900,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.13
+        },
+        {
+          "code": "sz300083",
+          "name": "创世纪",
+          "shares": 9601400,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.1
+        },
+        {
+          "code": "sz002164",
+          "name": "宁波东力",
+          "shares": 8138700,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.08
+        },
+        {
+          "code": "sz002545",
+          "name": "东方铁塔",
+          "shares": 7804600,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.08
+        },
+        {
+          "code": "sh603005",
+          "name": "晶方科技",
+          "shares": 4010920,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.08
+        },
+        {
+          "code": "sz000786",
+          "name": "北新建材",
+          "shares": 6366343,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.06
+        },
+        {
+          "code": "sh600699",
+          "name": "均胜电子",
+          "shares": 4352200,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.02
+        },
+        {
+          "code": "sz002897",
+          "name": "意华股份",
+          "shares": 1763335,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.02
+        },
+        {
+          "code": "sz002487",
+          "name": "大金重工",
+          "shares": 2160000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 1.0
+        },
+        {
+          "code": "sz300679",
+          "name": "电连技术",
+          "shares": 2443853,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.98
+        },
+        {
+          "code": "sz002034",
+          "name": "旺能环境",
+          "shares": 6801025,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.96
+        },
+        {
+          "code": "sz300174",
+          "name": "元力股份",
+          "shares": 5355900,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.91
+        },
+        {
+          "code": "sh688160",
+          "name": "步科股份",
+          "shares": 952244,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.9
+        },
+        {
+          "code": "sz301717",
+          "name": "超纯应材",
+          "shares": 262026,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.89
+        },
+        {
+          "code": "sz002943",
+          "name": "宇晶股份",
+          "shares": 3102680,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.88
+        },
+        {
+          "code": "sh603187",
+          "name": "海容冷链",
+          "shares": 8094146,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.87
+        },
+        {
+          "code": "sz002697",
+          "name": "红旗连锁",
+          "shares": 15400020,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.73
+        },
+        {
+          "code": "sz301270",
+          "name": "汉仪股份",
+          "shares": 2026100,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.65
+        },
+        {
+          "code": "sz301603",
+          "name": "乔锋智能",
+          "shares": 568591,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.64
+        },
+        {
+          "code": "sz002626",
+          "name": "金达威",
+          "shares": 3877900,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.63
+        },
+        {
+          "code": "sh688665",
+          "name": "四方光电",
+          "shares": 1366017,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.56
+        },
+        {
+          "code": "sh601133",
+          "name": "柏诚股份",
+          "shares": 2511000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.56
+        },
+        {
+          "code": "sh688550",
+          "name": "瑞联新材",
+          "shares": 1484388,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.53
+        },
+        {
+          "code": "sz002668",
+          "name": "TCL智家",
+          "shares": 6030400,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.52
+        },
+        {
+          "code": "sh688087",
+          "name": "英科再生",
+          "shares": 1582346,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.51
+        },
+        {
+          "code": "sz002345",
+          "name": "潮宏基",
+          "shares": 6034300,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.5
+        },
+        {
+          "code": "sh688813",
+          "name": "泰金新能",
+          "shares": 370456,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.47
+        },
+        {
+          "code": "sz300547",
+          "name": "川环科技",
+          "shares": 1699200,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.39
+        },
+        {
+          "code": "sh603901",
+          "name": "永创智能",
+          "shares": 4061000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.38
+        },
+        {
+          "code": "sz002448",
+          "name": "中原内配",
+          "shares": 3248400,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.35
+        },
+        {
+          "code": "sh688698",
+          "name": "伟创电气",
+          "shares": 806028,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.34
+        },
+        {
+          "code": "sz001248",
+          "name": "华润新能源",
+          "shares": 2000000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.23
+        },
+        {
+          "code": "sh603808",
+          "name": "歌力思",
+          "shares": 2000000,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.18
+        },
+        {
+          "code": "sh605598",
+          "name": "上海港湾",
+          "shares": 704900,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.17
+        },
+        {
+          "code": "sh603211",
+          "name": "晋拓股份",
+          "shares": 853100,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.16
+        },
+        {
+          "code": "sz301073",
+          "name": "君亭酒店",
+          "shares": 719600,
+          "funds_count": 1,
+          "signal": "new",
+          "market_value_yi": 0.12
+        },
+        {
+          "code": "sh900942",
+          "name": "黄山B股",
+          "shares": 13976756,
+          "funds_count": 2,
+          "signal": "new",
+          "market_value_yi": 0.09
+        }
+      ],
+      "increase": [
+        {
+          "code": "sz002594",
+          "name": "比亚迪",
+          "shares": 54704200,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 45.57
+        },
+        {
+          "code": "sz002938",
+          "name": "鹏鼎控股",
+          "shares": 27000000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 21.48
+        },
+        {
+          "code": "sz002311",
+          "name": "海大集团",
+          "shares": 44593277,
+          "funds_count": 3,
+          "signal": "increase",
+          "market_value_yi": 18.73
+        },
+        {
+          "code": "sz300628",
+          "name": "亿联网络",
+          "shares": 44000000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 17.38
+        },
+        {
+          "code": "sh601058",
+          "name": "赛轮轮胎",
+          "shares": 127998380,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 16.95
+        },
+        {
+          "code": "sh603087",
+          "name": "甘李药业",
+          "shares": 18614962,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 14.41
+        },
+        {
+          "code": "sh600426",
+          "name": "华鲁恒升",
+          "shares": 69152145,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 13.44
+        },
+        {
+          "code": "sh688019",
+          "name": "安集科技",
+          "shares": 6315133,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 13.32
+        },
+        {
+          "code": "sh600352",
+          "name": "浙江龙盛",
+          "shares": 105432140,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 13.27
+        },
+        {
+          "code": "sz300136",
+          "name": "信维通信",
+          "shares": 24000000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 12.3
+        },
+        {
+          "code": "sh688036",
+          "name": "传音控股",
+          "shares": 22541546,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 12.13
+        },
+        {
+          "code": "sz002262",
+          "name": "恩华药业",
+          "shares": 50540351,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 11.49
+        },
+        {
+          "code": "sz000975",
+          "name": "山金国际",
+          "shares": 50362930,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 11.46
+        },
+        {
+          "code": "sh688777",
+          "name": "中控技术",
+          "shares": 13741415,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 11.0
+        },
+        {
+          "code": "sz001979",
+          "name": "招商蛇口",
+          "shares": 135460993,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 10.27
+        },
+        {
+          "code": "sh600233",
+          "name": "圆通速递",
+          "shares": 57000085,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 10.14
+        },
+        {
+          "code": "sh600048",
+          "name": "保利发展",
+          "shares": 172918866,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 9.98
+        },
+        {
+          "code": "sh688029",
+          "name": "南微医学",
+          "shares": 10798002,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 9.37
+        },
+        {
+          "code": "sz002236",
+          "name": "大华股份",
+          "shares": 59940000,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 9.18
+        },
+        {
+          "code": "sz002027",
+          "name": "分众传媒",
+          "shares": 191402852,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 9.05
+        },
+        {
+          "code": "sz002595",
+          "name": "豪迈科技",
+          "shares": 22473865,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 8.63
+        },
+        {
+          "code": "sz002432",
+          "name": "九安医疗",
+          "shares": 13670998,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 8.26
+        },
+        {
+          "code": "sh601128",
+          "name": "常熟银行",
+          "shares": 131528149,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 8.23
+        },
+        {
+          "code": "sh601633",
+          "name": "长城汽车",
+          "shares": 57500000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 7.89
+        },
+        {
+          "code": "sz300236",
+          "name": "上海新阳",
+          "shares": 9227909,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 7.83
+        },
+        {
+          "code": "sz002180",
+          "name": "奔图科技",
+          "shares": 45055452,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 7.27
+        },
+        {
+          "code": "sz002436",
+          "name": "兴森科技",
+          "shares": 17739800,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 7.26
+        },
+        {
+          "code": "sh600760",
+          "name": "中航沈飞",
+          "shares": 16441068,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 7.17
+        },
+        {
+          "code": "sz002271",
+          "name": "东方雨虹",
+          "shares": 67456789,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 7.16
+        },
+        {
+          "code": "sz002947",
+          "name": "恒铭达",
+          "shares": 12550345,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 7.03
+        },
+        {
+          "code": "sz001301",
+          "name": "尚太科技",
+          "shares": 13687766,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 6.48
+        },
+        {
+          "code": "sz002832",
+          "name": "比音勒芬",
+          "shares": 23000000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 5.96
+        },
+        {
+          "code": "sz300395",
+          "name": "菲利华",
+          "shares": 5753226,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 5.46
+        },
+        {
+          "code": "sh605376",
+          "name": "博迁新材",
+          "shares": 4497902,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 5.14
+        },
+        {
+          "code": "sh688143",
+          "name": "长盈通",
+          "shares": 2880043,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 5.03
+        },
+        {
+          "code": "sz300115",
+          "name": "长盈精密",
+          "shares": 21177040,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 4.76
+        },
+        {
+          "code": "sh600761",
+          "name": "安徽合力",
+          "shares": 31579094,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 4.69
+        },
+        {
+          "code": "sz002440",
+          "name": "闰土股份",
+          "shares": 34405271,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 4.56
+        },
+        {
+          "code": "sh600985",
+          "name": "淮北矿业",
+          "shares": 27258642,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 4.33
+        },
+        {
+          "code": "sh603816",
+          "name": "顾家家居",
+          "shares": 17338138,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 4.13
+        },
+        {
+          "code": "sz001287",
+          "name": "中电港",
+          "shares": 17959451,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 4.06
+        },
+        {
+          "code": "sz002472",
+          "name": "双环传动",
+          "shares": 10536004,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 4.01
+        },
+        {
+          "code": "sz002064",
+          "name": "华峰化学",
+          "shares": 39165806,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 3.78
+        },
+        {
+          "code": "sh600801",
+          "name": "华新建材",
+          "shares": 15667300,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 3.73
+        },
+        {
+          "code": "sz000997",
+          "name": "新大陆",
+          "shares": 19270344,
+          "funds_count": 3,
+          "signal": "increase",
+          "market_value_yi": 3.72
+        },
+        {
+          "code": "sz002158",
+          "name": "汉钟精机",
+          "shares": 15307889,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 3.72
+        },
+        {
+          "code": "sh603009",
+          "name": "北特科技",
+          "shares": 7984479,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 3.66
+        },
+        {
+          "code": "sh600153",
+          "name": "建发股份",
+          "shares": 39744620,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 3.51
+        },
+        {
+          "code": "sz002756",
+          "name": "永兴材料",
+          "shares": 8733368,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 3.41
+        },
+        {
+          "code": "sz000061",
+          "name": "农产品",
+          "shares": 54830099,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 3.31
+        },
+        {
+          "code": "sh600873",
+          "name": "梅花生物",
+          "shares": 44137938,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 3.3
+        },
+        {
+          "code": "sz000581",
+          "name": "威孚高科",
+          "shares": 18045001,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 3.29
+        },
+        {
+          "code": "sz002847",
+          "name": "盐津铺子",
+          "shares": 6851371,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 2.97
+        },
+        {
+          "code": "sz002245",
+          "name": "蔚蓝锂芯",
+          "shares": 17963995,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.9
+        },
+        {
+          "code": "sh600009",
+          "name": "上海机场",
+          "shares": 11216792,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.53
+        },
+        {
+          "code": "sz200581",
+          "name": "苏威孚B",
+          "shares": 18045001,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 2.35
+        },
+        {
+          "code": "sz000060",
+          "name": "中金岭南",
+          "shares": 38400000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.24
+        },
+        {
+          "code": "sh600132",
+          "name": "重庆啤酒",
+          "shares": 5660009,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.15
+        },
+        {
+          "code": "sh600389",
+          "name": "江山股份",
+          "shares": 12001598,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 2.15
+        },
+        {
+          "code": "sz000778",
+          "name": "新兴铸管",
+          "shares": 58950000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.1
+        },
+        {
+          "code": "sh688677",
+          "name": "海泰新光",
+          "shares": 2750065,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.09
+        },
+        {
+          "code": "sz002152",
+          "name": "广电运通",
+          "shares": 23310015,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.09
+        },
+        {
+          "code": "sh600820",
+          "name": "隧道股份",
+          "shares": 38880000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.06
+        },
+        {
+          "code": "sz002895",
+          "name": "川恒股份",
+          "shares": 6669777,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.02
+        },
+        {
+          "code": "sz300483",
+          "name": "首华燃气",
+          "shares": 8777740,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 2.01
+        },
+        {
+          "code": "sh688028",
+          "name": "沃尔德",
+          "shares": 1705810,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.87
+        },
+        {
+          "code": "sh600528",
+          "name": "中铁工业",
+          "shares": 27210000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.86
+        },
+        {
+          "code": "sz300957",
+          "name": "贝泰妮",
+          "shares": 5628444,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.84
+        },
+        {
+          "code": "sz300969",
+          "name": "恒帅股份",
+          "shares": 2326400,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 1.76
+        },
+        {
+          "code": "sz300263",
+          "name": "隆华科技",
+          "shares": 17699346,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.73
+        },
+        {
+          "code": "sz002461",
+          "name": "珠江啤酒",
+          "shares": 20430000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.71
+        },
+        {
+          "code": "sz000935",
+          "name": "四川双马",
+          "shares": 8636249,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.68
+        },
+        {
+          "code": "sz300836",
+          "name": "佰奥智能",
+          "shares": 3014234,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.67
+        },
+        {
+          "code": "sz000528",
+          "name": "柳工",
+          "shares": 21518859,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 1.62
+        },
+        {
+          "code": "sz000400",
+          "name": "许继电气",
+          "shares": 7500000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.62
+        },
+        {
+          "code": "sz002706",
+          "name": "良信股份",
+          "shares": 18847250,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.57
+        },
+        {
+          "code": "sh688363",
+          "name": "华熙生物",
+          "shares": 4426727,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.54
+        },
+        {
+          "code": "sh603393",
+          "name": "新天然气",
+          "shares": 6128393,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.5
+        },
+        {
+          "code": "sh601966",
+          "name": "玲珑轮胎",
+          "shares": 13680000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.44
+        },
+        {
+          "code": "sh688376",
+          "name": "美埃科技",
+          "shares": 2541001,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.42
+        },
+        {
+          "code": "sz002891",
+          "name": "中宠股份",
+          "shares": 5012780,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.39
+        },
+        {
+          "code": "sz000830",
+          "name": "鲁西化工",
+          "shares": 11970000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.37
+        },
+        {
+          "code": "sh600125",
+          "name": "铁龙物流",
+          "shares": 26040000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.37
+        },
+        {
+          "code": "sh600395",
+          "name": "盘江股份",
+          "shares": 27510064,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.37
+        },
+        {
+          "code": "sh600236",
+          "name": "桂冠电力",
+          "shares": 14503575,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.34
+        },
+        {
+          "code": "sh605016",
+          "name": "百龙创园",
+          "shares": 6172614,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.3
+        },
+        {
+          "code": "sh688518",
+          "name": "联赢激光",
+          "shares": 5455646,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.1
+        },
+        {
+          "code": "sh600391",
+          "name": "航发科技",
+          "shares": 2668848,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.08
+        },
+        {
+          "code": "sh600033",
+          "name": "福建高速",
+          "shares": 28450014,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.04
+        },
+        {
+          "code": "sz301525",
+          "name": "儒竞科技",
+          "shares": 2357293,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 1.02
+        },
+        {
+          "code": "sh603683",
+          "name": "晶华新材",
+          "shares": 6547800,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.98
+        },
+        {
+          "code": "sz003010",
+          "name": "若羽臣",
+          "shares": 3036215,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.85
+        },
+        {
+          "code": "sh603926",
+          "name": "铁流股份",
+          "shares": 4488700,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.75
+        },
+        {
+          "code": "sh688006",
+          "name": "杭可科技",
+          "shares": 3600000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.73
+        },
+        {
+          "code": "sh600429",
+          "name": "三元股份",
+          "shares": 13767420,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.67
+        },
+        {
+          "code": "sh601512",
+          "name": "中新集团",
+          "shares": 7840200,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.66
+        },
+        {
+          "code": "sz301608",
+          "name": "博实结",
+          "shares": 1262135,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.63
+        },
+        {
+          "code": "sz300772",
+          "name": "运达股份",
+          "shares": 5768258,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.57
+        },
+        {
+          "code": "sh603992",
+          "name": "松霖科技",
+          "shares": 2100000,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.41
+        },
+        {
+          "code": "sh600230",
+          "name": "沧州大化",
+          "shares": 2443816,
+          "funds_count": 1,
+          "signal": "increase",
+          "market_value_yi": 0.32
+        },
+        {
+          "code": "sh900933",
+          "name": "华新B股",
+          "shares": 15667300,
+          "funds_count": 2,
+          "signal": "increase",
+          "market_value_yi": 0.3
+        }
+      ],
+      "decrease": [
+        {
+          "code": "sh600031",
+          "name": "三一重工",
+          "shares": 219500000,
+          "funds_count": 2,
+          "signal": "decrease",
+          "market_value_yi": 38.39
+        },
+        {
+          "code": "sz300866",
+          "name": "安克创新",
+          "shares": 14289700,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 17.81
+        },
+        {
+          "code": "sz000776",
+          "name": "广发证券",
+          "shares": 80000089,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 15.9
+        },
+        {
+          "code": "sz000408",
+          "name": "藏格矿业",
+          "shares": 21000000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 14.84
+        },
+        {
+          "code": "sh600060",
+          "name": "海信视像",
+          "shares": 53808040,
+          "funds_count": 3,
+          "signal": "decrease",
+          "market_value_yi": 14.77
+        },
+        {
+          "code": "sh600309",
+          "name": "万华化学",
+          "shares": 17642100,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 12.16
+        },
+        {
+          "code": "sh601872",
+          "name": "招商轮船",
+          "shares": 49699337,
+          "funds_count": 2,
+          "signal": "decrease",
+          "market_value_yi": 10.01
+        },
+        {
+          "code": "sh600803",
+          "name": "新奥股份",
+          "shares": 41391520,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 7.95
+        },
+        {
+          "code": "sh605090",
+          "name": "九丰能源",
+          "shares": 25000000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 7.81
+        },
+        {
+          "code": "sz300760",
+          "name": "迈瑞医疗",
+          "shares": 4663260,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 7.52
+        },
+        {
+          "code": "sh601336",
+          "name": "新华保险",
+          "shares": 13057117,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 7.36
+        },
+        {
+          "code": "sz002078",
+          "name": "太阳纸业",
+          "shares": 49807209,
+          "funds_count": 2,
+          "signal": "decrease",
+          "market_value_yi": 6.82
+        },
+        {
+          "code": "sz300316",
+          "name": "晶盛机电",
+          "shares": 18180234,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 6.52
+        },
+        {
+          "code": "sh600988",
+          "name": "赤峰黄金",
+          "shares": 16062887,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 6.35
+        },
+        {
+          "code": "sh600511",
+          "name": "国药股份",
+          "shares": 22876101,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 5.97
+        },
+        {
+          "code": "sz000680",
+          "name": "山推股份",
+          "shares": 62644460,
+          "funds_count": 3,
+          "signal": "decrease",
+          "market_value_yi": 5.68
+        },
+        {
+          "code": "sh600188",
+          "name": "兖矿能源",
+          "shares": 28644123,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 5.57
+        },
+        {
+          "code": "sh600741",
+          "name": "华域汽车",
+          "shares": 35121534,
+          "funds_count": 2,
+          "signal": "decrease",
+          "market_value_yi": 5.4
+        },
+        {
+          "code": "sz002648",
+          "name": "卫星化学",
+          "shares": 19621444,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 5.2
+        },
+        {
+          "code": "sh600066",
+          "name": "宇通客车",
+          "shares": 18972078,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 5.07
+        },
+        {
+          "code": "sh600282",
+          "name": "南钢股份",
+          "shares": 100000000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 4.54
+        },
+        {
+          "code": "sz300672",
+          "name": "国科微",
+          "shares": 2378003,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 4.3
+        },
+        {
+          "code": "sh600547",
+          "name": "山东黄金",
+          "shares": 15137646,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 4.13
+        },
+        {
+          "code": "sh600196",
+          "name": "复星医药",
+          "shares": 12849130,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 3.09
+        },
+        {
+          "code": "sz002138",
+          "name": "顺络电子",
+          "shares": 5730560,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.76
+        },
+        {
+          "code": "sz002430",
+          "name": "杭氧股份",
+          "shares": 10988249,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.75
+        },
+        {
+          "code": "sh605589",
+          "name": "圣泉集团",
+          "shares": 7223764,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.58
+        },
+        {
+          "code": "sz000963",
+          "name": "华东医药",
+          "shares": 9154328,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.53
+        },
+        {
+          "code": "sh600711",
+          "name": "盛屯矿业",
+          "shares": 24419193,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.48
+        },
+        {
+          "code": "sz002558",
+          "name": "巨人网络",
+          "shares": 10934095,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.46
+        },
+        {
+          "code": "sh601901",
+          "name": "方正证券",
+          "shares": 36352800,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.44
+        },
+        {
+          "code": "sh688122",
+          "name": "西部超导",
+          "shares": 4554177,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.37
+        },
+        {
+          "code": "sh600315",
+          "name": "上海家化",
+          "shares": 12490730,
+          "funds_count": 2,
+          "signal": "decrease",
+          "market_value_yi": 2.3
+        },
+        {
+          "code": "sh605111",
+          "name": "新洁能",
+          "shares": 4133198,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.23
+        },
+        {
+          "code": "sz002859",
+          "name": "洁美科技",
+          "shares": 3617433,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.14
+        },
+        {
+          "code": "sz300761",
+          "name": "立华股份",
+          "shares": 9970280,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.07
+        },
+        {
+          "code": "sh688308",
+          "name": "欧科亿",
+          "shares": 2674123,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 2.06
+        },
+        {
+          "code": "sh688190",
+          "name": "云路股份",
+          "shares": 2965687,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.95
+        },
+        {
+          "code": "sz002043",
+          "name": "兔宝宝",
+          "shares": 16124479,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.94
+        },
+        {
+          "code": "sz000962",
+          "name": "东方钽业",
+          "shares": 3319300,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.8
+        },
+        {
+          "code": "sz002643",
+          "name": "万润股份",
+          "shares": 13000000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.63
+        },
+        {
+          "code": "sz002410",
+          "name": "广联达",
+          "shares": 17785533,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.52
+        },
+        {
+          "code": "sh605183",
+          "name": "确成股份",
+          "shares": 9000000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.48
+        },
+        {
+          "code": "sh601952",
+          "name": "苏垦农发",
+          "shares": 15930000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.43
+        },
+        {
+          "code": "sz002003",
+          "name": "伟星股份",
+          "shares": 12123886,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.37
+        },
+        {
+          "code": "sh603927",
+          "name": "中科软",
+          "shares": 9702544,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.32
+        },
+        {
+          "code": "sz002459",
+          "name": "晶澳科技",
+          "shares": 17388818,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.17
+        },
+        {
+          "code": "sh600208",
+          "name": "衢州发展",
+          "shares": 40000000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 1.16
+        },
+        {
+          "code": "sh603619",
+          "name": "中曼石油",
+          "shares": 4474879,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.93
+        },
+        {
+          "code": "sz301367",
+          "name": "瑞迈特",
+          "shares": 1926550,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.9
+        },
+        {
+          "code": "sh688456",
+          "name": "有研粉材",
+          "shares": 1185968,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.8
+        },
+        {
+          "code": "sz300382",
+          "name": "斯莱克",
+          "shares": 5597190,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.78
+        },
+        {
+          "code": "sh603286",
+          "name": "日盈电子",
+          "shares": 1647900,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.75
+        },
+        {
+          "code": "sz301078",
+          "name": "孩子王",
+          "shares": 9136300,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.64
+        },
+        {
+          "code": "sh603285",
+          "name": "键邦股份",
+          "shares": 1700000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.63
+        },
+        {
+          "code": "sh600419",
+          "name": "天润乳业",
+          "shares": 6543594,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.58
+        },
+        {
+          "code": "sh603866",
+          "name": "桃李面包",
+          "shares": 13740000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.58
+        },
+        {
+          "code": "sz300695",
+          "name": "兆丰股份",
+          "shares": 1168700,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.57
+        },
+        {
+          "code": "sh600325",
+          "name": "华发股份",
+          "shares": 19091100,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.56
+        },
+        {
+          "code": "sh603983",
+          "name": "丸美生物",
+          "shares": 1660105,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.51
+        },
+        {
+          "code": "sz301413",
+          "name": "安培龙",
+          "shares": 722414,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.38
+        },
+        {
+          "code": "sz001222",
+          "name": "源飞宠物",
+          "shares": 1000000,
+          "funds_count": 1,
+          "signal": "decrease",
+          "market_value_yi": 0.15
+        }
+      ],
+      "unchanged": [
+        {
+          "code": "sz300124",
+          "name": "汇川技术",
+          "shares": 32600000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 16.92
+        },
+        {
+          "code": "sh601377",
+          "name": "兴业证券",
+          "shares": 191332414,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 10.94
+        },
+        {
+          "code": "sh605117",
+          "name": "德业股份",
+          "shares": 12000000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 9.38
+        },
+        {
+          "code": "sz002179",
+          "name": "中航光电",
+          "shares": 27347391,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 9.11
+        },
+        {
+          "code": "sz002463",
+          "name": "沪电股份",
+          "shares": 7361870,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 8.53
+        },
+        {
+          "code": "sz002223",
+          "name": "鱼跃医疗",
+          "shares": 30805881,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 8.09
+        },
+        {
+          "code": "sh600486",
+          "name": "扬农化工",
+          "shares": 15635246,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 8.0
+        },
+        {
+          "code": "sh688018",
+          "name": "乐鑫科技",
+          "shares": 5826557,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 6.71
+        },
+        {
+          "code": "sh600323",
+          "name": "瀚蓝环境",
+          "shares": 22265159,
+          "funds_count": 2,
+          "signal": "unchanged",
+          "market_value_yi": 6.56
+        },
+        {
+          "code": "sh600219",
+          "name": "南山铝业",
+          "shares": 130000000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 6.12
+        },
+        {
+          "code": "sh601111",
+          "name": "中国国航",
+          "shares": 93823770,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 5.54
+        },
+        {
+          "code": "sz000902",
+          "name": "新洋丰",
+          "shares": 40558678,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 5.48
+        },
+        {
+          "code": "sz000807",
+          "name": "云铝股份",
+          "shares": 20547111,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 5.38
+        },
+        {
+          "code": "sh688188",
+          "name": "柏楚电子",
+          "shares": 5385583,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 5.28
+        },
+        {
+          "code": "sh601877",
+          "name": "正泰电器",
+          "shares": 20454662,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 5.1
+        },
+        {
+          "code": "sz002831",
+          "name": "裕同科技",
+          "shares": 18522185,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 5.05
+        },
+        {
+          "code": "sh688608",
+          "name": "恒玄科技",
+          "shares": 4488543,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 4.92
+        },
+        {
+          "code": "sh605196",
+          "name": "华通线缆",
+          "shares": 14346400,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 4.76
+        },
+        {
+          "code": "sh601187",
+          "name": "厦门银行",
+          "shares": 66000000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 4.55
+        },
+        {
+          "code": "sh600057",
+          "name": "厦门象屿",
+          "shares": 63895430,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.9
+        },
+        {
+          "code": "sh600970",
+          "name": "中材国际",
+          "shares": 49767578,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.84
+        },
+        {
+          "code": "sh601012",
+          "name": "隆基绿能",
+          "shares": 34064197,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.82
+        },
+        {
+          "code": "sz000876",
+          "name": "新希望",
+          "shares": 54372343,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.76
+        },
+        {
+          "code": "sz002655",
+          "name": "共达电声",
+          "shares": 10818200,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.52
+        },
+        {
+          "code": "sh600085",
+          "name": "同仁堂",
+          "shares": 14472698,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.44
+        },
+        {
+          "code": "sz301029",
+          "name": "怡合达",
+          "shares": 14119430,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.4
+        },
+        {
+          "code": "sh688258",
+          "name": "卓易信息",
+          "shares": 4082556,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.39
+        },
+        {
+          "code": "sh603885",
+          "name": "吉祥航空",
+          "shares": 33919566,
+          "funds_count": 2,
+          "signal": "unchanged",
+          "market_value_yi": 3.38
+        },
+        {
+          "code": "sz300910",
+          "name": "瑞丰新材",
+          "shares": 11599711,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.25
+        },
+        {
+          "code": "sz002294",
+          "name": "信立泰",
+          "shares": 10504200,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.22
+        },
+        {
+          "code": "sz301333",
+          "name": "诺思格",
+          "shares": 4698790,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.13
+        },
+        {
+          "code": "sh603195",
+          "name": "公牛集团",
+          "shares": 7879000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 3.05
+        },
+        {
+          "code": "sz002568",
+          "name": "百润股份",
+          "shares": 14818700,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.89
+        },
+        {
+          "code": "sz300257",
+          "name": "开山股份",
+          "shares": 16160081,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.81
+        },
+        {
+          "code": "sz000922",
+          "name": "佳电股份",
+          "shares": 23253835,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.77
+        },
+        {
+          "code": "sz300207",
+          "name": "欣旺达",
+          "shares": 12526900,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.76
+        },
+        {
+          "code": "sz001288",
+          "name": "运机集团",
+          "shares": 8827866,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.76
+        },
+        {
+          "code": "sz300677",
+          "name": "英科医疗",
+          "shares": 5230987,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.67
+        },
+        {
+          "code": "sz300001",
+          "name": "特锐德",
+          "shares": 7651500,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.64
+        },
+        {
+          "code": "sh603596",
+          "name": "伯特利",
+          "shares": 9145808,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.57
+        },
+        {
+          "code": "sh601636",
+          "name": "旗滨集团",
+          "shares": 47517919,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.56
+        },
+        {
+          "code": "sz002153",
+          "name": "石基信息",
+          "shares": 34132978,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.52
+        },
+        {
+          "code": "sz000028",
+          "name": "国药一致",
+          "shares": 12827225,
+          "funds_count": 2,
+          "signal": "unchanged",
+          "market_value_yi": 2.52
+        },
+        {
+          "code": "sh688385",
+          "name": "复旦微电",
+          "shares": 4251149,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.39
+        },
+        {
+          "code": "sh600968",
+          "name": "海油发展",
+          "shares": 56194900,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.2
+        },
+        {
+          "code": "sz300687",
+          "name": "赛意信息",
+          "shares": 7213003,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.05
+        },
+        {
+          "code": "sz300470",
+          "name": "中密控股",
+          "shares": 7400099,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 2.01
+        },
+        {
+          "code": "sh688083",
+          "name": "中望软件",
+          "shares": 3971232,
+          "funds_count": 2,
+          "signal": "unchanged",
+          "market_value_yi": 1.99
+        },
+        {
+          "code": "sh601702",
+          "name": "华峰铝业",
+          "shares": 12111147,
+          "funds_count": 2,
+          "signal": "unchanged",
+          "market_value_yi": 1.8
+        },
+        {
+          "code": "sh601117",
+          "name": "中国化学",
+          "shares": 24907795,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.79
+        },
+        {
+          "code": "sh600710",
+          "name": "苏美达",
+          "shares": 15730001,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.77
+        },
+        {
+          "code": "sh600862",
+          "name": "中航高科",
+          "shares": 9582021,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.71
+        },
+        {
+          "code": "sh600435",
+          "name": "北方导航",
+          "shares": 14888700,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.66
+        },
+        {
+          "code": "sh688568",
+          "name": "中科星图",
+          "shares": 5507843,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.61
+        },
+        {
+          "code": "sz002096",
+          "name": "易普力",
+          "shares": 17490000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.59
+        },
+        {
+          "code": "sz200028",
+          "name": "一致B",
+          "shares": 12827225,
+          "funds_count": 2,
+          "signal": "unchanged",
+          "market_value_yi": 1.54
+        },
+        {
+          "code": "sh600623",
+          "name": "华谊集团",
+          "shares": 17365800,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.47
+        },
+        {
+          "code": "sh601098",
+          "name": "中南传媒",
+          "shares": 13440000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.38
+        },
+        {
+          "code": "sh600258",
+          "name": "首旅酒店",
+          "shares": 12364140,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.36
+        },
+        {
+          "code": "sh600861",
+          "name": "北京人力",
+          "shares": 10359711,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.33
+        },
+        {
+          "code": "sh600597",
+          "name": "光明乳业",
+          "shares": 18450000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.28
+        },
+        {
+          "code": "sz000069",
+          "name": "华侨城A",
+          "shares": 60510073,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.19
+        },
+        {
+          "code": "sz301489",
+          "name": "思泉新材",
+          "shares": 1088580,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.18
+        },
+        {
+          "code": "sz301257",
+          "name": "普蕊斯",
+          "shares": 2668400,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.14
+        },
+        {
+          "code": "sz301155",
+          "name": "海力风电",
+          "shares": 2526200,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.13
+        },
+        {
+          "code": "sh688543",
+          "name": "国科军工",
+          "shares": 2660316,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.12
+        },
+        {
+          "code": "sh600479",
+          "name": "千金药业",
+          "shares": 8880060,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.1
+        },
+        {
+          "code": "sh688563",
+          "name": "航材股份",
+          "shares": 2087201,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.05
+        },
+        {
+          "code": "sh603290",
+          "name": "斯达半导",
+          "shares": 1264879,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.03
+        },
+        {
+          "code": "sz000726",
+          "name": "鲁泰A",
+          "shares": 16800051,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 1.0
+        },
+        {
+          "code": "sz000526",
+          "name": "学大教育",
+          "shares": 2752637,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.99
+        },
+        {
+          "code": "sz002746",
+          "name": "仙坛股份",
+          "shares": 15990000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.99
+        },
+        {
+          "code": "sh603806",
+          "name": "福斯特",
+          "shares": 6990967,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.97
+        },
+        {
+          "code": "sz002452",
+          "name": "长高电气",
+          "shares": 8000000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.91
+        },
+        {
+          "code": "sz000089",
+          "name": "深圳机场",
+          "shares": 13509268,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.9
+        },
+        {
+          "code": "sh600754",
+          "name": "锦江酒店",
+          "shares": 4900200,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.88
+        },
+        {
+          "code": "sh603530",
+          "name": "神马电力",
+          "shares": 2134762,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.88
+        },
+        {
+          "code": "sh688586",
+          "name": "江航装备",
+          "shares": 7910518,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.86
+        },
+        {
+          "code": "sh600559",
+          "name": "老白干酒",
+          "shares": 7009887,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.77
+        },
+        {
+          "code": "sz200726",
+          "name": "鲁泰B",
+          "shares": 16800051,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.74
+        },
+        {
+          "code": "sz000869",
+          "name": "张裕A",
+          "shares": 3425055,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.58
+        },
+        {
+          "code": "sh688125",
+          "name": "安达智能",
+          "shares": 500000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.57
+        },
+        {
+          "code": "sh603199",
+          "name": "九华旅游",
+          "shares": 1756500,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.56
+        },
+        {
+          "code": "sh600004",
+          "name": "白云机场",
+          "shares": 6963233,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.54
+        },
+        {
+          "code": "sh688786",
+          "name": "悦安新材",
+          "shares": 2071238,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.54
+        },
+        {
+          "code": "sz002507",
+          "name": "涪陵榨菜",
+          "shares": 4614891,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.52
+        },
+        {
+          "code": "sz300055",
+          "name": "万邦达",
+          "shares": 9122912,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.52
+        },
+        {
+          "code": "sh600558",
+          "name": "大西洋",
+          "shares": 10994978,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.52
+        },
+        {
+          "code": "sh601033",
+          "name": "永兴股份",
+          "shares": 3694964,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.52
+        },
+        {
+          "code": "sz002301",
+          "name": "齐心集团",
+          "shares": 6000000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.51
+        },
+        {
+          "code": "sz300783",
+          "name": "三只松鼠",
+          "shares": 2879100,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.48
+        },
+        {
+          "code": "sz002950",
+          "name": "奥美医疗",
+          "shares": 5345350,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.46
+        },
+        {
+          "code": "sz300858",
+          "name": "科拓生物",
+          "shares": 2291825,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.35
+        },
+        {
+          "code": "sz300258",
+          "name": "精锻科技",
+          "shares": 3668600,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.33
+        },
+        {
+          "code": "sz300729",
+          "name": "乐歌股份",
+          "shares": 2778728,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.31
+        },
+        {
+          "code": "sz200869",
+          "name": "张裕B",
+          "shares": 3425055,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.27
+        },
+        {
+          "code": "sh605166",
+          "name": "聚合顺",
+          "shares": 2847100,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.24
+        },
+        {
+          "code": "sz300837",
+          "name": "浙矿股份",
+          "shares": 842700,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.19
+        },
+        {
+          "code": "sz301175",
+          "name": "中科环保",
+          "shares": 2845000,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.16
+        },
+        {
+          "code": "sh900909",
+          "name": "华谊B股",
+          "shares": 17365800,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.09
+        },
+        {
+          "code": "sh900934",
+          "name": "锦江B股",
+          "shares": 4900200,
+          "funds_count": 1,
+          "signal": "unchanged",
+          "market_value_yi": 0.07
+        }
+      ]
+    },
+    "exited": [
+      {
+        "code": "sh600176",
+        "name": "中国巨石",
+        "market_value_yi": 75.24,
+        "funds_count": 4
+      },
+      {
+        "code": "sh600183",
+        "name": "生益科技",
+        "market_value_yi": 16.55,
+        "funds_count": 1
+      },
+      {
+        "code": "sh600690",
+        "name": "海尔智家",
+        "market_value_yi": 12.27,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300223",
+        "name": "君正股份",
+        "market_value_yi": 12.24,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688548",
+        "name": "广钢气体",
+        "market_value_yi": 9.79,
+        "funds_count": 2
+      },
+      {
+        "code": "sz000988",
+        "name": "华工科技",
+        "market_value_yi": 9.16,
+        "funds_count": 1
+      },
+      {
+        "code": "sh600019",
+        "name": "宝钢股份",
+        "market_value_yi": 8.96,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688187",
+        "name": "时代电气",
+        "market_value_yi": 8.46,
+        "funds_count": 2
+      },
+      {
+        "code": "sh600522",
+        "name": "中天科技",
+        "market_value_yi": 8.07,
+        "funds_count": 1
+      },
+      {
+        "code": "sz000100",
+        "name": "TCL科技",
+        "market_value_yi": 8.02,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300433",
+        "name": "蓝思科技",
+        "market_value_yi": 7.56,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300285",
+        "name": "国瓷材料",
+        "market_value_yi": 7.02,
+        "funds_count": 1
+      },
+      {
+        "code": "sz000636",
+        "name": "风华高科",
+        "market_value_yi": 6.69,
+        "funds_count": 1
+      },
+      {
+        "code": "sh600452",
+        "name": "涪陵电力",
+        "market_value_yi": 6.53,
+        "funds_count": 1
+      },
+      {
+        "code": "sz000425",
+        "name": "徐工机械",
+        "market_value_yi": 6.13,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300975",
+        "name": "商络电子",
+        "market_value_yi": 5.46,
+        "funds_count": 1
+      },
+      {
+        "code": "sz000893",
+        "name": "亚钾国际",
+        "market_value_yi": 5.42,
+        "funds_count": 1
+      },
+      {
+        "code": "sz301021",
+        "name": "英诺激光",
+        "market_value_yi": 4.4,
+        "funds_count": 2
+      },
+      {
+        "code": "sh603799",
+        "name": "华友钴业",
+        "market_value_yi": 4.08,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300142",
+        "name": "沃森生物",
+        "market_value_yi": 3.94,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688213",
+        "name": "思特威",
+        "market_value_yi": 3.66,
+        "funds_count": 1
+      },
+      {
+        "code": "sh600362",
+        "name": "江西铜业",
+        "market_value_yi": 3.2,
+        "funds_count": 1
+      },
+      {
+        "code": "sh603477",
+        "name": "巨星农牧",
+        "market_value_yi": 3.08,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002129",
+        "name": "TCL中环",
+        "market_value_yi": 2.7,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688484",
+        "name": "南芯科技",
+        "market_value_yi": 2.61,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300413",
+        "name": "芒果超媒",
+        "market_value_yi": 2.56,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002738",
+        "name": "中矿资源",
+        "market_value_yi": 2.47,
+        "funds_count": 1
+      },
+      {
+        "code": "sh603612",
+        "name": "索通发展",
+        "market_value_yi": 2.33,
+        "funds_count": 2
+      },
+      {
+        "code": "sz300122",
+        "name": "智飞生物",
+        "market_value_yi": 2.22,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300181",
+        "name": "佐力药业",
+        "market_value_yi": 2.21,
+        "funds_count": 1
+      },
+      {
+        "code": "sh601155",
+        "name": "新城控股",
+        "market_value_yi": 2.09,
+        "funds_count": 1
+      },
+      {
+        "code": "sh601319",
+        "name": "中国人保",
+        "market_value_yi": 2.04,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002624",
+        "name": "完美世界",
+        "market_value_yi": 1.94,
+        "funds_count": 1
+      },
+      {
+        "code": "sh600600",
+        "name": "青岛啤酒",
+        "market_value_yi": 1.9,
+        "funds_count": 1
+      },
+      {
+        "code": "sz200039",
+        "name": "中集B",
+        "market_value_yi": 1.86,
+        "funds_count": 1
+      },
+      {
+        "code": "sz301536",
+        "name": "星宸科技",
+        "market_value_yi": 1.74,
+        "funds_count": 1
+      },
+      {
+        "code": "sh600312",
+        "name": "平高电气",
+        "market_value_yi": 1.7,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688432",
+        "name": "有研硅",
+        "market_value_yi": 1.69,
+        "funds_count": 1
+      },
+      {
+        "code": "sz000039",
+        "name": "中集集团",
+        "market_value_yi": 1.56,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300327",
+        "name": "中颖电子",
+        "market_value_yi": 1.52,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688486",
+        "name": "龙迅股份",
+        "market_value_yi": 1.49,
+        "funds_count": 1
+      },
+      {
+        "code": "sh603737",
+        "name": "三棵树",
+        "market_value_yi": 1.45,
+        "funds_count": 1
+      },
+      {
+        "code": "sh601678",
+        "name": "滨化股份",
+        "market_value_yi": 1.41,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688559",
+        "name": "海目星",
+        "market_value_yi": 1.41,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688001",
+        "name": "华兴源创",
+        "market_value_yi": 1.3,
+        "funds_count": 1
+      },
+      {
+        "code": "sh603950",
+        "name": "长源东谷",
+        "market_value_yi": 1.3,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688795",
+        "name": "摩尔线程",
+        "market_value_yi": 1.15,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300821",
+        "name": "东岳硅材",
+        "market_value_yi": 1.14,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002815",
+        "name": "崇达技术",
+        "market_value_yi": 1.08,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688783",
+        "name": "西安奕材",
+        "market_value_yi": 1.08,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300850",
+        "name": "新强联",
+        "market_value_yi": 0.97,
+        "funds_count": 2
+      },
+      {
+        "code": "sh601101",
+        "name": "昊华能源",
+        "market_value_yi": 0.95,
+        "funds_count": 1
+      },
+      {
+        "code": "sz003006",
+        "name": "百亚股份",
+        "market_value_yi": 0.86,
+        "funds_count": 1
+      },
+      {
+        "code": "sz000582",
+        "name": "北部湾港",
+        "market_value_yi": 0.85,
+        "funds_count": 1
+      },
+      {
+        "code": "sz301160",
+        "name": "翔楼新材",
+        "market_value_yi": 0.84,
+        "funds_count": 1
+      },
+      {
+        "code": "sh600363",
+        "name": "ST联光",
+        "market_value_yi": 0.84,
+        "funds_count": 1
+      },
+      {
+        "code": "sh603039",
+        "name": "泛微网络",
+        "market_value_yi": 0.83,
+        "funds_count": 1
+      },
+      {
+        "code": "sh601139",
+        "name": "深圳燃气",
+        "market_value_yi": 0.83,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688352",
+        "name": "颀中科技",
+        "market_value_yi": 0.8,
+        "funds_count": 1
+      },
+      {
+        "code": "sh600605",
+        "name": "汇通能源",
+        "market_value_yi": 0.8,
+        "funds_count": 1
+      },
+      {
+        "code": "sz000949",
+        "name": "新乡化纤",
+        "market_value_yi": 0.78,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002478",
+        "name": "常宝股份",
+        "market_value_yi": 0.76,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002100",
+        "name": "天康生物",
+        "market_value_yi": 0.74,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688170",
+        "name": "德龙激光",
+        "market_value_yi": 0.73,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002402",
+        "name": "和而泰",
+        "market_value_yi": 0.68,
+        "funds_count": 1
+      },
+      {
+        "code": "bj920982",
+        "name": "锦波生物",
+        "market_value_yi": 0.67,
+        "funds_count": 1
+      },
+      {
+        "code": "sh603132",
+        "name": "金徽股份",
+        "market_value_yi": 0.66,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300590",
+        "name": "移为通信",
+        "market_value_yi": 0.64,
+        "funds_count": 1
+      },
+      {
+        "code": "sz301563",
+        "name": "云汉芯城",
+        "market_value_yi": 0.63,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002276",
+        "name": "万马股份",
+        "market_value_yi": 0.61,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688356",
+        "name": "键凯科技",
+        "market_value_yi": 0.51,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300788",
+        "name": "中信出版",
+        "market_value_yi": 0.49,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688311",
+        "name": "盟升电子",
+        "market_value_yi": 0.47,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002062",
+        "name": "宏润建设",
+        "market_value_yi": 0.46,
+        "funds_count": 1
+      },
+      {
+        "code": "sh688269",
+        "name": "凯立新材",
+        "market_value_yi": 0.42,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300926",
+        "name": "博俊科技",
+        "market_value_yi": 0.38,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300680",
+        "name": "隆盛科技",
+        "market_value_yi": 0.37,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300895",
+        "name": "铜牛信息",
+        "market_value_yi": 0.29,
+        "funds_count": 1
+      },
+      {
+        "code": "sh605555",
+        "name": "德昌股份",
+        "market_value_yi": 0.25,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300833",
+        "name": "浩洋股份",
+        "market_value_yi": 0.23,
+        "funds_count": 1
+      },
+      {
+        "code": "sz300335",
+        "name": "迪森股份",
+        "market_value_yi": 0.15,
+        "funds_count": 1
+      },
+      {
+        "code": "sz002457",
+        "name": "青龙管业",
+        "market_value_yi": 0.13,
+        "funds_count": 1
+      }
+    ],
+    "overlap": [
+      {
+        "code": "sz002262",
+        "name": "恩华药业",
+        "shares": 50540351,
+        "funds_count": 2,
+        "signal": "increase",
+        "market_value_yi": 11.49
+      },
+      {
+        "code": "sh688506",
+        "name": "百利天恒",
+        "shares": 2553719,
+        "funds_count": 1,
+        "signal": "new",
+        "market_value_yi": 6.18
+      },
+      {
+        "code": "sz002422",
+        "name": "科伦药业",
+        "shares": 12714288,
+        "funds_count": 1,
+        "signal": "new",
+        "market_value_yi": 5.19
+      },
+      {
+        "code": "sz000963",
+        "name": "华东医药",
+        "shares": 9154328,
+        "funds_count": 1,
+        "signal": "decrease",
+        "market_value_yi": 2.53
+      }
+    ],
+    "coverage": "full_combination_enum",
+    "coverage_note": "按社保组合号枚举有效组合、按季度分页拉全",
+    "staleness_days": 62
+  },
+  "stocks": [
+    {
+      "code": "sh600276",
+      "name": "恒瑞医药",
+      "quote": {
+        "code": "sh600276",
+        "name": "恒瑞医药",
+        "price": 48.18,
+        "prev_close": 49.0,
+        "change_pct": -1.67,
+        "timestamp": "20261201155000",
+        "anchor": 47,
+        "deviation": 2.51,
+        "status": "合理",
+        "pe": 36,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sh600276",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "临时公告",
+            "url": "https://www.hengrui.com/investor/provisionalNotice.html",
+            "snippet": "#### 临时公告 ##### H股 加载中... 翌日披露報表 翌日披露報表 翌日披露報表 翌日披露報表 翌日披露報表 翌日披露報表 翌日披露報表 翌日披露報表 翌日披露報表 翌日披露報表 翌日披露報表 翌日披露報表 海外監管公告 - 關於藥品上市許可申請獲EMA受理的提示性公告 翌日披露報表 翌日披露報表 聯席公司秘書辭任 翌日披露報表 翌日披露報表 翌日披露報表 翌日披露報表 翌日披露報表…",
+            "published_at": null,
+            "domain": "www.hengrui.com"
+          },
+          {
+            "title": "恒瑞医药：2026年员工持股计划完成过户，1208.6万股占总股本0.18%",
+            "url": "https://static.weeklyonstock.com/26/1201/AKX26120101371442735.html",
+            "snippet": "恒瑞医药（600276）公告，公司2026年A股员工持股计划所涉1,208.6万股A股股票已于2026年11月27日由公司回购专用证券账户非交易过户至该员工持股计划 ...",
+            "published_at": "2026-11-27",
+            "domain": "static.weeklyonstock.com"
+          },
+          {
+            "title": "恒瑞医药(01276)公告及通告- [海外监管公告-其他]海外监管公告- 关于2026年A股员工持股计画非交易过户完成的公告",
+            "url": "https://finance.sina.cn/2026-11-30/detail-inkapira7921865.d.html?oid=WA%200859%203970%200884%20Rincian%20Pembangunan%20Rumah%20Kayu%20Minimalis%204x6%20Berpengalaman%20%20Solo&vt=4",
+            "snippet": "【恒瑞医药：2026年A股员工持股计划完成非交易过户】 恒瑞医药公告称，公司2026年A股员工持股计划已完成非交易过户。2026年11月27日，公司回购专用 ...",
+            "published_at": "2026-11-27",
+            "domain": "finance.sina.cn"
+          }
+        ],
+        "query": "恒瑞医药 600276 最新消息 公告 业绩 2026年12月"
+      },
+      "state": {
+        "code": "sh600276",
+        "name": "恒瑞医药",
+        "price": 48.18,
+        "prev_close": 49.0,
+        "change_pct": -1.67,
+        "anchor_price": 47,
+        "anchor_deviation_pct": 2.51,
+        "anchor_status": "合理",
+        "pe": 36,
+        "news_titles": [
+          "临时公告",
+          "恒瑞医药：2026年员工持股计划完成过户，1208.6万股占总股本0.18%",
+          "恒瑞医药(01276)公告及通告- [海外监管公告-其他]海外监管公告- 关于2026年A股员工持股计画非交易过户完成的公告"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261201155000",
+        "social_fund": {
+          "held": false,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 0,
+          "total_shares": 0,
+          "change_shares": 0,
+          "latest_change": "none",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": []
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.09928123494212371,
+          "margin": 0.09928123494212371,
+          "probabilities": {
+            "yes": 0.45035938252893815,
+            "no": 0.5496406174710619
+          },
+          "yes_prob": 0.45035938252893815,
+          "no_prob": 0.5496406174710619,
+          "question": "恒瑞医药（sh600276）当前价 48.18 元，锚价 47 元，偏离锚价 2.51%（合理），今日涨跌 -1.67%。最新公开消息：临时公告；恒瑞医药：2026年员工持股计划完成过户，1208.6万股占总股本0.18%；恒瑞医药(01276)公告及通告- [海外监管公告-其他]海外监管公告- 关于2026年A股员工持股计画非交易过户完成的公告。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 2.47,
+          "at_s": 0.3,
+          "mode": "real"
+        },
+        "add": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.1820305536553921,
+          "margin": 0.1820305536553921,
+          "probabilities": {
+            "yes": 0.4089847231723039,
+            "no": 0.5910152768276961
+          },
+          "yes_prob": 0.4089847231723039,
+          "no_prob": 0.5910152768276961,
+          "question": "恒瑞医药（sh600276）当前价 48.18 元，锚价 47 元，偏离锚价 2.51%（合理），今日涨跌 -1.67%。最新公开消息：临时公告；恒瑞医药：2026年员工持股计划完成过户，1208.6万股占总股本0.18%；恒瑞医药(01276)公告及通告- [海外监管公告-其他]海外监管公告- 关于2026年A股员工持股计画非交易过户完成的公告。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 10.78,
+          "at_s": 12.31,
+          "mode": "real"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.2435411943218906,
+          "margin": 0.2435411943218906,
+          "probabilities": {
+            "yes": 0.37822940283905465,
+            "no": 0.6217705971609453
+          },
+          "yes_prob": 0.37822940283905465,
+          "no_prob": 0.6217705971609453,
+          "question": "恒瑞医药（sh600276）当前价 48.18 元，锚价 47 元，偏离锚价 2.51%（合理），今日涨跌 -1.67%。最新公开消息：临时公告；恒瑞医药：2026年员工持股计划完成过户，1208.6万股占总股本0.18%；恒瑞医药(01276)公告及通告- [海外监管公告-其他]海外监管公告- 关于2026年A股员工持股计画非交易过户完成的公告。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 12.58,
+          "at_s": 24.32,
+          "mode": "real"
+        }
+      },
+      "action": "HOLD",
+      "action_reason": "股价接近锚价（偏离 2.5%）；JEV 三问均为 no（最大 margin 0.24），未支持建仓/加仓/减仓",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": false,
+        "funds_count": 0,
+        "total_shares": 0,
+        "total_mv_yi": 0.0,
+        "change_shares": 0,
+        "latest_change": "none",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": false
+    },
+    {
+      "code": "sz000963",
+      "name": "华东医药",
+      "quote": {
+        "code": "sz000963",
+        "name": "华东医药",
+        "price": 24.11,
+        "prev_close": 24.28,
+        "change_pct": -0.7,
+        "timestamp": "20261201154930",
+        "anchor": 27,
+        "deviation": -10.7,
+        "status": "买入区间",
+        "pe": 14.77,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sz000963",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "华东医药(000963)公司公告",
+            "url": "https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/000963.phtml",
+            "snippet": "2026-12-01 华东医药：关于全资子公司获得美国FDA新药临床试验批准通知的公告 2026-11-26 华东医药：关于控股股东部分股份质押的公告 2026-11-19 华东医药：关于全资子 ...",
+            "published_at": "2026-12-01",
+            "domain": "money.finance.sina.com.cn"
+          },
+          {
+            "title": "华东医药(000963):全资子公司获得美国FDA新药临床试验批准通知",
+            "url": "https://www.cfi.net.cn/p20261130001808.html",
+            "snippet": "原标题:华东医药:关于全资子公司获得美国FDA新药临床试验批准通知的公告. 证券代码：000963 证券简称：华东医药 公告编号：2026-066",
+            "published_at": null,
+            "domain": "www.cfi.net.cn"
+          },
+          {
+            "title": "华东医药股票_数据 - 东方财富网",
+            "url": "https://data.eastmoney.com/stockdata/000963.html",
+            "snippet": "2026年11月16日发布《华东医药:关于全资子公司产品及合作产品纳入国家医保目录及商保创新药目录的公告》 · 截止2026年11月20日质押总比例8.26%，质押总股数1.45亿股，质押总 ...",
+            "published_at": "2026-11-16",
+            "domain": "data.eastmoney.com"
+          }
+        ],
+        "query": "华东医药 000963 最新消息 公告 业绩 2026年12月"
+      },
+      "state": {
+        "code": "sz000963",
+        "name": "华东医药",
+        "price": 24.11,
+        "prev_close": 24.28,
+        "change_pct": -0.7,
+        "anchor_price": 27,
+        "anchor_deviation_pct": -10.7,
+        "anchor_status": "买入区间",
+        "pe": 14.77,
+        "news_titles": [
+          "华东医药(000963)公司公告",
+          "华东医药(000963):全资子公司获得美国FDA新药临床试验批准通知",
+          "华东医药股票_数据 - 东方财富网"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261201154930",
+        "social_fund": {
+          "held": true,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 1,
+          "total_shares": 9154328,
+          "change_shares": -1265000,
+          "latest_change": "decrease",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": [
+            {
+              "fund_name": "全国社保基金一一零组合",
+              "shares": 9154328,
+              "change_type": "decrease"
+            }
+          ]
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "yes",
+          "confidence": 0.14066267428031498,
+          "margin": 0.14066267428031498,
+          "probabilities": {
+            "yes": 0.5703313371401575,
+            "no": 0.42966866285984257
+          },
+          "yes_prob": 0.5703313371401575,
+          "no_prob": 0.42966866285984257,
+          "question": "华东医药（sz000963）当前价 24.11 元，锚价 27 元，偏离锚价 -10.7%（买入区间），今日涨跌 -0.7%。最新公开消息：华东医药(000963)公司公告；华东医药(000963):全资子公司获得美国FDA新药临床试验批准通知；华东医药股票_数据 - 东方财富网。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 9,154,328 股（-1,265,000），最新变动：减持，报告期 2026-09-30。组合明细：全国社保基金一一零组合 9,154,328 股（减持）。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 11.25,
+          "at_s": 36.32,
+          "mode": "real"
+        },
+        "add": {
+          "ok": true,
+          "answer": "yes",
+          "confidence": 0.07942221338000266,
+          "margin": 0.07942221338000266,
+          "probabilities": {
+            "yes": 0.5397111066900013,
+            "no": 0.4602888933099986
+          },
+          "yes_prob": 0.5397111066900013,
+          "no_prob": 0.4602888933099986,
+          "question": "华东医药（sz000963）当前价 24.11 元，锚价 27 元，偏离锚价 -10.7%（买入区间），今日涨跌 -0.7%。最新公开消息：华东医药(000963)公司公告；华东医药(000963):全资子公司获得美国FDA新药临床试验批准通知；华东医药股票_数据 - 东方财富网。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 9,154,328 股（-1,265,000），最新变动：减持，报告期 2026-09-30。组合明细：全国社保基金一一零组合 9,154,328 股（减持）。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 12.06,
+          "at_s": 48.33,
+          "mode": "real"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "yes",
+          "confidence": 0.19474605586209703,
+          "margin": 0.19474605586209703,
+          "probabilities": {
+            "yes": 0.5973730279310485,
+            "no": 0.4026269720689515
+          },
+          "yes_prob": 0.5973730279310485,
+          "no_prob": 0.4026269720689515,
+          "question": "华东医药（sz000963）当前价 24.11 元，锚价 27 元，偏离锚价 -10.7%（买入区间），今日涨跌 -0.7%。最新公开消息：华东医药(000963)公司公告；华东医药(000963):全资子公司获得美国FDA新药临床试验批准通知；华东医药股票_数据 - 东方财富网。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 9,154,328 股（-1,265,000），最新变动：减持，报告期 2026-09-30。组合明细：全国社保基金一一零组合 9,154,328 股（减持）。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 11.98,
+          "at_s": 60.33,
+          "mode": "real"
+        }
+      },
+      "action": "CONSIDER_ENTRY",
+      "action_reason": "股价低于锚价 10.7%，处于买入区间；分歧：JEV 倾向减仓，本动作仅由价格分档触发，需人工确认；JEV 出现 yes 但 margin 仅 0.19，低于阈值 0.20，不作为触发依据",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": true,
+        "funds_count": 1,
+        "total_shares": 9154328,
+        "total_mv_yi": 2.53,
+        "change_shares": -1265000,
+        "latest_change": "decrease",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [
+          {
+            "fund_name": "全国社保基金一一零组合",
+            "shares": 9154328,
+            "change_shares": -1265000,
+            "change_type": "decrease",
+            "rank": 8,
+            "market_value_yi": 2.53
+          }
+        ],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 1,
+            "total_shares": 9154328,
+            "change_shares": -1265000
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 1,
+            "total_shares": 10419328,
+            "change_shares": 10419328
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 1,
+            "total_shares": 17589744,
+            "change_shares": 600000
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 1,
+            "total_shares": 16989744,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 1,
+            "total_shares": 16989744,
+            "change_shares": -600000
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 1,
+            "total_shares": 17589744,
+            "change_shares": 5508620
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 1,
+            "total_shares": 12081124,
+            "change_shares": 12081124
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 1,
+            "total_shares": 10983604,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": true
+    },
+    {
+      "code": "sz002262",
+      "name": "恩华药业",
+      "quote": {
+        "code": "sz002262",
+        "name": "恩华药业",
+        "price": 22.93,
+        "prev_close": 23.1,
+        "change_pct": -0.74,
+        "timestamp": "20261201155000",
+        "anchor": 21,
+        "deviation": 9.19,
+        "status": "偏高",
+        "pe": 20.9,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sz002262",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "恩华药业(002262)_公司公告",
+            "url": "http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=002262&id=12499295",
+            "snippet": "第二节 公司简介和主要财务指标 ...... 第八节 财务报告 ...... 徐州恩华统一医药连锁销售有限公司，本公司控股子公司恩华赛德指 中健永泰国际医药研究院（北京）有限公司，本公司合营公司南医恩华 指 南京医药徐州恩华有限公司，本公司联营公司GOOD MOOD HOLDINGS LIMITED指本公司联营公司铜山分公司 指 江苏恩华药业股份有限公司铜山分公司贾汪分公司指江苏恩华药业股份有限公…",
+            "published_at": null,
+            "domain": "vip.stock.finance.sina.com.cn"
+          },
+          {
+            "title": "恩华药业(002262)_最新价格_行情_走势图 - 东方财富",
+            "url": "https://quote.eastmoney.com/sz002262.html?jump_to_web=true",
+            "snippet": "公告：2026年11月24日发布《恩华药业:关于变更公司财务总监(财务负责人)的公告》 ... 医药行业2026年三季报总结：业绩持续分化，关注低预期标的, 11-23. 华鑫证券, 增 ...",
+            "published_at": "2026-11-24",
+            "domain": "quote.eastmoney.com"
+          },
+          {
+            "title": "恩华药业(002262)股票最新价格行情,实时走势图,股价分析预测",
+            "url": "https://cn.investing.com/equities/nhwa-pharma-a",
+            "snippet": "截至2026年11月28日，恩华药业(002262)的交易价格报22.94，前一交易日收于22.12，日内波动范围介于22.02至23.09之间，52周波动范围介于17.96至25.70之间。",
+            "published_at": "2026-11-28",
+            "domain": "cn.investing.com"
+          }
+        ],
+        "query": "恩华药业 002262 最新消息 公告 业绩 2026年12月"
+      },
+      "state": {
+        "code": "sz002262",
+        "name": "恩华药业",
+        "price": 22.93,
+        "prev_close": 23.1,
+        "change_pct": -0.74,
+        "anchor_price": 21,
+        "anchor_deviation_pct": 9.19,
+        "anchor_status": "偏高",
+        "pe": 20.9,
+        "news_titles": [
+          "恩华药业(002262)_公司公告",
+          "恩华药业(002262)_最新价格_行情_走势图 - 东方财富",
+          "恩华药业(002262)股票最新价格行情,实时走势图,股价分析预测"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261201155000",
+        "social_fund": {
+          "held": true,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 2,
+          "total_shares": 50540351,
+          "change_shares": 6810108,
+          "latest_change": "increase",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": [
+            {
+              "fund_name": "全国社保基金一一三组合",
+              "shares": 34130318,
+              "change_type": "increase"
+            },
+            {
+              "fund_name": "全国社保基金四一三组合",
+              "shares": 16410033,
+              "change_type": "increase"
+            }
+          ]
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.024653206722571763,
+          "margin": 0.024653206722571763,
+          "probabilities": {
+            "yes": 0.48767339663871423,
+            "no": 0.5123266033612859
+          },
+          "yes_prob": 0.48767339663871423,
+          "no_prob": 0.5123266033612859,
+          "question": "恩华药业（sz002262）当前价 22.93 元，锚价 21 元，偏离锚价 9.19%（偏高），今日涨跌 -0.74%。最新公开消息：恩华药业(002262)_公司公告；恩华药业(002262)_最新价格_行情_走势图 - 东方财富；恩华药业(002262)股票最新价格行情,实时走势图,股价分析预测。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 2 家组合进入十大流通股东，合计 50,540,351 股（+6,810,108），最新变动：增持，报告期 2026-09-30。组合明细：全国社保基金一一三组合 34,130,318 股（增持）、全国社保基金四一三组合 16,410,033 股（增持）。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 11.64,
+          "at_s": 72.34,
+          "mode": "real"
+        },
+        "add": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.011474105793690459,
+          "margin": 0.011474105793690459,
+          "probabilities": {
+            "yes": 0.49426294710315477,
+            "no": 0.5057370528968451
+          },
+          "yes_prob": 0.49426294710315477,
+          "no_prob": 0.5057370528968451,
+          "question": "恩华药业（sz002262）当前价 22.93 元，锚价 21 元，偏离锚价 9.19%（偏高），今日涨跌 -0.74%。最新公开消息：恩华药业(002262)_公司公告；恩华药业(002262)_最新价格_行情_走势图 - 东方财富；恩华药业(002262)股票最新价格行情,实时走势图,股价分析预测。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 2 家组合进入十大流通股东，合计 50,540,351 股（+6,810,108），最新变动：增持，报告期 2026-09-30。组合明细：全国社保基金一一三组合 34,130,318 股（增持）、全国社保基金四一三组合 16,410,033 股（增持）。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 12.04,
+          "at_s": 84.34,
+          "mode": "real"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.1262754549288867,
+          "margin": 0.1262754549288867,
+          "probabilities": {
+            "yes": 0.43686227253555665,
+            "no": 0.5631377274644433
+          },
+          "yes_prob": 0.43686227253555665,
+          "no_prob": 0.5631377274644433,
+          "question": "恩华药业（sz002262）当前价 22.93 元，锚价 21 元，偏离锚价 9.19%（偏高），今日涨跌 -0.74%。最新公开消息：恩华药业(002262)_公司公告；恩华药业(002262)_最新价格_行情_走势图 - 东方财富；恩华药业(002262)股票最新价格行情,实时走势图,股价分析预测。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 2 家组合进入十大流通股东，合计 50,540,351 股（+6,810,108），最新变动：增持，报告期 2026-09-30。组合明细：全国社保基金一一三组合 34,130,318 股（增持）、全国社保基金四一三组合 16,410,033 股（增持）。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 11.99,
+          "at_s": 96.34,
+          "mode": "real"
+        }
+      },
+      "action": "HOLD",
+      "action_reason": "股价高于锚价 9.2%，偏高但未到减仓区间；JEV 三问均为 no（最大 margin 0.13），未支持建仓/加仓/减仓",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": true,
+        "funds_count": 2,
+        "total_shares": 50540351,
+        "total_mv_yi": 11.49,
+        "change_shares": 6810108,
+        "latest_change": "increase",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [
+          {
+            "fund_name": "全国社保基金一一三组合",
+            "shares": 34130318,
+            "change_shares": 6600108,
+            "change_type": "increase",
+            "rank": 2,
+            "market_value_yi": 7.76
+          },
+          {
+            "fund_name": "全国社保基金四一三组合",
+            "shares": 16410033,
+            "change_shares": 210000,
+            "change_type": "increase",
+            "rank": 5,
+            "market_value_yi": 3.73
+          }
+        ],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 2,
+            "total_shares": 50540351,
+            "change_shares": 6810108
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 2,
+            "total_shares": 43730243,
+            "change_shares": 7249908
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 3,
+            "total_shares": 49408626,
+            "change_shares": 10571804
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 3,
+            "total_shares": 38836822,
+            "change_shares": 17006562
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 2,
+            "total_shares": 21830260,
+            "change_shares": 21830260
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 1,
+            "total_shares": 8551940,
+            "change_shares": 8551940
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": false
+    },
+    {
+      "code": "sz002422",
+      "name": "科伦药业",
+      "quote": {
+        "code": "sz002422",
+        "name": "科伦药业",
+        "price": 44.5,
+        "prev_close": 44.92,
+        "change_pct": -0.93,
+        "timestamp": "20261201154945",
+        "anchor": 42,
+        "deviation": 5.95,
+        "status": "偏高",
+        "pe": 15,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sz002422",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "科伦药业45.05(2.04%)_公司公告",
+            "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002422.phtml?ftype=ndbgzy",
+            "snippet": "业(002422)行情中心,为您提供科伦药业(002422)公司公告信息数据查询. … 业绩报表 业绩预告 … 0.90 +2.04% 45.05 涨停：48.57 … 总市值： 716.65亿 … 收： 44.15 流通市值： ...",
+            "published_at": null,
+            "domain": "vip.stock.finance.sina.com.cn"
+          },
+          {
+            "title": "科伦药业(002422)分红配股",
+            "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vISSUE_ShareBonus/stockid/002422.phtml",
+            "snippet": "科伦药业. 深圳 002422. 40.71. -1.50 -3.55%. 2026-11-20 15:49:45. 昨收盘:42.21 今开盘:41.84 最高价:42.42 最低价:40.48.",
+            "published_at": "2026-11-20",
+            "domain": "vip.stock.finance.sina.com.cn"
+          },
+          {
+            "title": "科伦药业(002422)三季度报告",
+            "url": "http://money.finance.sina.com.cn/corp/view/vCB_BulletinSan.php?stockid=002422&type=list&page_type=sjdbg",
+            "snippet": "最新公告 · 年报 · 半年报 · 一季报 · 三季报 · 财务数据 · 财务摘要 · 财务指标 · 资产负债 ... 2026-10-29 科伦药业：2026年三季度报告 2025-10-31 科伦药业：2025年三季度 ...",
+            "published_at": "2026-10-29",
+            "domain": "money.finance.sina.com.cn"
+          }
+        ],
+        "query": "科伦药业 002422 最新消息 公告 业绩 2026年12月"
+      },
+      "state": {
+        "code": "sz002422",
+        "name": "科伦药业",
+        "price": 44.5,
+        "prev_close": 44.92,
+        "change_pct": -0.93,
+        "anchor_price": 42,
+        "anchor_deviation_pct": 5.95,
+        "anchor_status": "偏高",
+        "pe": 15,
+        "news_titles": [
+          "科伦药业45.05(2.04%)_公司公告",
+          "科伦药业(002422)分红配股",
+          "科伦药业(002422)三季度报告"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261201154945",
+        "social_fund": {
+          "held": true,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 1,
+          "total_shares": 12714288,
+          "change_shares": 12714288,
+          "latest_change": "new",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": [
+            {
+              "fund_name": "全国社保基金四零一组合",
+              "shares": 12714288,
+              "change_type": "new"
+            }
+          ]
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.0706827157573311,
+          "margin": 0.0706827157573311,
+          "probabilities": {
+            "yes": 0.4646586421213345,
+            "no": 0.5353413578786655
+          },
+          "yes_prob": 0.4646586421213345,
+          "no_prob": 0.5353413578786655,
+          "question": "科伦药业（sz002422）当前价 44.5 元，锚价 42 元，偏离锚价 5.95%（偏高），今日涨跌 -0.93%。最新公开消息：科伦药业45.05(2.04%)_公司公告；科伦药业(002422)分红配股；科伦药业(002422)三季度报告。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 12,714,288 股（+12,714,288），最新变动：新进，报告期 2026-09-30。组合明细：全国社保基金四零一组合 12,714,288 股（新进）。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 11.74,
+          "at_s": 108.35,
+          "mode": "real"
+        },
+        "add": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.0847570997929794,
+          "margin": 0.0847570997929794,
+          "probabilities": {
+            "yes": 0.45762145010351035,
+            "no": 0.5423785498964897
+          },
+          "yes_prob": 0.45762145010351035,
+          "no_prob": 0.5423785498964897,
+          "question": "科伦药业（sz002422）当前价 44.5 元，锚价 42 元，偏离锚价 5.95%（偏高），今日涨跌 -0.93%。最新公开消息：科伦药业45.05(2.04%)_公司公告；科伦药业(002422)分红配股；科伦药业(002422)三季度报告。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 12,714,288 股（+12,714,288），最新变动：新进，报告期 2026-09-30。组合明细：全国社保基金四零一组合 12,714,288 股（新进）。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 12.33,
+          "at_s": 120.35,
+          "mode": "real"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.26136984074194736,
+          "margin": 0.26136984074194736,
+          "probabilities": {
+            "yes": 0.3693150796290264,
+            "no": 0.6306849203709737
+          },
+          "yes_prob": 0.3693150796290264,
+          "no_prob": 0.6306849203709737,
+          "question": "科伦药业（sz002422）当前价 44.5 元，锚价 42 元，偏离锚价 5.95%（偏高），今日涨跌 -0.93%。最新公开消息：科伦药业45.05(2.04%)_公司公告；科伦药业(002422)分红配股；科伦药业(002422)三季度报告。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 12,714,288 股（+12,714,288），最新变动：新进，报告期 2026-09-30。组合明细：全国社保基金四零一组合 12,714,288 股（新进）。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 11.59,
+          "at_s": 132.36,
+          "mode": "real"
+        }
+      },
+      "action": "HOLD",
+      "action_reason": "股价高于锚价 6.0%，偏高但未到减仓区间；JEV 三问均为 no（最大 margin 0.26），未支持建仓/加仓/减仓",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": true,
+        "funds_count": 1,
+        "total_shares": 12714288,
+        "total_mv_yi": 5.19,
+        "change_shares": 12714288,
+        "latest_change": "new",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [
+          {
+            "fund_name": "全国社保基金四零一组合",
+            "shares": 12714288,
+            "change_shares": 12714288,
+            "change_type": "new",
+            "rank": 10,
+            "market_value_yi": 5.19
+          }
+        ],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 1,
+            "total_shares": 12714288,
+            "change_shares": 12714288
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 1,
+            "total_shares": 13944473,
+            "change_shares": 13944473
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": false
+    },
+    {
+      "code": "sh603259",
+      "name": "药明康德",
+      "quote": {
+        "code": "sh603259",
+        "name": "药明康德",
+        "price": 150.99,
+        "prev_close": 153.5,
+        "change_pct": -1.64,
+        "timestamp": "20261201154955",
+        "anchor": 145,
+        "deviation": 4.13,
+        "status": "合理",
+        "pe": 18.5,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sh603259",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "药明康德(603259)_公司公告",
+            "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=603259&id=12529638",
+            "snippet": "新浪财经药明康德(603259)行情中心,为您提供药明康德(603259)重大事项投资提醒与最新最全新闻公告提醒与查询.",
+            "published_at": null,
+            "domain": "money.finance.sina.com.cn"
+          },
+          {
+            "title": "股市必读：药明康德新发布《关于召开2026年第三季度业绩说明会的公告》",
+            "url": "https://www.sohu.com/a/1097749581_122121789",
+            "snippet": "公司公告汇总：药明康德将于2026年11月12日14:00-15:00通过上证路演中心召开2026年第三季度业绩说明会，投资者可于11月5日至11月11日16:00前提交问题。",
+            "published_at": "2026-11-12",
+            "domain": "www.sohu.com"
+          },
+          {
+            "title": "药明康德：2026年一季度净利润46.52亿元同比增长26.68%",
+            "url": "https://wap.eastmoney.com/a/202605013727452474.html",
+            "snippet": "公司实现营业总收入124.36亿元，同比增长28.81%；归母净利润46.52亿元，同比增长26.68%；扣非净利润42.76亿元，同比增长83.56%；经营活动产生的现金流量净 ...",
+            "published_at": null,
+            "domain": "wap.eastmoney.com"
+          }
+        ],
+        "query": "药明康德 603259 最新消息 公告 业绩 2026年12月"
+      },
+      "state": {
+        "code": "sh603259",
+        "name": "药明康德",
+        "price": 150.99,
+        "prev_close": 153.5,
+        "change_pct": -1.64,
+        "anchor_price": 145,
+        "anchor_deviation_pct": 4.13,
+        "anchor_status": "合理",
+        "pe": 18.5,
+        "news_titles": [
+          "药明康德(603259)_公司公告",
+          "股市必读：药明康德新发布《关于召开2026年第三季度业绩说明会的公告》",
+          "药明康德：2026年一季度净利润46.52亿元同比增长26.68%"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261201154955",
+        "social_fund": {
+          "held": false,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 0,
+          "total_shares": 0,
+          "change_shares": 0,
+          "latest_change": "none",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": []
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.03514177322837275,
+          "margin": 0.03514177322837275,
+          "probabilities": {
+            "yes": 0.4824291133858136,
+            "no": 0.5175708866141864
+          },
+          "yes_prob": 0.4824291133858136,
+          "no_prob": 0.5175708866141864,
+          "question": "药明康德（sh603259）当前价 150.99 元，锚价 145 元，偏离锚价 4.13%（合理），今日涨跌 -1.64%。最新公开消息：药明康德(603259)_公司公告；股市必读：药明康德新发布《关于召开2026年第三季度业绩说明会的公告》；药明康德：2026年一季度净利润46.52亿元同比增长26.68%。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 12.55,
+          "at_s": 144.36,
+          "mode": "real"
+        },
+        "add": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.054633046759134274,
+          "margin": 0.054633046759134274,
+          "probabilities": {
+            "yes": 0.47268347662043286,
+            "no": 0.5273165233795671
+          },
+          "yes_prob": 0.47268347662043286,
+          "no_prob": 0.5273165233795671,
+          "question": "药明康德（sh603259）当前价 150.99 元，锚价 145 元，偏离锚价 4.13%（合理），今日涨跌 -1.64%。最新公开消息：药明康德(603259)_公司公告；股市必读：药明康德新发布《关于召开2026年第三季度业绩说明会的公告》；药明康德：2026年一季度净利润46.52亿元同比增长26.68%。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 11.0,
+          "at_s": 156.37,
+          "mode": "real"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.028312743586129008,
+          "margin": 0.028312743586129008,
+          "probabilities": {
+            "yes": 0.4858436282069355,
+            "no": 0.5141563717930644
+          },
+          "yes_prob": 0.4858436282069355,
+          "no_prob": 0.5141563717930644,
+          "question": "药明康德（sh603259）当前价 150.99 元，锚价 145 元，偏离锚价 4.13%（合理），今日涨跌 -1.64%。最新公开消息：药明康德(603259)_公司公告；股市必读：药明康德新发布《关于召开2026年第三季度业绩说明会的公告》；药明康德：2026年一季度净利润46.52亿元同比增长26.68%。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 12.09,
+          "at_s": 168.37,
+          "mode": "real"
+        }
+      },
+      "action": "HOLD",
+      "action_reason": "股价接近锚价（偏离 4.1%）；JEV 三问均为 no（最大 margin 0.05），未支持建仓/加仓/减仓",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": false,
+        "funds_count": 0,
+        "total_shares": 0,
+        "total_mv_yi": 0.0,
+        "change_shares": 0,
+        "latest_change": "none",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": false
+    },
+    {
+      "code": "sh688506",
+      "name": "百利天恒",
+      "quote": {
+        "code": "sh688506",
+        "name": "百利天恒",
+        "price": 265.93,
+        "prev_close": 265.11,
+        "change_pct": 0.31,
+        "timestamp": "20261201154949",
+        "anchor": 290,
+        "deviation": -8.3,
+        "status": "买入区间",
+        "pe": 138.0,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sh688506",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "四川百利天恒药业股份有限公司",
+            "url": "https://www.sse.com.cn/star/market/stocklist/info/announcement/index.shtml?COMPANY_CODE=688506",
+            "snippet": "... 公告. 2026-11-09688506:四川百利天恒药业股份有限公司关于召开2026年第三季度业绩说明会的公告. 2026-10-31688506:四川百利天恒药业股份有限公司关于变更财务总监的公告.",
+            "published_at": "2026-11-09",
+            "domain": "www.sse.com.cn"
+          },
+          {
+            "title": "百利天恒265.11(2.75%)_公司公告",
+            "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/688506.phtml",
+            "snippet": "[新浪财经](http://finance.sina.com.cn/) > [新浪股票](http://finance.sina.com.cn/stock/) > [百利天恒](http://finance.sina.com.cn/realstock/company/sh688506/nc.shtml) > 公司公告 #### 实时热点： ## 热点栏目 ### 行情走势 - [大单追踪](htt…",
+            "published_at": null,
+            "domain": "vip.stock.finance.sina.com.cn"
+          },
+          {
+            "title": "临时公告",
+            "url": "http://www.baili-pharm.com/newstz.aspx?mid=112",
+            "snippet": "2025.11.05 四川百利天恒药业股份有限公司自愿披露关于T-Bren（HER2ADC）用于HER2阳性局部晚期或转移性胃或胃食管结合部腺癌患者纳入突破性治疗品种名单的公告 · 2025.11.05 ...",
+            "published_at": null,
+            "domain": "www.baili-pharm.com"
+          }
+        ],
+        "query": "百利天恒 688506 最新消息 公告 业绩 2026年12月"
+      },
+      "state": {
+        "code": "sh688506",
+        "name": "百利天恒",
+        "price": 265.93,
+        "prev_close": 265.11,
+        "change_pct": 0.31,
+        "anchor_price": 290,
+        "anchor_deviation_pct": -8.3,
+        "anchor_status": "买入区间",
+        "pe": 138.0,
+        "news_titles": [
+          "四川百利天恒药业股份有限公司",
+          "百利天恒265.11(2.75%)_公司公告",
+          "临时公告"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261201154949",
+        "social_fund": {
+          "held": true,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 1,
+          "total_shares": 2553719,
+          "change_shares": 2553719,
+          "latest_change": "new",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": [
+            {
+              "fund_name": "全国社保基金一一四组合",
+              "shares": 2553719,
+              "change_type": "new"
+            }
+          ]
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "yes",
+          "confidence": 0.08960279139655625,
+          "margin": 0.08960279139655625,
+          "probabilities": {
+            "yes": 0.5448013956982781,
+            "no": 0.4551986043017219
+          },
+          "yes_prob": 0.5448013956982781,
+          "no_prob": 0.4551986043017219,
+          "question": "百利天恒（sh688506）当前价 265.93 元，锚价 290 元，偏离锚价 -8.3%（买入区间），今日涨跌 0.31%。最新公开消息：四川百利天恒药业股份有限公司；百利天恒265.11(2.75%)_公司公告；临时公告。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 2,553,719 股（+2,553,719），最新变动：新进，报告期 2026-09-30。组合明细：全国社保基金一一四组合 2,553,719 股（新进）。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 11.61,
+          "at_s": 180.38,
+          "mode": "real"
+        },
+        "add": {
+          "ok": true,
+          "answer": "yes",
+          "confidence": 0.027824847041778344,
+          "margin": 0.027824847041778344,
+          "probabilities": {
+            "yes": 0.5139124235208892,
+            "no": 0.4860875764791109
+          },
+          "yes_prob": 0.5139124235208892,
+          "no_prob": 0.4860875764791109,
+          "question": "百利天恒（sh688506）当前价 265.93 元，锚价 290 元，偏离锚价 -8.3%（买入区间），今日涨跌 0.31%。最新公开消息：四川百利天恒药业股份有限公司；百利天恒265.11(2.75%)_公司公告；临时公告。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 2,553,719 股（+2,553,719），最新变动：新进，报告期 2026-09-30。组合明细：全国社保基金一一四组合 2,553,719 股（新进）。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 12.06,
+          "at_s": 192.38,
+          "mode": "real"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.06776706968653023,
+          "margin": 0.06776706968653023,
+          "probabilities": {
+            "yes": 0.4661164651567348,
+            "no": 0.5338835348432651
+          },
+          "yes_prob": 0.4661164651567348,
+          "no_prob": 0.5338835348432651,
+          "question": "百利天恒（sh688506）当前价 265.93 元，锚价 290 元，偏离锚价 -8.3%（买入区间），今日涨跌 0.31%。最新公开消息：四川百利天恒药业股份有限公司；百利天恒265.11(2.75%)_公司公告；临时公告。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：2026-09-30 共 1 家组合进入十大流通股东，合计 2,553,719 股（+2,553,719），最新变动：新进，报告期 2026-09-30。组合明细：全国社保基金一一四组合 2,553,719 股（新进）。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 11.95,
+          "at_s": 204.39,
+          "mode": "real"
+        }
+      },
+      "action": "CONSIDER_ENTRY",
+      "action_reason": "股价低于锚价 8.3%，处于买入区间；JEV 出现 yes 但 margin 仅 0.09，低于阈值 0.20，不作为触发依据",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": true,
+        "funds_count": 1,
+        "total_shares": 2553719,
+        "total_mv_yi": 6.18,
+        "change_shares": 2553719,
+        "latest_change": "new",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [
+          {
+            "fund_name": "全国社保基金一一四组合",
+            "shares": 2553719,
+            "change_shares": 2553719,
+            "change_type": "new",
+            "rank": 8,
+            "market_value_yi": 6.18
+          }
+        ],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 1,
+            "total_shares": 2553719,
+            "change_shares": 2553719
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": true
+    },
+    {
+      "code": "sh512400",
+      "name": "有色金属ETF南方",
+      "quote": {
+        "code": "sh512400",
+        "name": "有色金属ETF南方",
+        "price": 1.343,
+        "prev_close": 1.326,
+        "change_pct": 1.28,
+        "timestamp": "20261201154945",
+        "anchor": null,
+        "deviation": null,
+        "status": "无锚价",
+        "pe": null,
+        "has_anchor": false
+      },
+      "news": {
+        "code": "sh512400",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "有色金属ETF南方（512400）涨1.65%，成交额4.64亿元",
+            "url": "https://finance.sina.com.cn/money/fund/aiassistant/etfsp/2026-11-26/doc-inizzwrc8985296.shtml",
+            "snippet": "规模方面，截止11月25日，有色金属ETF南方（512400）最新份额为113.73亿份，最新规模为138.14亿元。回顾2025年12月31日，有色金属ETF南方（512400 ...",
+            "published_at": "2025-12-31",
+            "domain": "finance.sina.com.cn"
+          },
+          {
+            "title": "有色金属ETF南方- 基金经理",
+            "url": "https://www.nffund.com/new/personal-financing/detail.html?fundCode=512400",
+            "snippet": "有色金属ETF南方 512400 日涨跌 1.76% 1.2360 -14.88% -33.48% -38.40% -22.84% 今年以来 -33.03% 31.81% 收益走势 有色金属：-23.73% 本基金最大回撤：50.99% 回撤时间：197天![](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAATCAYAAAByUDbMAA…",
+            "published_at": "2026-02-06",
+            "domain": "www.nffund.com"
+          },
+          {
+            "title": "有色金属ETF南方（512400）涨1.22%，成交额5.05亿元",
+            "url": "https://m.sohu.com/a/1108341050_122014422",
+            "snippet": "规模方面，截止11月27日，有色金属ETF南方（512400）最新份额为113.06亿份，最新规模为148.20亿元。回顾2025年12月31日，有色金属ETF南方（512400 ...",
+            "published_at": "2025-12-31",
+            "domain": "m.sohu.com"
+          }
+        ],
+        "query": "512400有色金属ETF 512400 最新消息 公告 业绩 2026年12月"
+      },
+      "state": {
+        "code": "sh512400",
+        "name": "有色金属ETF南方",
+        "price": 1.343,
+        "prev_close": 1.326,
+        "change_pct": 1.28,
+        "anchor_price": null,
+        "anchor_deviation_pct": null,
+        "anchor_status": "无锚价",
+        "pe": null,
+        "news_titles": [
+          "有色金属ETF南方（512400）涨1.65%，成交额4.64亿元",
+          "有色金属ETF南方- 基金经理",
+          "有色金属ETF南方（512400）涨1.22%，成交额5.05亿元"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261201154945",
+        "social_fund": {
+          "held": false,
+          "status": "not_applicable",
+          "coverage": "not_applicable",
+          "funds_count": 0,
+          "total_shares": 0,
+          "change_shares": 0,
+          "latest_change": "not_applicable",
+          "quarter": "",
+          "as_of": "",
+          "exit_period": null,
+          "holders": []
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "yes",
+          "confidence": 0.28755465192988217,
+          "margin": 0.28755465192988217,
+          "probabilities": {
+            "yes": 0.643777325964941,
+            "no": 0.3562226740350589
+          },
+          "yes_prob": 0.643777325964941,
+          "no_prob": 0.3562226740350589,
+          "question": "有色金属ETF南方（sh512400）当前价 1.343 元，锚价 无 元，偏离锚价 N/A%（无锚价），今日涨跌 1.28%。最新公开消息：有色金属ETF南方（512400）涨1.65%，成交额4.64亿元；有色金属ETF南方- 基金经理；有色金属ETF南方（512400）涨1.22%，成交额5.05亿元。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：该标的为 ETF，不适用十大流通股东口径。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 11.97,
+          "at_s": 216.39,
+          "mode": "real"
+        },
+        "add": {
+          "ok": true,
+          "answer": "yes",
+          "confidence": 0.22647310724144054,
+          "margin": 0.22647310724144054,
+          "probabilities": {
+            "yes": 0.6132365536207203,
+            "no": 0.38676344637927973
+          },
+          "yes_prob": 0.6132365536207203,
+          "no_prob": 0.38676344637927973,
+          "question": "有色金属ETF南方（sh512400）当前价 1.343 元，锚价 无 元，偏离锚价 N/A%（无锚价），今日涨跌 1.28%。最新公开消息：有色金属ETF南方（512400）涨1.65%，成交额4.64亿元；有色金属ETF南方- 基金经理；有色金属ETF南方（512400）涨1.22%，成交额5.05亿元。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：该标的为 ETF，不适用十大流通股东口径。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 12.01,
+          "at_s": 228.4,
+          "mode": "real"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "no",
+          "confidence": 0.1876896768463605,
+          "margin": 0.1876896768463605,
+          "probabilities": {
+            "yes": 0.4061551615768198,
+            "no": 0.5938448384231803
+          },
+          "yes_prob": 0.4061551615768198,
+          "no_prob": 0.5938448384231803,
+          "question": "有色金属ETF南方（sh512400）当前价 1.343 元，锚价 无 元，偏离锚价 N/A%（无锚价），今日涨跌 1.28%。最新公开消息：有色金属ETF南方（512400）涨1.65%，成交额4.64亿元；有色金属ETF南方- 基金经理；有色金属ETF南方（512400）涨1.22%，成交额5.05亿元。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：该标的为 ETF，不适用十大流通股东口径。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 12.08,
+          "at_s": 240.4,
+          "mode": "real"
+        }
+      },
+      "action": "CONSIDER_ENTRY",
+      "action_reason": "JEV 判断可建仓（yes 概率 0.64，margin 0.29）",
+      "action_basis": "jev_entry",
+      "social_fund": {
+        "status": "not_applicable",
+        "coverage": "not_applicable",
+        "source": "eastmoney_free_holders",
+        "held": false,
+        "funds_count": 0,
+        "total_shares": 0,
+        "total_mv_yi": 0.0,
+        "change_shares": 0,
+        "latest_change": "not_applicable",
+        "quarter": "",
+        "as_of": "",
+        "exit_period": null,
+        "holders": [],
+        "history": [],
+        "note": "ETF 不适用十大流通股东口径（sh512400）"
+      },
+      "highlight": true
+    },
+    {
+      "code": "sh688331",
+      "name": "荣昌生物",
+      "quote": {
+        "code": "sh688331",
+        "name": "荣昌生物",
+        "price": 96.0,
+        "prev_close": 92.98,
+        "change_pct": 3.25,
+        "timestamp": "20261201154942",
+        "anchor": 114,
+        "deviation": -15.79,
+        "status": "买入区间",
+        "pe": 586.0,
+        "has_anchor": true
+      },
+      "news": {
+        "code": "sh688331",
+        "available": true,
+        "status": "ok",
+        "items": [
+          {
+            "title": "荣昌生物：关于召开2026年第三季度业绩说明会的公告 ...",
+            "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=688331&id=12715997",
+            "snippet": "本次投资者说明会以网络互动形式召开,公司将针对2026 年第三季度的经营成果及财务指标的具体情况与投资者进行互动交流和沟通,在信息披露允许的范围内就 ...",
+            "published_at": null,
+            "domain": "vip.stock.finance.sina.com.cn"
+          },
+          {
+            "title": "荣昌生物制药（烟台）股份有限公司_荣昌生物",
+            "url": "https://www.remegen.com/index.php?v=listing&cid=174",
+            "snippet": "荣昌生物2026年中期业绩电话会. 查看详情. 2026年03月29日. 16:00. 荣昌生物2025年度 ... 荣昌生物关于召开2025年第三季度业绩说明会的公告. 查看详情. 2025年10月31日.",
+            "published_at": "2026-03-29",
+            "domain": "www.remegen.com"
+          },
+          {
+            "title": "荣昌生物制药（烟台）股份有限公司688331 - 公告摘要",
+            "url": "https://www.sse.com.cn/assortment/stock/list/info/summary/index.shtml?COMPANY_CODE=688331",
+            "snippet": ":(688331)“荣昌生物”荣昌生物关于调整2026-2028年度日常关联交易的公告 · :(688331)“荣昌生物”荣昌生物关于2026年第二次以集中竞价交易方式首次回购公司股份的公告 ...",
+            "published_at": null,
+            "domain": "www.sse.com.cn"
+          }
+        ],
+        "query": "荣昌生物 688331 最新消息 公告 业绩 2026年12月"
+      },
+      "state": {
+        "code": "sh688331",
+        "name": "荣昌生物",
+        "price": 96.0,
+        "prev_close": 92.98,
+        "change_pct": 3.25,
+        "anchor_price": 114,
+        "anchor_deviation_pct": -15.79,
+        "anchor_status": "买入区间",
+        "pe": 586.0,
+        "news_titles": [
+          "荣昌生物：关于召开2026年第三季度业绩说明会的公告 ...",
+          "荣昌生物制药（烟台）股份有限公司_荣昌生物",
+          "荣昌生物制药（烟台）股份有限公司688331 - 公告摘要"
+        ],
+        "market_verdict": "中性",
+        "market_context": "四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性",
+        "data_asof": "20261201154942",
+        "social_fund": {
+          "held": false,
+          "status": "ok",
+          "coverage": "top10_free_float",
+          "funds_count": 0,
+          "total_shares": 0,
+          "change_shares": 0,
+          "latest_change": "none",
+          "quarter": "2026-09-30",
+          "as_of": "2026-09-30",
+          "exit_period": null,
+          "holders": []
+        }
+      },
+      "jev": {
+        "entry": {
+          "ok": true,
+          "answer": "yes",
+          "confidence": 0.018552558479341785,
+          "margin": 0.018552558479341785,
+          "probabilities": {
+            "yes": 0.5092762792396709,
+            "no": 0.4907237207603291
+          },
+          "yes_prob": 0.5092762792396709,
+          "no_prob": 0.4907237207603291,
+          "question": "荣昌生物（sh688331）当前价 96.0 元，锚价 114 元，偏离锚价 -15.79%（买入区间），今日涨跌 3.25%。最新公开消息：荣昌生物：关于召开2026年第三季度业绩说明会的公告 ...；荣昌生物制药（烟台）股份有限公司_荣昌生物；荣昌生物制药（烟台）股份有限公司688331 - 公告摘要。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否值得建仓买入该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 11.79,
+          "at_s": 252.4,
+          "mode": "real"
+        },
+        "add": {
+          "ok": true,
+          "answer": "yes",
+          "confidence": 0.0068358310207761175,
+          "margin": 0.0068358310207761175,
+          "probabilities": {
+            "yes": 0.5034179155103881,
+            "no": 0.49658208448961205
+          },
+          "yes_prob": 0.5034179155103881,
+          "no_prob": 0.49658208448961205,
+          "question": "荣昌生物（sh688331）当前价 96.0 元，锚价 114 元，偏离锚价 -15.79%（买入区间），今日涨跌 3.25%。最新公开消息：荣昌生物：关于召开2026年第三季度业绩说明会的公告 ...；荣昌生物制药（烟台）股份有限公司_荣昌生物；荣昌生物制药（烟台）股份有限公司688331 - 公告摘要。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否值得对已有仓位加仓？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 12.0,
+          "at_s": 264.41,
+          "mode": "real"
+        },
+        "reduce": {
+          "ok": true,
+          "answer": "yes",
+          "confidence": 0.08281768699922898,
+          "margin": 0.08281768699922898,
+          "probabilities": {
+            "yes": 0.5414088434996145,
+            "no": 0.4585911565003855
+          },
+          "yes_prob": 0.5414088434996145,
+          "no_prob": 0.4585911565003855,
+          "question": "荣昌生物（sh688331）当前价 96.0 元，锚价 114 元，偏离锚价 -15.79%（买入区间），今日涨跌 3.25%。最新公开消息：荣昌生物：关于召开2026年第三季度业绩说明会的公告 ...；荣昌生物制药（烟台）股份有限公司_荣昌生物；荣昌生物制药（烟台）股份有限公司688331 - 公告摘要。大盘环境：四大指数均普跌，均值 -1.40%；成交额（单指数口径）：上证指数 8873 亿，深证成指 10123 亿，沪深300 5076 亿，创业板指 5040 亿；关注池 3 涨 / 5 跌；本地池锚价聚合判断：中性。社保基金观察：最新报告期 2026-09-30 十大流通股东中未见社保组合；该口径仅覆盖前十大，不等于未持有。基于以上事实，此时是否应当卖出或减仓该标的？",
+          "requested_model": "Clef",
+          "served_model": "Clef",
+          "attempts": 1,
+          "rate_limited": 0,
+          "elapsed_s": 11.86,
+          "at_s": 276.41,
+          "mode": "real"
+        }
+      },
+      "action": "CONSIDER_ENTRY",
+      "action_reason": "股价低于锚价 15.8%，处于买入区间；JEV 出现 yes 但 margin 仅 0.08，低于阈值 0.20，不作为触发依据",
+      "action_basis": "price_band",
+      "social_fund": {
+        "status": "ok",
+        "coverage": "top10_free_float",
+        "source": "eastmoney_free_holders",
+        "held": false,
+        "funds_count": 0,
+        "total_shares": 0,
+        "total_mv_yi": 0.0,
+        "change_shares": 0,
+        "latest_change": "none",
+        "quarter": "2026-09-30",
+        "as_of": "2026-09-30",
+        "exit_period": null,
+        "holders": [],
+        "history": [
+          {
+            "period": "2026-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2026-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-09-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-06-30",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2025-03-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          },
+          {
+            "period": "2024-12-31",
+            "funds_count": 0,
+            "total_shares": 0,
+            "change_shares": 0
+          }
+        ]
+      },
+      "highlight": true
+    }
+  ]
+}
